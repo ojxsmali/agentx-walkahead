@@ -39,6 +39,10 @@ Full per-request logs: [`outputs/dev_results.jsonl`](outputs/dev_results.jsonl) 
 
 Python 3.9+ and the standard library only. Nothing to install, and no API keys.
 
+**Visual demo:** run `python web_demo.py` and open http://localhost:8765. The page runs the real
+agent and shows, word by word, what it understood, how many products are left, and when it decides
+to show one.
+
 ```
 cd starter_kit/ps1-anticipatory-commerce
 python evaluate.py --agent ../../agent.py                       # official scorer on dev.jsonl
@@ -58,7 +62,9 @@ python tune.py 0 1 2                                             # sweep the com
 | File | What it is |
 |---|---|
 | `agent.py` | The agent: `Reader` (words → filters) and `Agent` (shelf, pin, commit, final check) |
-| `demo.py` | Live terminal demo that shows each word, the filters read so far, products left and commits |
+| `web_demo.py`, `web/index.html` | Visual web demo running the real agent (http://localhost:8765) |
+| `demo.py` | The same demo in the terminal |
+| `docs/` | Source pages for the abstract and architecture-note PDFs |
 | `stress.py` / `stress.jsonl` | Our own out-of-distribution test set |
 | `tune.py` | Sweeps the commit delay and reports score on each half of dev, to check for overfitting |
 | `ARCHITECTURE.md` | One-page architecture note |
