@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>WalkAhead · Architecture note</title><link rel="stylesheet" href="print.css">
+<style>
+.flow{display:grid;grid-template-columns:1fr 18px 1.25fr 18px 1.25fr 18px 1.35fr 18px .95fr;align-items:stretch;margin:10px 0 4px}
+.node{border:2.5px solid var(--ink);border-radius:11px;background:var(--card);padding:7px 8px;box-shadow:3px 3px 0 var(--ink)}
+.node .t{font-weight:800;font-size:10.5pt;line-height:1.05}
+.node .d{font-size:8pt;margin-top:3px;color:#2b2823}
+.node.o{background:var(--orange)}.node.y{background:var(--yellow)}.node.g{background:#07774C;color:#fff}.node.g .d{color:#fff}
+.arr{display:grid;place-items:center;font-weight:800;font-size:13pt}
+.loop{display:flex;gap:8px;align-items:center;font-size:8.5pt;margin-top:8px}
+.loop .node{box-shadow:none;padding:4px 8px}
+.call{border:2.5px solid var(--ink);border-left:10px solid var(--orange);border-radius:10px;background:var(--card);padding:8px 11px;margin-top:10px}
+.call b.big{font-size:11pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two ul{font-size:9pt}
+</style></head><body>
+<div class="page">
+  <div class="bar"><b>Walk<span>Ahead</span></b><div>ARCHITECTURE NOTE · AgentX · Challenge 1: Anticipatory Commerce</div></div>
+  <h1 style="font-size:24pt">How one word becomes a decision</h1>
+  <p class="lead" style="font-size:10.5pt">The agent runs the pipeline below after every word. It is pure Python with no dependencies and no model calls, and it takes 0.26 ms per word.</p>
+
+  <div class="flow">
+    <div class="node o"><div class="t">Word arrives</div><div class="d">"…size 8, I mean…"</div></div><div class="arr">→</div>
+    <div class="node"><div class="t">1 · Reader</div><div class="d">Words so far → category, colour, size, brand, budget. The newest mention wins.</div></div><div class="arr">→</div>
+    <div class="node"><div class="t">2 · Shelf</div><div class="d">1 search per category, then narrow locally. Products left: 75 → 11 → 1</div></div><div class="arr">→</div>
+    <div class="node y"><div class="t">3 · Commit gate</div><div class="d">1 product left?<br>Shopper moved on?<br>No change-of-mind word?</div></div><div class="arr">→</div>
+    <div class="node g"><div class="t">Show product</div><div class="d">confidence 1.0</div></div>
+  </div>
+  <div class="loop"><div class="node"><b>End of request</b></div>→<div class="node"><b>4 · Final check</b>: re-read the full request and re-filter the shelf</div>→<div class="node"><b>Answer</b> (the commit stands, or the corrected product)</div></div>
+
+  <div class="call"><b class="big">The key observation.</b> The target fits <i>every</i> detail the shopper gives. So if the details so far leave exactly one product, a detail added later can only confirm it. <b>A wrong commit can only come from a change of mind.</b> On the dev set, changes of mind come right after the last detail ("size 8, <u>I mean</u> 7"; "small. <u>no, change that</u> to XS"). So the agent waits for one "moving-on" word ("for my dad", "please") with no change-of-mind word since the pin.</div>
+
+  <div class="two">
+    <div>
+      <h2>1 · Reader</h2>
+      <ul>
+        <li>Longest-phrase matching over category, colour, size and brand vocabulary, with synonyms ("runners", "slides", "joggers", "tee") and Hindi ("laal", "kaala", "gulabi").</li>
+        <li>Numbers: <span class="mono">2,000</span>, <span class="mono">3.7k</span>, <span class="mono">₹1,500/-</span>, "one thousand one hundred", "dhai hazaar", "satrah sau". Amounts of 100 or more are the budget; small numbers are a size only next to "size", "UK", "waist" or "number".</li>
+        <li>A number still being spoken ("under two…") is held back until it is complete.</li>
+        <li>Typo-tolerant brands (difflib): "Pacevoo" → Pacevo. "Not X" is ignored as a value.</li>
+      </ul>
+      <h2>2 · Shelf</h2>
+      <ul><li>One counted <span class="mono">tools.search</span> scoped to the category, then local filtering, so there are 0 wasted searches. A category correction triggers one re-search, capped by <span class="mono">MAX_SEARCHES</span> (the tunable waste limit from the stretch goals).</li></ul>
+    </div>
+    <div>
+      <h2>3 · Commit gate and confidence</h2>
+      <ul>
+        <li>0.1: a change-of-mind word was heard ("no", "wait", "sorry", "actually", "make", "rather", "on second thought", "matlab"…).</li>
+        <li>0.5: one product is left. Connectors ("and", "in", "from", "I") and words before a pause don't count as moving on.</li>
+        <li>1.0: the shopper has moved on, so commit.</li>
+      </ul>
+      <table style="margin-top:6px">
+        <tr><th>Commit rule (dev set)</th><th>Score</th><th>Wrong</th></tr>
+        <tr><td>Commit as soon as 1 is left</td><td>43.7</td><td>17</td></tr>
+        <tr><td>Wait a fixed 1 word</td><td>45.1</td><td>4</td></tr>
+        <tr><td><b>WalkAhead gate</b></td><td><b>45.5</b></td><td><b>0</b></td></tr>
+      </table>
+      <h2>Cost, scale, limits</h2>
+      <ul>
+        <li>1 million requests a day ≈ 65 CPU-minutes, so one small VM is enough. About ₹0.0001 per request.</li>
+        <li>Tested on our own stress set with unseen wording: 45.5, 0 wrong.</li>
+        <li>Next: an optional small-LLM fallback for unknown words, run only at the end of a request, and voice input.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>WalkAhead · agent.py · web_demo.py · stress.py · tune.py</span><span>Python 3.9+, standard library only</span></div>
+</div>
+</body></html>

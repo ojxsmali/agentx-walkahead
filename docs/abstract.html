@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><title>WalkAhead · Abstract</title><link rel="stylesheet" href="print.css">
+<style>
+body{font-size:9.4pt;line-height:1.32}
+h1{font-size:25pt;margin:9px 0 5px}.lead{font-size:10.4pt}
+.kpis{margin:9px 0 2px}.kpi .n{font-size:20pt}
+h2{font-size:12pt;margin:9px 0 4px}
+.step p{font-size:8.5pt}.step h3{font-size:11pt}
+.foot{display:none}
+</style></head><body>
+<div class="page">
+  <div class="bar"><b>Walk<span>Ahead</span></b><div>ABSTRACT · AgentX · Challenge 1: Anticipatory Commerce · Techfest IIT Bombay 2026–27</div></div>
+
+  <h1>Finds the product <em>before</em> the shopper finishes talking, and never shows a wrong one.</h1>
+  <p class="lead">Shopping assistants wait for the shopper to finish, then search. A good shop assistant is already walking to the shelf halfway through "black running shoes, size nine…". The hard part is guessing early <b>without ever being wrong</b>.</p>
+
+  <div class="kpis">
+    <div class="kpi hl"><div class="n">45.5</div><div class="l">Official score</div><div class="v">baseline 20.0</div></div>
+    <div class="kpi"><div class="n">100%</div><div class="l">Right product</div><div class="v">baseline 52.7%</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Wrong products shown</div><div class="v">target: zero</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">Search per request</div><div class="v">baseline 1.53 · 0.26 ms per word</div></div>
+  </div>
+
+  <h2>What we built: three steps, run after every word</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Listen and understand</h3>
+      <p>It turns the words so far into five details: category, colour, size, brand and budget. It handles synonyms, Indian price formats, Hindi–English and brand typos. The newest mention wins, so a change of mind is handled naturally.</p>
+      <div class="ex">"runners" → running shoes<br>"3.7k", "₹1,500/-" → budget<br>"dhai hazaar tak" → ₹2,500</div></div>
+    <div class="step"><div class="num">2</div><h3>Walk to the shelf</h3>
+      <p>As soon as it hears the category, it runs <b>one</b> search for that whole shelf, then narrows it locally as details arrive.</p>
+      <div class="ex">"sandals" → 75 on the shelf<br>+ olive, Urbanyx → 11 left<br>+ size six → 1 left</div></div>
+    <div class="step"><div class="num">3</div><h3>Show it only when safe</h3>
+      <p>A detail added later can never make a pinned product wrong, because the target fits every detail. Only a change of mind can, and it comes right after the last detail. So the agent shows the product once one is left <b>and</b> the shopper has moved on.</p>
+      <div class="ex">"size 8, I mean size 7"<br>→ holds back, shows size 7</div></div>
+  </div>
+
+  <div class="box" style="margin-top:10px">
+    <div class="mono" style="font-size:7.3pt;color:var(--mute)">A real run, word by word</div>
+    <div class="strip">
+      <span class="w">I</span><span class="w">need</span><span class="w">Kudova</span><span class="w">slides</span><span class="w">in</span><span class="w">black,</span><span class="w">budget</span><span class="w">eight</span><span class="w">hundred,</span><span class="w">size</span><span class="w pin">8,</span><span class="w">I</span><span class="w cue">mean</span><span class="w">size</span><span class="w pin">7</span><span class="w go">for</span><span class="w dim">my</span><span class="w dim">brother</span>
+    </div>
+    <div style="font-size:8.8pt"><b style="background:var(--yellow);padding:0 4px">yellow</b> one product left · <b style="background:var(--red);color:#fff;padding:0 4px">red</b> a change of mind is heard, so it holds · <b style="background:#07774C;color:#fff;padding:0 4px">green</b> right product shown, 2 words early</div>
+  </div>
+
+  <div class="cols" style="margin-top:4px">
+    <div>
+      <h2>Results (official evaluate.py)</h2>
+      <ul>
+        <li><b>Dev set:</b> score 45.5 against the baseline's 20.0, with 0 wasted searches.</li>
+        <li><b>100% accuracy on every request type:</b> plain, changes of mind, late details and Hindi–English.</li>
+        <li><b>Unseen wording:</b> our own 300-request stress set ("on second thought", "2500/-", "UK10", typos) also scores 45.5, with 0 wrong products shown.</li>
+      </ul>
+      <h2>Innovation</h2>
+      <ul>
+        <li>A safety rule that explains itself: watching only for changes of mind took wrong commits from 17 to 0.</li>
+        <li>Walk-to-the-shelf retrieval: one search, then local narrowing.</li>
+        <li>Built for Indian shoppers: "saadhe teen hazaar", "gulabi", "M size nahi, small".</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Impact</h2>
+      <p>Results appear while the shopper is still speaking or typing, without ever misleading them. Every decision traces back to explicit details, so it can be audited.</p>
+      <h2>Cost estimate</h2>
+      <ul>
+        <li>No model or API calls at run time, and no GPU.</li>
+        <li>1 million requests a day is about 65 CPU-minutes, which one small VM (about ₹2,500 a month) can serve.</li>
+        <li>About <b>₹0.0001 per request</b>, with 35% less search load than the baseline.</li>
+      </ul>
+      <h2>Build summary</h2>
+      <p>Python standard library only. The repository holds the agent, a visual web demo, a stress-set generator, an architecture note and the dev-set outputs.</p>
+    </div>
+  </div>
+  <div class="foot"><span>WalkAhead · AgentX Challenge 1</span><span>run: python web_demo.py → localhost:8765</span></div>
+</div>
+</body></html>

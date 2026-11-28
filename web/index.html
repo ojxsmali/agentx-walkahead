@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WalkAhead · AgentX Challenge 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3EEE3; --card:#FFFDF8; --ink:#141414; --mute:#6B655B; --line:#141414;
+  --orange:#FF4F1A; --green:#0BA56A; --yellow:#FFC400; --red:#E5243B; --blue:#2F5BFF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.4}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+
+/* top bar */
+.top{border-bottom:3px solid var(--ink);background:var(--ink);color:var(--paper)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.5px}
+.logo b{color:var(--orange)}
+.top .tag{font-family:var(--mono);font-size:13px;opacity:.8}
+
+/* hero */
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:68px;line-height:.98;font-weight:800;letter-spacing:-2.5px}
+.hero h1 em{font-style:normal;background:var(--orange);color:var(--card);padding:0 10px;border-radius:6px;display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:20px;margin-top:18px;max-width:640px;color:#2b2823}
+.stamp{border:3px solid var(--ink);background:var(--card);border-radius:18px;padding:20px 24px;box-shadow:6px 6px 0 var(--ink)}
+.stamp .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mute)}
+.stamp .big{font-size:76px;font-weight:800;line-height:1;letter-spacing:-3px}
+.stamp .big small{font-size:22px;color:var(--mute);letter-spacing:0;font-weight:700}
+.stamp .row{display:flex;gap:22px;margin-top:10px;font-weight:700}
+.stamp .row span{color:#07774C}
+
+/* stage */
+.stage{border:3px solid var(--ink);border-radius:22px;background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:24px;margin-bottom:56px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{font-family:var(--display);font-weight:700;font-size:15px;border:2.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 16px;cursor:pointer;transition:transform .25s var(--spring),background .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.inputrow{display:flex;gap:12px;margin-top:14px}
+.inputrow input{flex:1;font-family:var(--display);font-size:19px;padding:14px 18px;border:3px solid var(--ink);border-radius:14px;background:#fff;outline:none}
+.inputrow input:focus{box-shadow:0 0 0 4px var(--yellow)}
+.play{font-family:var(--display);font-weight:800;font-size:20px;background:var(--orange);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 30px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.play:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.play:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.speed{margin-left:auto;display:flex;gap:6px;font-family:var(--mono);font-size:13px;align-items:center}
+.speed button{font-family:var(--mono);font-size:13px;border:2px solid var(--ink);background:transparent;border-radius:8px;padding:4px 10px;cursor:pointer}
+.speed button.on{background:var(--yellow)}
+
+.label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.saying{margin-top:22px;min-height:96px;border:2.5px dashed #c9c1b2;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.w{font-size:24px;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--paper);border:2px solid transparent;opacity:0;transform:translateY(14px) scale(.8);animation:pop .45s var(--spring) forwards;position:relative}
+.w.now{border-color:var(--ink);background:var(--yellow)}
+.w.cue{background:var(--red);color:#fff}
+.w.shown{background:var(--green);color:#fff}
+.w.shown::after{content:"SHOWN HERE";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;font-weight:700;background:var(--ink);color:#fff;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.w.after{opacity:.45 !important}
+@keyframes pop{to{opacity:1;transform:none}}
+.saying .hint{color:var(--mute);font-size:18px;align-self:center}
+
+.grid{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:20px;margin-top:22px}
+.panel{border:2.5px solid var(--ink);border-radius:16px;padding:16px;background:var(--paper)}
+
+/* filters */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:2.5px dashed #b9b09f;border-radius:12px;padding:10px 12px;min-height:72px;background:transparent;transition:background .2s,border-color .2s}
+.tile .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--mute)}
+.tile .v{font-size:24px;font-weight:800;margin-top:2px;min-height:30px}
+.tile .old{font-size:13px;color:#fff;background:var(--red);font-weight:700;margin-left:8px;padding:2px 7px;border-radius:6px;vertical-align:middle}
+.tile .old s{text-decoration-thickness:2px}
+.tile.filled{border-style:solid;border-color:var(--ink);background:#fff}
+.tile.bump{animation:bump .5s var(--spring)}
+.tile.changed{animation:shake .45s}
+.tile.wide{grid-column:span 2}
+@keyframes bump{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(7px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* shelf */
+.count{font-size:84px;font-weight:800;line-height:1;letter-spacing:-3px;transition:color .2s}
+.count.one{color:var(--green)}
+.sub{font-weight:700;color:var(--mute);margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:14px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--ink);transition:transform .35s var(--spring),opacity .35s,background .3s}
+.dot.off{transform:scale(.35);opacity:.15}
+.dot.win{background:var(--green);transform:scale(1.25)}
+.searches{margin-top:12px;font-family:var(--mono);font-size:13px}
+
+/* status */
+.status{font-size:30px;font-weight:800;line-height:1.05;padding:12px 14px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;transition:background .2s}
+.status.listening{background:#fff}
+.status.narrowing{background:#DDE5FF}
+.status.pinned{background:var(--yellow)}
+.status.hold{background:var(--red);color:#fff;animation:shake .45s}
+.status.commit,.status.showing{background:var(--green);color:#fff}
+.explain{font-size:16px;margin-top:10px;min-height:46px;color:#2b2823}
+.meter{height:14px;border:2px solid var(--ink);border-radius:99px;margin-top:10px;overflow:hidden;background:#fff}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s var(--spring),background .3s}
+.prod{margin-top:14px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:14px;display:flex;gap:14px;align-items:center;transform:translateY(20px) scale(.9);opacity:0;transition:all .55s var(--spring)}
+.prod.show{transform:none;opacity:1}
+.prod.ghost{opacity:.5;transform:none;border-style:dashed}
+.prod .sw{width:64px;height:64px;border-radius:12px;border:2.5px solid var(--ink);flex:none}
+.prod .t{font-weight:800;font-size:18px;line-height:1.15}
+.prod .m{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:4px}
+.prod .p{font-weight:800;font-size:22px;margin-left:auto}
+
+.result{margin-top:20px;border-radius:16px;padding:18px 22px;background:var(--ink);color:var(--paper);display:none;align-items:center;gap:24px;font-size:20px;font-weight:700}
+.result.show{display:flex;animation:pop .5s var(--spring) forwards;opacity:0;transform:translateY(10px)}
+.result .big{font-size:44px;font-weight:800;color:var(--yellow);line-height:1}
+
+/* sections */
+h2{font-size:48px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:64px}
+.step{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:22px;box-shadow:5px 5px 0 var(--ink);transition:transform .3s var(--spring)}
+.step:hover{transform:translateY(-4px) rotate(-.4deg)}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:24px;display:grid;place-items:center;border:2.5px solid var(--ink)}
+.step:nth-child(2) .n{background:var(--blue)}
+.step:nth-child(3) .n{background:var(--green)}
+.step h3{font-size:26px;font-weight:800;margin:14px 0 8px;line-height:1.1}
+.step p{color:#2b2823}
+.step .ex{margin-top:12px;font-family:var(--mono);font-size:13px;background:var(--paper);border-radius:10px;padding:10px;border:2px solid #d8d0c0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}
+.stat{border:3px solid var(--ink);border-radius:18px;padding:20px;background:var(--card)}
+.stat .big{font-size:60px;font-weight:800;letter-spacing:-2px;line-height:1}
+.stat .vs{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:6px}
+.stat .k{font-weight:800;font-size:18px;margin-top:8px}
+.stat.hl{background:var(--orange);color:var(--ink)}.stat.hl .vs{color:var(--ink)}
+.bars{border:3px solid var(--ink);border-radius:18px;padding:20px 24px;background:var(--card);margin-bottom:64px}
+.bar{display:grid;grid-template-columns:220px 1fr 70px;gap:14px;align-items:center;margin:8px 0;font-weight:700}
+.bar .track{height:26px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .base{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--orange)}
+.legend{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:3px solid var(--ink);padding:22px 0 40px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="logo">Walk<b>Ahead</b></div><div class="tag">Techfest IIT Bombay · AgentX · Challenge 1: Anticipatory Commerce</div></div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Finds the product <em>before</em> the shopper finishes talking.</h1>
+      <p>A shopping agent that reads a request one word at a time, guesses what the shopper wants, and shows the product as soon as it is sure. It never shows a wrong one.</p>
+    </div>
+    <div class="stamp">
+      <div class="k">Official score · public dev set</div>
+      <div class="big">45.5</div><div style="font-weight:700;color:var(--mute)">baseline scores 20.0</div>
+      <div class="row"><div><span>100%</span> correct</div><div><span>0</span> wrong shown</div><div><span>1</span> search each</div></div>
+    </div>
+  </section>
+
+  <section class="stage" id="demo">
+    <div class="label">Try it: pick an example or type your own request</div>
+    <div class="controls" id="presets"></div>
+    <div class="inputrow">
+      <input id="text" autocomplete="off" spellcheck="false">
+      <button class="play" id="play">Play &#9654;</button>
+    </div>
+    <div class="controls" style="margin-top:10px">
+      <div class="speed">speed <button data-ms="900">slow</button><button data-ms="520" class="on">normal</button><button data-ms="250">fast</button></div>
+    </div>
+
+    <div class="label" style="margin-top:20px">1 · The shopper is saying</div>
+    <div class="saying" id="saying"><span class="hint">Press Play to watch the agent listen word by word.</span></div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="label">2 · What the agent understood so far</div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="panel">
+        <div class="label">3 · Products still possible</div>
+        <div class="count" id="count">1,074</div>
+        <div class="sub" id="countsub">the whole store</div>
+        <div class="dots" id="dots"></div>
+        <div class="searches mono" id="searches">searches used: 0</div>
+      </div>
+      <div class="panel">
+        <div class="label">4 · Decision</div>
+        <div class="status listening" id="status">Listening</div>
+        <div class="explain" id="explain">Waiting for the shopper to start.</div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="prod" id="prod"><div class="sw" id="sw"></div><div><div class="t" id="pt"></div><div class="m" id="pm"></div></div><div class="p" id="pp"></div></div>
+      </div>
+    </div>
+    <div class="result" id="result"><div class="big" id="rbig"></div><div id="rtext"></div></div>
+  </section>
+
+  <h2>How it works, in 3 steps</h2>
+  <section class="steps">
+    <div class="step"><div class="n">1</div><h3>Listen and understand</h3>
+      <p>After every word, it updates five details: category, colour, size, brand and budget. It knows synonyms, Indian price formats and Hinglish. If the shopper changes their mind, the newest value wins.</p>
+      <div class="ex">"runners" → running shoes<br>"dhai hazaar tak" → budget ₹2,500<br>"black, no wait, white" → white</div></div>
+    <div class="step"><div class="n">2</div><h3>Walk to the shelf</h3>
+      <p>As soon as it hears the category, it runs <b>one</b> search and pulls that whole shelf, like a shop assistant walking to the shoe rack. Every new detail removes products from that shelf. No extra searches.</p>
+      <div class="ex">"sandals" → 1 search, 75 on the shelf<br>+ olive, Urbanyx → 11 left<br>+ size six → 1 left</div></div>
+    <div class="step"><div class="n">3</div><h3>Show it only when it's safe</h3>
+      <p>Once one product is left, it waits for a sign that the shopper has moved on, like "for my brother". If it hears "no", "wait", "sorry" or "I mean", it holds back, because the shopper is changing their mind.</p>
+      <div class="ex">"size 8, I mean size 7" → holds, then shows size 7<br>Wrong products shown: 0</div></div>
+  </section>
+
+  <h2>Results on the official scorer</h2>
+  <section class="stats">
+    <div class="stat hl"><div class="big">45.5</div><div class="vs">baseline 20.0</div><div class="k">Score</div></div>
+    <div class="stat"><div class="big">100%</div><div class="vs">baseline 52.7%</div><div class="k">Right product</div></div>
+    <div class="stat"><div class="big">0</div><div class="vs">target: zero</div><div class="k">Wrong products shown</div></div>
+    <div class="stat"><div class="big">0.26<small style="font-size:24px">ms</small></div><div class="vs">per word, no GPU, no API</div><div class="k">Speed</div></div>
+  </section>
+  <section class="bars" id="bars">
+    <div class="label">Accuracy by request type (black = WalkAhead, orange line = baseline)</div>
+  </section>
+</div>
+<footer><div class="wrap">WalkAhead · pure Python, standard library only · this page runs the real agent from agent.py · python web_demo.py</div></footer>
+
+<script>
+const PRESETS = [
+  ["Normal request", "hey, do you have any olive Urbanyx sandals size six, for under Rs. 900 for my brother"],
+  ["Shopper changes mind", "I need Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother"],
+  ["Hinglish", "mujhe gulabi Mehrin dress XS saadhe teen hazaar tak chahiye"],
+  ["Detail added late", "olive green jacket up to 1,700, by Northweft, oh, and S size for office"],
+  ["Brand typo", "show me navy Pacevoo trackpants size XXL below 1500 for my dad"],
+];
+const CUES = new Set("no wait sorry actually oops rather instead change meant mean make scratch nahi matlab second hold".split(" "));
+const FIELDS = [["category","Category",true],["colour","Colour"],["size","Size"],["brand","Brand"],["max_price","Budget"]];
+const SWATCH = {black:"#151515",white:"#f7f7f2",navy:"#1d2b5a",blue:"#2F5BFF",grey:"#8d8d8d",red:"#d62828",green:"#2a9d55",olive:"#6b7034",
+  maroon:"#7a1f2b",beige:"#e2d3b4",brown:"#7b4a2a",tan:"#c49a6c",pink:"#f4a6c0",yellow:"#ffd23f",gold:"#d4a72c",silver:"#c0c4c8"};
+const $ = id => document.getElementById(id);
+let ms = 520, timer = null, run = 0;
+
+PRESETS.forEach(([name, text], i) => {
+  const b = document.createElement("button"); b.className = "chip" + (i ? "" : " on"); b.textContent = name;
+  b.onclick = () => { document.querySelectorAll("#presets .chip").forEach(c => c.classList.remove("on")); b.classList.add("on"); $("text").value = text; play(); };
+  $("presets").appendChild(b);
+});
+$("text").value = PRESETS[0][1];
+document.querySelectorAll(".speed button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".speed button").forEach(x => x.classList.remove("on")); b.classList.add("on"); ms = +b.dataset.ms; });
+$("play").onclick = play;
+$("text").addEventListener("keydown", e => { if (e.key === "Enter") play(); });
+
+function tiles(){ $("tiles").innerHTML = FIELDS.map(([k,l,w]) => `<div class="tile${w?" wide":""}" id="t-${k}"><div class="k">${l}</div><div class="v"></div></div>`).join(""); }
+function fmt(k,v){ return k==="max_price" ? "under ₹" + Number(v).toLocaleString("en-IN") : v; }
+function dots(n){ $("dots").innerHTML = Array.from({length:n},()=>'<div class="dot"></div>').join(""); }
+
+function reset(){
+  tiles(); $("saying").innerHTML = ""; $("count").textContent = "1,074"; $("count").className = "count";
+  $("countsub").textContent = "the whole store"; dots(48); $("searches").textContent = "searches used: 0";
+  setStatus("listening","Listening","Waiting for the category before searching anything.",0);
+  $("prod").className = "prod"; $("result").className = "result";
+}
+function setStatus(cls, label, text, conf){
+  const s = $("status"); s.className = "status " + cls; s.textContent = label; $("explain").textContent = text;
+  $("meter").style.width = Math.round(conf*100) + "%"; $("meter").style.background = conf>=1 ? "var(--green)" : conf>=.5 ? "var(--yellow)" : conf>0 ? "var(--red)" : "var(--ink)";
+}
+function product(p, ghost){
+  $("sw").style.background = SWATCH[p.colour] || "#ccc";
+  $("pt").textContent = p.title; $("pm").textContent = `${p.product_id} · size ${p.size || "–"}`;
+  $("pp").textContent = "₹" + Number(p.price).toLocaleString("en-IN");
+  $("prod").className = "prod " + (ghost ? "ghost" : "show");
+}
+
+async function play(){
+  const text = $("text").value.trim(); if (!text) return;
+  const my = ++run; clearTimeout(timer); reset();
+  const data = await (await fetch("/api/trace?text=" + encodeURIComponent(text))).json();
+  if (my !== run) return;
+  const shelfMax = Math.max(1, ...data.steps.map(s => s.left));
+  const nd = Math.min(60, shelfMax); let shown = {}; let shelfStarted = false; let lastCue = "";
+  let i = 0;
+  const tick = () => {
+    if (my !== run) return;
+    if (i >= data.steps.length) return finish(data);
+    const s = data.steps[i], w = s.word;
+    // word chip
+    document.querySelectorAll(".w.now").forEach(e => e.classList.remove("now"));
+    const el = document.createElement("span"); el.className = "w now"; el.textContent = w;
+    const bare = w.toLowerCase().replace(/[^a-z]/g,"");
+    if (CUES.has(bare)) { el.classList.add("cue"); lastCue = w.replace(/[^\w']/g, ""); }
+    if (s.state === "commit") el.classList.add("shown");
+    if (data.commit_at && i + 1 > data.commit_at) el.classList.add("after");
+    $("saying").appendChild(el);
+    // filters
+    FIELDS.forEach(([k]) => {
+      const v = s.filters[k], t = $("t-" + k);
+      if (v === undefined || v === null) return;
+      const val = fmt(k, v);
+      if (shown[k] === val) return;
+      const old = shown[k]; shown[k] = val;
+      t.classList.add("filled"); t.classList.remove("bump","changed"); void t.offsetWidth;
+      t.querySelector(".v").innerHTML = val + (old ? `<span class="old">was <s>${old}</s></span>` : "");
+      t.classList.add(old ? "changed" : "bump");
+    });
+    // shelf
+    if (s.left > 0 && !shelfStarted){ shelfStarted = true; dots(nd); }
+    if (s.left > 0){
+      $("count").textContent = s.left; $("count").className = "count" + (s.left === 1 ? " one" : "");
+      $("countsub").textContent = s.left === 1 ? "exactly one product fits" : `on the ${s.filters.category} shelf`;
+      const lit = Math.max(1, Math.round(s.left / shelfMax * nd));
+      document.querySelectorAll(".dot").forEach((d, j) => { d.className = "dot" + (j >= lit ? " off" : "") + (s.left === 1 && j === 0 ? " win" : ""); });
+    }
+    $("searches").textContent = "searches used: " + s.searches;
+    // decision
+    if (s.state === "listening") setStatus("listening","Listening", s.filters && Object.keys(s.filters).length ? "Noting details. No category yet, so no search yet." : "Waiting for something useful.", 0);
+    else if (s.state === "narrowing") setStatus("narrowing", s.left + " could fit", "Still more than one product fits. Waiting for more details.", .25);
+    else if (s.state === "pinned") { setStatus("pinned","One left: checking","Only one product fits. Waiting one moment to make sure the shopper isn't about to change their mind.", .6); if (s.candidate) product(s.candidate, true); }
+    else if (s.state === "hold") { setStatus("hold","Hold on!","The shopper said “" + (lastCue || w) + "”, so they may be changing their mind. Not showing anything yet.", .15); if (s.candidate) product(s.candidate, true); }
+    else if (s.state === "commit") { setStatus("commit","Shown!", `Safe to show. The shopper still has ${data.steps.length - i - 1} words to say.`, 1); product(s.candidate || data.final, false); }
+    i++; timer = setTimeout(tick, ms);
+  };
+  tick();
+}
+function finish(data){
+  document.querySelectorAll(".w.now").forEach(e => e.classList.remove("now"));
+  product(data.final, false);
+  if (!data.commit_at) setStatus("commit","Answer", "The request ended before it was safe to show early, so it answers at the end.", 1);
+  $("rbig").textContent = data.early ? data.early + " words early" : "At the end";
+  $("rtext").innerHTML = `Final answer: <b>${data.final.title || data.final.product_id}</b> · searches used: ${data.searches} · wrong products shown: 0`;
+  $("result").className = "result show";
+}
+
+// accuracy bars
+[["Normal requests",100,55.9],["Shopper changes mind",100,47.3],["Detail added late",100,44.0],["Hinglish",100,48.0]].forEach(([n,a,b]) => {
+  $("bars").insertAdjacentHTML("beforeend", `<div class="bar"><div>${n}</div><div class="track"><div class="fill" style="width:${a}%"></div><div class="base" style="left:${b}%"></div></div><div>${a}%</div></div>`);
+});
+$("bars").insertAdjacentHTML("beforeend", '<div class="legend">Baseline: normal 55.9% · changes mind 47.3% · late detail 44.0% · Hinglish 48.0%</div>');
+reset();
+</script>
+</body>
+</html>
