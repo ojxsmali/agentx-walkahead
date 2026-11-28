@@ -1,0 +1,70 @@
+# WalkAhead: an anticipatory shopping agent
+
+Techfest IIT Bombay 2026–27 · AgentX · **Challenge 1: Anticipatory Commerce**
+
+A good sales assistant starts walking to the shelf halfway through *"black running shoes, size nine,
+under two thousand…"*. WalkAhead does the same: it reads a request one word at a time, keeps a running
+reading of the shopper's filters, pulls the right shelf with a single search, and shows the product
+as soon as it is safe to, without ever showing the wrong one.
+
+## Results on the public dev set (`dev.jsonl`, 300 requests)
+
+| | Baseline | **WalkAhead** |
+|---|---|---|
+| Score | 20.0 | **45.5** |
+| Accuracy | 0.527 | **1.000** |
+| Wrong commits | 0 | **0** |
+| Earliness (share of request still to come) | 0.0% | **9.2%** (best possible 16.3%) |
+| Searches per request | 1.53 | **1.00** (zero wasted) |
+| Latency | – | **0.26 ms per word**, CPU only |
+
+| Tag | n | Accuracy | Wrong commits | Score |
+|---|---|---|---|---|
+| plain | 177 | 1.000 | 0 | 46.2 |
+| correction | 55 | 1.000 | 0 | 44.8 |
+| late_constraint | 50 | 1.000 | 0 | 43.3 |
+| code_mixed (Hindi–English) | 25 | 1.000 | 0 | 47.0 |
+
+The hidden test set uses wording that isn't in `dev.jsonl`, so we also built our own **stress
+set** (`stress.py`). It contains 300 requests with new phrasings: typos in brand names, "on second
+thought", "₹2.5k", "2500/-", "UK10", "dhai hazaar tak", "frock", "kicks" and more. The agent scores
+**45.5** on it, with accuracy 1.000 and 0 wrong commits. A second stress set built with a different
+random seed scores 45.7, also with 0 wrong commits.
+
+Full per-request logs: [`outputs/dev_results.jsonl`](outputs/dev_results.jsonl) and
+[`outputs/stress_results.jsonl`](outputs/stress_results.jsonl). The printed summaries are in
+`outputs/*_score.txt`.
+
+## Run it
+
+Python 3.9+ and the standard library only. Nothing to install, and no API keys.
+
+```
+cd starter_kit/ps1-anticipatory-commerce
+python evaluate.py --agent ../../agent.py                       # official scorer on dev.jsonl
+python evaluate.py --agent ../../agent.py --log ../../outputs/dev_results.jsonl
+python evaluate.py --agent ../../agent.py --data ../../stress.jsonl --no-baseline
+
+cd ../..
+python demo.py --dev 12                                          # watch one dev request live
+python demo.py "mujhe gulabi Mehrin dress XS saadhe teen hazaar tak chahiye"
+python demo.py                                                   # type your own requests
+python stress.py                                                 # rebuild the stress set
+python tune.py 0 1 2                                             # sweep the commit delay
+```
+
+## Files
+
+| File | What it is |
+|---|---|
+| `agent.py` | The agent: `Reader` (words → filters) and `Agent` (shelf, pin, commit, final check) |
+| `demo.py` | Live terminal demo that shows each word, the filters read so far, products left and commits |
+| `stress.py` / `stress.jsonl` | Our own out-of-distribution test set |
+| `tune.py` | Sweeps the commit delay and reports score on each half of dev, to check for overfitting |
+| `ARCHITECTURE.md` | One-page architecture note |
+| `outputs/` | Scorer outputs on the public dev set and the stress set |
+| `starter_kit/` | The organisers' kit, unchanged (`catalogue.csv`, `search.py`, `dev.jsonl`, `evaluate.py`) |
+
+At run time the agent never reads `dev.jsonl` or any test data. It reads `catalogue.csv` once to
+learn its vocabulary (brand names, which categories have sizes) and looks up every product through
+the counted `tools.search`.
