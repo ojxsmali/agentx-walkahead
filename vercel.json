@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/trace.py": {
+      "includeFiles": "{starter_kit/**,agent.py,web_demo.py}"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/web/index.html" }
+  ]
+}
