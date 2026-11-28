@@ -39,7 +39,7 @@ Full per-request logs: [`outputs/dev_results.jsonl`](outputs/dev_results.jsonl) 
 
 Python 3.9+ and the standard library only. Nothing to install, and no API keys.
 
-**Visual demo:** run `python web_demo.py` and open http://localhost:8765. The page runs the real
+**Live demo:** https://walkahead.vercel.app. To run it locally, run `python web_demo.py` and open http://localhost:8765. The page runs the real
 agent and shows, word by word, what it understood, how many products are left, and when it decides
 to show one.
 
