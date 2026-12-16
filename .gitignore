@@ -4,3 +4,4 @@
 ROUND1_SUBMISSION/
 
 .vercel
+.env*

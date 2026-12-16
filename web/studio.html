@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · WalkAhead</title>
+<link rel="stylesheet" href="/assets/wa.css?v=14">
+<style>
+.top{padding:44px 0 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.top p{color:var(--ink2)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.src{padding:20px;text-align:left;border:1px solid var(--line);border-radius:20px;transition:border-color .2s,background .2s;display:flex;flex-direction:column;gap:6px}
+.src:hover{border-color:var(--line2)}
+.src[aria-pressed=true]{border-color:var(--go);background:var(--go-soft)}
+.src b{font-size:18px;letter-spacing:-.02em}
+.src span{color:var(--mute);font-size:14px}
+.drop{border-style:dashed}
+.run{display:flex;gap:12px;align-items:center;margin:18px 0 8px;flex-wrap:wrap}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.pipe div{border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden;transition:border-color .3s}
+.pipe div b{display:block;font-size:16px}
+.pipe div span{font-size:13px;color:var(--mute)}
+.pipe div i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--go);transition:width .6s var(--ease)}
+.pipe div.on{border-color:var(--line2)}
+.pipe div.done i{width:100%}
+.out{display:none}
+.out.show{display:block}
+.verdict{padding:28px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:12px;align-items:center}
+.verdict h2{font-size:44px;font-weight:900;letter-spacing:-.045em;line-height:.95}
+.verdict .k b{display:block;font-size:40px}
+.verdict .k span{font-size:13px;color:var(--mute)}
+.verdict.ok{border-color:color-mix(in srgb,var(--go) 50%,transparent)}
+.verdict.no{border-color:color-mix(in srgb,var(--hold) 50%,transparent)}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+.vrow{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.vrow:last-child{border-bottom:0}
+.vrow .label{padding-top:4px}
+.forms{display:flex;gap:5px;flex-wrap:wrap}
+.sw .r{display:grid;grid-template-columns:70px 1fr 56px 80px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.sw .bar{height:24px;border-radius:7px;background:var(--chip);overflow:hidden}
+.sw .bar i{display:block;height:100%;background:var(--line2);border-radius:7px;transition:width .8s var(--ease)}
+.sw .r.best .bar i{background:var(--go)}
+.sw .wr{font-family:var(--mono);font-size:11.5px;text-align:right}
+.sw .wr.bad{color:var(--hold)}
+.try{display:flex;gap:8px;margin-top:12px}
+.try input{flex:1;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-family:var(--sans);font-size:16px;padding:0 14px;outline:none}
+.try input:focus{border-color:var(--go)}
+.samples td{font-size:14px}
+@media (max-width:1000px){.top,.cols{grid-template-columns:1fr}.pick,.pipe{grid-template-columns:1fr 1fr}.verdict{grid-template-columns:1fr 1fr}}
+html.embed .top{padding-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap" style="padding-bottom:70px">
+  <div class="top">
+    <div><span class="label">WalkAhead Studio</span><h1 class="h2" data-rise="now" style="margin-top:16px">Any store,<br>certified in seconds.</h1></div>
+    <p>Give Studio a product list. It builds the agent's vocabulary from the store's own rows, writes test requests from the store's own products, and runs every one word by word with the organisers' scoring rules. Nothing here was tuned for the store you pick.</p>
+  </div>
+  <div class="pick" id="pick">
+    <button class="src" data-s="kesar" aria-pressed="true"><span class="label">Demo store</span><b>Kesar &amp; Co.</b><span>540 products of Indian ethnic wear, made up for this demo. The agent never saw it while we built it.</span></button>
+    <button class="src" data-s="kit" aria-pressed="false"><span class="label">Starter kit</span><b>Organisers' catalogue</b><span>1,074 products. Studio writes its own requests, different from dev.jsonl.</span></button>
+    <label class="src drop" id="drop" tabindex="0"><span class="label">Your store</span><b>Upload a CSV</b><span>Columns: product_id, title, brand, category, colour, size, price, description.</span><input type="file" id="file" accept=".csv,text/csv" hidden></label>
+  </div>
+  <div class="run"><button class="btn go" id="go">Build and certify</button><span class="small" id="runNote">150 generated requests · seed <span id="seed">7</span> · <button class="small" id="reseed" style="text-decoration:underline">new seed</button></span></div>
+  <div class="pipe" id="pipe">
+    <div><b>Read</b><span>parse and check the CSV</span><i></i></div>
+    <div><b>Vocabulary</b><span>categories, colours, brands, sizes</span><i></i></div>
+    <div><b>Generate</b><span>plain, corrections, late, Hinglish, typos</span><i></i></div>
+    <div><b>Certify</b><span>official scoring + wait sweep</span><i></i></div>
+  </div>
+  <div class="out" id="out">
+    <div class="card verdict" id="verdict"></div>
+    <div class="cols">
+      <div class="card pad"><b class="h3">What the agent will understand</b><div id="vocab" style="margin-top:12px"></div></div>
+      <div>
+        <div class="card pad"><b class="h3">How long to wait after one fits</b><p class="small" style="margin-top:6px">The same generated requests, at each wait.</p><div class="sw" id="sweep" style="margin-top:10px"></div></div>
+        <div class="card pad" style="margin-top:14px"><b class="h3">Try this store</b><p class="small" style="margin-top:6px">Type a request for the store you just certified.</p>
+          <div class="try"><input id="tryIn" placeholder="teal saree from Taana under 5000" autocomplete="off"><button class="runbtn" id="tryGo">Ask</button></div>
+          <div id="tryOut" style="margin-top:12px"></div></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><b class="h3">Sample of the generated tests</b>
+      <table class="samples" style="margin-top:10px"><thead><tr><th>Request (written by Studio)</th><th>Type</th><th>Shown at</th><th>Result</th></tr></thead><tbody id="samples"></tbody></table>
+      <div id="fails"></div></div>
+  </div>
+</main>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/wa.js?v=14"></script>
+<script>
+const {$, $$, esc, rupee, pct, wait} = WA;
+const EMBED = new URLSearchParams(location.search).has("embed"), AUTO = new URLSearchParams(location.search).has("autoplay");
+if(!EMBED) WA.nav("/studio"); else document.documentElement.classList.add("embed"); WA.motion();
+let src = "kesar", csv = null, store = "kesar", seed = 7;
+$("#pick").onclick = e => { const b = e.target.closest("button.src"); if(!b) return; $$("#pick .src").forEach(x=>x.setAttribute("aria-pressed", x===b)); src = b.dataset.s; csv = null; };
+$("#file").onchange = async e => { const f = e.target.files[0]; if(!f) return; csv = await f.text(); src = "upload"; $$("#pick .src").forEach(x=>x.setAttribute("aria-pressed", x.id==="drop")); $("#drop b").textContent = f.name; };
+$("#drop").onkeydown = e => { if(e.key==="Enter"||e.key===" ") $("#file").click(); };
+$("#reseed").onclick = () => { seed = Math.floor(Math.random()*9000)+10; $("#seed").textContent = seed; };
+const TAG = {plain:"plain",correction:"change of mind",late_constraint:"late detail",code_mixed:"Hinglish"};
+
+$("#go").onclick = async () => {
+  const P = $$("#pipe div"); P.forEach(d=>d.className=""); $("#out").classList.remove("show"); $("#go").disabled = true;
+  const stepTo = async i => { P[i].classList.add("on"); await wait(220); P[i].classList.add("done"); };
+  stepTo(0);
+  const url = `/api/studio?n=150&seed=${seed}` + (src==="upload" ? "" : `&store=${src}`);
+  const req = src==="upload" ? fetch(url, {method:"POST", body: csv, headers:{"Content-Type":"text/csv"}}) : fetch(url);
+  await wait(300); stepTo(1); await wait(300); P[2].classList.add("on");
+  let r; try{ r = await (await req).json(); }catch(e){ WA.toast("Studio needs the WalkAhead server"); $("#go").disabled=false; return; }
+  P[2].classList.add("done"); await stepTo(3);
+  $("#go").disabled = false;
+  if(!r.ok){ WA.toast((r.problems||["Could not read the CSV"])[0]); return; }
+  store = r.store; show(r);
+};
+function show(r){
+  const v = r.vocabulary, rep = r.report, ok = rep.certified;
+  $("#verdict").className = "card verdict " + (ok ? "ok" : "no");
+  $("#verdict").innerHTML = `<div><span class="label">${esc(r.title)}</span><h2 style="margin-top:8px;color:${ok?"var(--go)":"var(--hold)"}">${ok?"Certified safe":"Not safe yet"}</h2><p class="small" style="margin-top:6px">${rep.requests} requests in ${rep.seconds} s · recommended wait: ${rep.recommended_delay ?? "none safe"}</p></div>
+    <div class="k"><b class="num">${v.products.toLocaleString("en-IN")}</b><span>products</span></div>
+    <div class="k"><b class="num">${pct(rep.accuracy)}</b><span>right product · keyword baseline ${pct(rep.baseline_accuracy)}</span></div>
+    <div class="k"><b class="num" style="color:${rep.wrong_commits?"var(--hold)":"var(--go)"}">${rep.wrong_commits}</b><span>wrong products shown</span></div>
+    <div class="k"><b class="num">${pct(rep.early_share)}</b><span>of the request still to come when shown</span></div>`;
+  $("#vocab").innerHTML =
+    `<div class="vrow"><span class="label">Categories</span><div>${v.categories.map(c=>`<div style="margin-bottom:8px"><b>${esc(c.value)}</b> <span class="small">${c.count} products</span><div class="forms" style="margin-top:4px">${c.forms.filter(f=>f!==c.value).map(f=>`<span class="pill ${c.known?"go":""}">${esc(f)}</span>`).join("")}</div></div>`).join("")}</div></div>
+     <div class="vrow"><span class="label">Colours</span><div class="forms">${v.colours.map(c=>`<span class="pill" title="${esc(c.forms.join(", "))}">${esc(c.value)}${c.forms.length>1?` +${c.forms.length-1}`:""}</span>`).join("")}</div></div>
+     <div class="vrow"><span class="label">Brands</span><div class="forms">${v.brands.map(b=>`<span class="pill">${esc(b)}</span>`).join("")}</div></div>
+     <div class="vrow"><span class="label">Sizes</span><div class="forms">${v.sizes.map(s=>`<span class="pill">${esc(s)}</span>`).join("")}</div></div>
+     <div class="vrow"><span class="label">Prices</span><div>${rupee(v.price[0])} to ${rupee(v.price[1])} · ${v.phrases} phrases in total</div></div>`;
+  const mx = Math.max(...rep.sweep.map(s=>s.score)), best = rep.recommended_delay;
+  $("#sweep").innerHTML = rep.sweep.map(s=>`<div class="r ${s.delay===best?"best":""}"><span class="mono small">wait ${s.delay}</span><div class="bar"><i style="width:${(Math.max(0,s.score)/mx*100).toFixed(1)}%"></i></div><b>${s.score.toFixed(1)}</b><span class="wr ${s.wrong?"bad":""}">${s.wrong} wrong</span></div>`).join("");
+  $("#samples").innerHTML = rep.samples.map(s=>`<tr><td>${esc(s.text)}</td><td><span class="pill">${s.tags.length?TAG[s.tags[0]]:"plain"}</span></td><td class="mono">${s.commit_at?`word ${s.commit_at}/${s.words}`:`end (${s.words})`}</td><td>${s.correct?'<span class="pill go">right</span>':'<span class="pill hold">missed</span>'}</td></tr>`).join("");
+  $("#fails").innerHTML = rep.fails.length ? `<p class="small" style="margin-top:14px">${rep.fails.length} request(s) to review:</p>` + rep.fails.map(f=>`<div class="small" style="margin-top:4px">· ${esc(f.text)}</div>`).join("") : `<p class="small" style="margin-top:14px">No failures to review.</p>`;
+  $("#tryIn").placeholder = v.categories[0] ? `${v.colours[0]?.value||""} ${v.categories[0].value} from ${v.brands[0]} under ${Math.round(v.price[1]/2/100)*100}` : "";
+  $("#out").classList.add("show");
+  if(window.gsap && !WA.reduce) gsap.from("#out > *", {y:24, opacity:0, duration:.9, ease:"expo.out", stagger:.08});
+}
+async function tryIt(){ const t=$("#tryIn").value.trim()||$("#tryIn").placeholder; if(!t) return; let d; try{ d=await WA.trace(t,{store}); }catch(e){ WA.toast("Server unreachable"); return; }
+  const p = d.exact ? d.final : d.alternatives[0];
+  $("#tryOut").innerHTML = `<div class="words" style="margin-bottom:10px">${d.steps.map(s=>`<span class="w ${s.state}" style="font-size:15px">${esc(s.word)}</span>`).join("")}</div>${p&&p.title&&!d.ask?`<div class="prod ${d.exact?"shown":"near"}">${WA.prodHTML(p)}</div>`:""}<p class="small" style="margin-top:8px">“${esc(d.reply)}”</p>`; }
+$("#tryGo").onclick = tryIt; $("#tryIn").onkeydown = e => { if(e.key==="Enter") tryIt(); };
+if(AUTO){ setTimeout(()=>$("#go").click(), 900); setTimeout(()=>{ const t0=performance.now(); const f=n=>{ const p=Math.min(1,(n-t0)/9000); scrollTo(0, p*(document.body.scrollHeight-innerHeight)*.75); if(p<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, 3600); }
+</script>
+</body>
+</html>

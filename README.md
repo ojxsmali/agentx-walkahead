@@ -7,6 +7,22 @@ under two thousand…"*. WalkAhead does the same: it reads a request one word at
 reading of the shopper's filters, pulls the right shelf with a single search, and shows the product
 as soon as it is safe to, without ever showing the wrong one.
 
+## Finals (16 Dec 2026): what is new
+
+**Live:** https://walkaheadai.vercel.app · jury bench `/demo` · Studio `/studio` · store console `/console` · caller `/call` · deck `/deck` · FAQ `/faq`
+
+| | |
+|---|---|
+| Official scorer, dev set | **45.4** (baseline 20.0), accuracy 1.000, **0 wrong commits**, 1.03 searches/request, 0.31 ms/word |
+| Our stress set (new wording) | 45.6, accuracy 1.000, 0 wrong |
+| Studio, 1,600 generated requests, 2 stores × 4 seeds | accuracy 1.000, 0 wrong at wait 1 (wait 0: 2–10 wrong every time) |
+
+- `studio.py`: **WalkAhead Studio** turns any catalogue into a checked agent: builds the vocabulary from the store's own rows, writes tests from its products, scores them with the organisers' `score_one`, certifies only at 0 wrong. `python studio.py stores/kesar-and-co.csv`.
+- `stores/kesar-and-co.csv`: a fictional second store (540 ethnic-wear products) the agent never saw while being built.
+- `agent.py`: brand-first shelf, open-budget guard, Hindi colour forms, "any colour but X", "cheapest", "one piece", vocabulary built from any catalogue (store synonyms win). Round-1 agent kept as `agent_r1.py`.
+- `voicefix.py`: speech clean-up, used only for voice input: Devanagari → Hinglish, snapping misheard brand names to the catalogue ("cuddle va" → Kudova), and picking the best of the browser's speech guesses.
+- `web_demo.py`: the server for the site, the live API (`/api/trace`, `/api/bench`, `/api/studio`, `/api/voice`) and live call rooms.
+
 ## Results on the public dev set (`dev.jsonl`, 300 requests)
 
 | | Baseline | **WalkAhead** |
