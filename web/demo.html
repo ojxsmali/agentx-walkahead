@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jury bench · WalkAhead</title>
+<link rel="stylesheet" href="/assets/wa.css?v=14">
+<style>
+.top{padding:44px 0 22px;display:flex;align-items:end;gap:30px;flex-wrap:wrap}
+.top .h2{flex:1;min-width:320px}
+.top p{color:var(--ink2);max-width:460px}
+.bench{overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+.seg button{height:32px;padding:0 14px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--mute);transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar .sp{flex:1}
+.bar label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.seg.sm button{height:28px;padding:0 10px;font-family:var(--mono);font-size:12px}
+.in{display:flex;gap:10px;padding:18px 18px 6px}
+.in .f{flex:1}
+.in input{width:100%;height:60px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-family:var(--sans);font-size:21px;letter-spacing:-.01em;padding:0 20px;outline:none;transition:border-color .2s,box-shadow .2s}
+.in input:focus{border-color:var(--go);box-shadow:0 0 0 4px var(--go-soft)}
+.in input::placeholder{color:var(--mute)}
+.mic{width:60px;height:60px;border-radius:16px;border:1px solid var(--line2);display:grid;place-items:center;transition:all .2s}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--hold);border-color:var(--hold);color:var(--hold-ink);animation:ring 1.3s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--hold-soft)}100%{box-shadow:0 0 0 18px transparent}}
+.gobtn{height:60px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;padding:0 24px;transition:transform .25s var(--spring),background .2s}
+.gobtn:hover{background:var(--go);color:var(--go-ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 18px 4px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink2);transition:all .2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.hint{padding:8px 20px 0;font-family:var(--mono);font-size:11.5px;color:var(--mute);min-height:24px}
+.hint .rec{color:var(--hold)}
+.stagew{padding:22px 20px 24px;min-height:100px;border-bottom:1px solid var(--line)}
+.stagew .words{min-height:56px}
+.board{display:grid;grid-template-columns:1.2fr .8fr 1.15fr}
+.board>div{padding:22px;border-right:1px solid var(--line)}
+.board>div:last-child{border-right:0}
+.board .label{display:block;margin-bottom:12px}
+.cnt b{font-size:96px}
+.cnt span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.mini div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.mini span{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.why{color:var(--ink2);font-size:15px;margin:12px 0 14px;min-height:44px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.say{margin-top:12px;border-left:2px solid var(--go);padding:4px 0 4px 12px;font-size:15px;color:var(--ink2);min-height:24px}
+.say:empty{display:none}
+.race{padding:20px 22px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.race .row{display:grid;grid-template-columns:150px 1fr 140px;gap:16px;align-items:center}
+.race .row b{font-size:16px;display:block}
+.race .row span{font-size:12.5px;color:var(--mute)}
+.race .track{height:10px;gap:4px}
+.race .res{text-align:right;font-family:var(--mono);font-size:12px}
+.race .res b{font-family:var(--sans);font-size:18px}
+.log{margin:14px 0 60px;overflow:hidden}
+.log .hd{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.log .tot{margin-left:auto;display:flex;gap:18px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.log .tot b{color:var(--ink);font-family:var(--sans);font-size:15px}
+td.q{max-width:460px}
+.empty td{color:var(--mute);text-align:center;padding:28px}
+@media (max-width:1000px){.board{grid-template-columns:1fr}.board>div{border-right:0;border-bottom:1px solid var(--line)}.race .row{grid-template-columns:90px 1fr 90px}}
+html.embed .top{display:none}html.embed main{padding-top:14px}html.embed .log{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1 class="h2" data-rise="now">Jury, try<br>to break it.</h1>
+    <p>Type or speak any request, in English or Hinglish. Change your mind halfway, add a detail late, misspell a brand. Every word goes to the same agent the official scorer runs.</p>
+  </div>
+  <div class="card bench">
+    <div class="bar">
+      <div class="seg" id="modes"><button data-m="type" aria-pressed="true">Type</button><button data-m="voice" aria-pressed="false">Speak</button><button data-m="replay" aria-pressed="false">Replay</button></div>
+      <div class="seg" id="stores"><button data-s="kit" aria-pressed="true">Starter-kit store</button><button data-s="kesar" aria-pressed="false">Kesar &amp; Co. (never seen)</button></div>
+      <div class="sp"></div>
+      <label>wait <span class="seg sm" id="segD"><button data-v="0">0</button><button data-v="1" aria-pressed="true">1</button><button data-v="2">2</button></span></label>
+      <label>max searches <span class="seg sm" id="segM"><button data-v="1">1</button><button data-v="2" aria-pressed="true">2</button><button data-v="5">5</button></span></label>
+    </div>
+    <div class="in">
+      <div class="f"><input id="q" autocomplete="off" spellcheck="false" placeholder="black Pacevo running shoes size nine under four thousand" aria-label="Shopping request"></div>
+      <button class="mic" id="mic" title="Speak (M)" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="gobtn" id="go">Finish ⏎</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="hint" id="hint">Each word is sent when you press space. Enter runs the final check and logs the test.</div>
+    <div class="stagew"><div class="words" id="words"><span class="small">The words appear here the way the agent hears them.</span></div></div>
+    <div class="board">
+      <div><span class="label">What it understood</span><div class="tiles" id="tiles"></div>
+        <div style="margin-top:18px"><div style="display:flex;justify-content:space-between" class="label"><span>Confidence to show it now</span><span id="confv">0.00</span></div><div class="meter" id="meter"><i></i></div></div></div>
+      <div class="cnt"><span class="label">Still on the shelf</span><b class="num" id="cnt">–</b><span id="cntSub">no shelf pulled yet</span>
+        <div class="mini"><div><b id="mS">0</b><span>searches</span></div><div><b id="mMs">0.00</b><span>ms per word</span></div></div></div>
+      <div><span class="label">Decision</span><span class="status listening" id="st"><i></i>Waiting for words</span>
+        <div class="why" id="why">Nothing heard yet.</div>
+        <div class="prod ghost" id="prod">No product yet</div>
+        <div class="opts" id="opts"></div>
+        <div class="say" id="say"></div></div>
+    </div>
+    <div class="race">
+      <div class="row"><div><b>WalkAhead</b><span>shows it when safe</span></div><div class="track" id="tA"></div><div class="res" id="rA">–</div></div>
+      <div class="row"><div><b>Baseline</b><span>waits for the end</span></div><div class="track" id="tB"></div><div class="res" id="rB">–</div></div>
+    </div>
+  </div>
+  <div class="card log">
+    <div class="hd"><b class="h3">Jury test log</b><span class="small">every finished request is scored here</span>
+      <div class="tot"><span>tests <b id="tN">0</b></span><span>right <b id="tR">0</b></span><span>wrong shown <b id="tW">0</b></span><span>changes of mind caught <b id="tC">0</b></span><button class="chip" id="clr">clear</button></div></div>
+    <table><thead><tr><th>#</th><th>Request</th><th>Shown at</th><th>Final product</th><th>Searches</th><th>Result</th></tr></thead><tbody id="log"><tr class="empty"><td colspan="6">No tests yet.</td></tr></tbody></table>
+  </div>
+</main>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/wa.js?v=14"></script>
+<script>
+const {$, $$, esc, rupee, pct, wait} = WA;
+const EMBED = new URLSearchParams(location.search).has("embed"), AUTO = new URLSearchParams(location.search).has("autoplay");
+if(!EMBED) WA.nav("/demo"); else document.documentElement.classList.add("embed"); WA.motion();
+const FIELDS=[["category","Category"],["colour","Colour"],["size","Size"],["brand","Brand"],["max_price","Budget"]];
+const EX = {kit:[["Change of mind","I need Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother"],["Hinglish","Pacevo ke running shoes chahiye, nau number, kaale rang mein"],["Late detail","show me maroon size M, oops, XS Tanaro kurta max 1500 for a wedding"],["Brand typo","white Pacevoo sneakers size 9 under 4k please"],["Brand we don't stock","I want Nike shoes size 9"],["Too vague","I want a watch"],["Budget in words","Urbanyx olive green hooded sweatshirt small below one thousand five hundred"]],
+  kesar:[["Ghagra","mujhe rani pink ghagra chahiye size S, Banno se"],["Change of mind","teal saree from Taana, no wait, from Noorani under 5000"],["Jutti","jutti off white size 6 under 1000 for my dad"],["Head noun","I want a jacket in teal L"]]};
+let S={delay:1,max_searches:2,store:"kit",voice:false}, LANG="en-IN", mode="type", seq=0, last=null, replayT=null;
+const log=[];
+$("#tiles").innerHTML = FIELDS.map(([k,l])=>`<div class="tile" data-k="${k}"><div class="k">${l}</div><div class="v none">–</div></div>`).join("");
+function chips(){ $("#chips").innerHTML = EX[S.store].map(([l],i)=>`<button class="chip" data-i="${i}">${esc(l)}</button>`).join(""); }
+chips();
+const tr = t => WA.trace(t, S);
+
+function render(d, upto, o={}){
+  const {partial="", done=false} = o, steps = d ? d.steps.slice(0,upto) : [], st = steps[steps.length-1];
+  const W=$("#words"), have=W.querySelectorAll(".w:not(.typing)").length;
+  if(!steps.length && !partial) W.innerHTML = `<span class="small">The words appear here the way the agent hears them.</span>`;
+  else W.innerHTML = steps.map((s,i)=>`<span class="w ${s.state}${i>=have?" in":""}" title="${esc(s.why)}">${esc(s.word)}</span>`).join("") + (partial?`<span class="w typing">${esc(partial)}</span>`:"");
+  const f = st ? st.filters : {};
+  $$("#tiles .tile").forEach(t=>{ const k=t.dataset.k, v=f[k], el=t.querySelector(".v"), nv = v==null?"–":(k==="max_price"?"≤ "+rupee(v):v);
+    if(el.textContent!==String(nv)){ el.textContent=nv; el.classList.toggle("none",v==null); t.classList.toggle("on",v!=null); if(v!=null){ t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); } } });
+  const c = st?st.confidence:0; $("#meter i").style.width = Math.min(100,c*100)+"%"; $("#meter").classList.toggle("full", c>=1 || (st && ["commit","showing"].includes(st.state))); $("#confv").textContent=c.toFixed(2);
+  $("#cnt").textContent = st && st.shelf ? st.left : "–";
+  $("#cntSub").textContent = !st || !st.shelf ? "no shelf pulled yet" : `on the ${st.shelf[0]==="brand"?st.shelf[1]+" (brand) ":st.shelf[1]+" "}shelf`;
+  $("#mS").textContent = st?st.searches:0; $("#mMs").textContent = steps.length ? (steps.reduce((a,s)=>a+s.ms,0)/steps.length).toFixed(2) : "0.00";
+  let state = st?st.state:"listening", label = st ? undefined : "Waiting for words";
+  if(done && d){ const asking = d.ask || /\?$/.test(d.reply||"") && !(d.exact && d.final && d.final.title);
+    if(asking){ state="narrowing"; label="Asking one question"; }
+    else if(d.exact && d.final && d.final.title){ state="done"; label="Final check passed"; }
+    else if(d.alternatives && d.alternatives.length){ state="pinned"; label="Closest product offered"; }
+    else { state="listening"; label="Not in this store"; } }
+  WA.status($("#st"), state, label);
+  let why = st ? st.why : "Nothing heard yet.";
+  if(done && d){ why = d.ask ? `${d.fits} products fit, so it asks the one question that narrows them most.` : (/\?$/.test(d.reply||"") && !(d.exact && d.final && d.final.title)) ? "Not enough to pick a product yet, so it asks instead of guessing." : d.commit_at ? `Shown after word ${d.commit_at} of ${d.words.length}: ${d.early} word${d.early===1?"":"s"} before the shopper finished. The full request agrees.` : d.exact ? "Matched on the final check against the full request." : d.alternatives.length ? "Nothing fits every detail, so it offers the closest product and says what differs." : "Nothing in the store fits."; }
+  $("#why").textContent = why;
+  const P=$("#prod"); let p=null, cls="";
+  if(done && d){ if(d.ask || !(d.exact && d.final && d.final.title) && !d.alternatives.length){ p=null; } else if(d.exact && d.final.title){ p=d.final; cls="shown"; } else if(d.alternatives.length){ p=d.alternatives[0]; cls="near"; } }
+  else if(st && st.candidate){ p=st.candidate; cls = ["commit","showing"].includes(st.state)?"shown":""; }
+  if(p){ const key=p.product_id+cls; if(P.dataset.k!==key){ P.className="prod "+cls+(cls==="shown"?" pop":""); P.innerHTML=WA.prodHTML(p); P.dataset.k=key; } }
+  else { P.className="prod ghost"; P.dataset.k=""; P.textContent = done && d && d.ask ? `${d.fits} fit: ${(d.choices||[]).map(c=>c.title.split(",")[0]).slice(0,3).join(" · ")}` : st && st.left>1 ? `${st.left} candidates. Not sure yet, so nothing is shown.` : "No product yet"; }
+  $("#opts").innerHTML = done && d && d.ask ? (d.ask.options||[]).slice(0,8).map(o=>`<button class="chip" data-a="${esc(o)}">${esc(o)}</button>`).join("") :
+    done && d && !d.exact && d.alternatives.length ? d.alternatives.map(a=>`<span class="pill hold">differs in ${esc(a.differs)}</span>`).join("") : "";
+  $("#say").textContent = done && d ? "“" + d.reply + "”" : "";
+  race(d, upto, done, partial);
+}
+function race(d, upto, done, partial){
+  const n = d ? d.words.length : 0, cells = Math.max(n + (partial?1:0), 10);
+  const ci = d ? d.steps.slice(0,upto).findIndex(s=>s.state==="commit") : -1;
+  $("#tA").innerHTML = Array.from({length:cells},(_,i)=>`<i class="${i<Math.min(upto,n)?(i===ci?"go":"on"):""}"></i>`).join("");
+  $("#tB").innerHTML = Array.from({length:cells},(_,i)=>`<i class="${i<Math.min(upto,n)?(done&&i===n-1?"go":"on"):""}"></i>`).join("");
+  $("#rA").innerHTML = ci>=0 ? `<b style="color:var(--go)">word ${ci+1}</b> ${done?d.early+" early":"shown"}` : done&&d ? "<b>at the end</b>" : upto ? `<b>listening</b>` : "–";
+  $("#rB").innerHTML = done&&d ? `<b>word ${n}</b> 0 early` : upto ? "<b>waiting</b>" : "–";
+}
+/* typing */
+let tT=null;
+function onType(){ clearTimeout(tT); tT=setTimeout(async()=>{ const v=$("#q").value, sp=/\s$/.test(v), parts=v.trim().split(/\s+/).filter(Boolean), done=sp?parts:parts.slice(0,-1), partial=sp?"":(parts[parts.length-1]||"");
+  if(!done.length){ last=null; render(null,0,{partial}); return; } const my=++seq; try{ const d=await tr(done.join(" ")); if(my!==seq) return; last=d; render(d,d.steps.length,{partial}); if(S.voice) hint(); }catch(e){ WA.toast("Agent unreachable"); } },50); }
+async function finish(text){ text=(text??$("#q").value).trim(); if(!text) return; const my=++seq; try{ const d=await tr(text); if(my!==seq) return; last=d; render(d,d.steps.length,{done:true}); addLog(text,d); }catch(e){ WA.toast("Agent unreachable"); } }
+function addLog(text,d){ log.unshift({text,d,caught:d.steps.filter(s=>s.state==="hold").length>0}); paintLog(); }
+function paintLog(){ const B=$("#log");
+  if(!log.length){ B.innerHTML='<tr class="empty"><td colspan="6">No tests yet.</td></tr>'; }
+  else B.innerHTML = log.map((r,i)=>{ const d=r.d, n=d.words.length; const res = d.wrong_commit?'<span class="pill hold">wrong shown</span>' : d.ask?'<span class="pill">asked a question</span>' : d.exact?(d.commit_at?`<span class="pill go">${d.early} early</span>`:'<span class="pill">at the end</span>') : d.alternatives.length?'<span class="pill">closest offered</span>':'<span class="pill">no match</span>';
+    const p = d.exact ? d.final : d.alternatives[0];
+    return `<tr><td class="mono">${log.length-i}</td><td class="q">${esc(r.text)}${r.caught?' <span class="pill hold">held on a correction</span>':""}</td><td class="mono">${d.commit_at?`word ${d.commit_at}/${n}`:`end (${n})`}</td><td>${p&&p.title?`<b>${esc(p.title)}</b><br><span class="mono small">${p.product_id} · ${p.size?"size "+esc(p.size)+" · ":""}${rupee(p.price)}</span>`:"–"}</td><td class="mono">${d.searches}</td><td>${res}</td></tr>`; }).join("");
+  $("#tN").textContent=log.length; $("#tR").textContent=log.filter(r=>r.d.exact||r.d.ask).length; $("#tW").textContent=log.filter(r=>r.d.wrong_commit).length; $("#tC").textContent=log.filter(r=>r.caught).length; }
+/* replay */
+async function replay(text){ clearTimeout(replayT); setMode("replay",true); $("#q").value=text; const my=++seq; let d; try{ d=await tr(text); }catch(e){ WA.toast("Agent unreachable"); return; } if(my!==seq) return; last=d; $("#words").innerHTML="";
+  let i=0; const tick=()=>{ i++; render(d,i); if(i<d.steps.length) replayT=setTimeout(tick, d.steps[i-1].state==="commit"?800:d.steps[i-1].state==="hold"?600:330); else replayT=setTimeout(()=>{ render(d,i,{done:true}); addLog(text,d); },600); }; tick(); }
+/* voice */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, listening=false;
+let finals=[];
+function startVoice(){ if(!SR){ WA.toast("Speech-to-text needs Chrome or Edge"); return; } setMode("voice",true); S.voice=true; rec=new SR(); rec.lang=LANG; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=5; $("#q").value=""; finals=[]; render(null,0);
+  rec.onresult=async e=>{ let int=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal){ const alts=[...r].map(a=>a.transcript.trim()); const b=await WA.bestGuess(alts, S.store); finals[i]=b.raw; } else int+=r[0].transcript; }
+    const t=(finals.filter(Boolean).join(" ")+" "+int).replace(/\s+/g," ").trim(); $("#q").value = int ? t : t+" "; onType(); };
+  rec.onend=()=>{ listening=false; $("#mic").classList.remove("on"); hint(); const t=$("#q").value.trim(); if(t) finish(t); };
+  rec.start(); listening=true; $("#mic").classList.add("on"); hint(); }
+function hint(){ const H=$("#hint"); const fx = last && last.voice ? WA.fixesHTML(last.voice.fixes) : "";
+  H.innerHTML = listening ? `<span class="rec">● listening (${LANG==="hi-IN"?"Hindi":"English, India"})</span>: speak naturally. Click the mic again to stop. ${fx}` : mode==="replay" ? "Pick an example: it plays at speaking speed, then logs the result." : mode==="voice" ? `Click the mic and speak. Language: <button class="chip" id="langBtn">${LANG==="hi-IN"?"हिंदी (Hindi)":"English + Hinglish"} ⇄</button> ${fx}` : "Each word is sent when you press space. Enter runs the final check and logs the test.";
+  const L=$("#langBtn"); if(L) L.onclick=()=>{ LANG = LANG==="hi-IN" ? "en-IN" : "hi-IN"; hint(); }; }
+function setMode(m,silent){ mode=m; $$("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m)); if(m!=="voice"&&listening) rec.stop(); if(m!=="replay") clearTimeout(replayT); hint(); if(!silent){ if(m==="voice") startVoice(); if(m==="type") $("#q").focus(); } }
+/* wire */
+$("#chips").onclick=e=>{ const b=e.target.closest(".chip"); if(b) replay(EX[S.store][b.dataset.i][1]); };
+$("#opts").onclick=e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const t=$("#q").value.trim()+" "+b.dataset.a; $("#q").value=t; finish(t); };
+$("#q").addEventListener("input",e=>{ if(e.isTrusted) S.voice=false; if(mode==="replay"){ clearTimeout(replayT); setMode("type",true); } onType(); });
+$("#q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); finish(); } });
+$("#go").onclick=()=>finish(); $("#mic").onclick=()=>listening?rec.stop():startVoice();
+$$("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$("#stores").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; $$("#stores button").forEach(x=>x.setAttribute("aria-pressed",x===b)); S.store=b.dataset.s; chips(); $("#q").value=""; render(null,0); WA.toast(S.store==="kesar"?"Kesar & Co.: 540 products the agent never saw":"Starter-kit store: 1,074 products"); };
+function seg(id,key){ $(id).onclick=e=>{ const b=e.target.closest("button"); if(!b) return; $$(id+" button").forEach(x=>x.setAttribute("aria-pressed",x===b)); S[key]=+b.dataset.v; WA.toast(key==="delay"?`Wait after one product fits: ${b.dataset.v} word${b.dataset.v==="1"?"":"s"}`:`Max searches while listening: ${b.dataset.v}`); if($("#q").value.trim()) finish(); }; }
+seg("#segD","delay"); seg("#segM","max_searches");
+$("#clr").onclick=()=>{ log.length=0; paintLog(); };
+document.addEventListener("keydown",e=>{ if(e.target.matches("input")) return; if(e.key==="/"){ e.preventDefault(); $("#q").focus(); } if(e.key==="m"||e.key==="M") $("#mic").click(); });
+render(null,0); if(!EMBED) $("#q").focus();
+{ const QP=new URLSearchParams(location.search); if(QP.get("store")==="kesar"){ const b=$("#stores [data-s=kesar]"); b && b.click(); } if(QP.get("q")) setTimeout(()=>replay(QP.get("q")), 500); }
+if(AUTO){ const seq=[0,1,4,5,2]; let i=0; const go=()=>{ replay(EX.kit[seq[i%seq.length]][1]); i++; }; setTimeout(go,900); setInterval(go,11000); }
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ · WalkAhead</title>
+<meta name="description" content="Every question about WalkAhead, answered with measured numbers, and a live demo for each.">
+<link rel="stylesheet" href="/assets/wa.css?v=14">
+<style>
+.top{padding:50px 0 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.top p{color:var(--ink2);font-size:18px}
+.tools{position:sticky;top:64px;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tools .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;height:50px;border:1px solid var(--line2);border-radius:14px;padding:0 16px;background:var(--card)}
+.search:focus-within{border-color:var(--f-cat)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font-family:var(--sans);font-size:17px;outline:none}
+.search kbd{font-family:var(--mono);font-size:11px;color:var(--mute);border:1px solid var(--line2);border-radius:4px;padding:0 5px}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cat{height:36px;border-radius:10px;padding:0 12px;font-weight:600;font-size:14px;color:var(--mute);border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px;transition:all .2s}
+.cat i{width:8px;height:8px;border-radius:2px;background:var(--fc,var(--mute))}
+.cat[aria-pressed=true]{color:var(--ink);border-color:var(--ink2);background:var(--chip)}
+.count{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:auto}
+.group{margin-bottom:40px}
+.group h2{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.group h2 i{width:12px;height:12px;border-radius:3px;background:var(--fc)}
+.group h2 small{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--mute);letter-spacing:0}
+.qa{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.qa[open]{border-color:var(--line2)}
+.qa summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:18px 22px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.015em;line-height:1.25}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);font-weight:400;color:var(--fc);font-size:20px;line-height:1.1;width:14px;flex:none}
+.qa[open] summary::before{content:"–"}
+.qa .a{padding:0 22px 20px 50px;color:var(--ink2);font-size:16.5px;line-height:1.6}
+.qa .a p+p{margin-top:10px}
+.qa .a b{color:var(--ink);font-weight:600}
+.qa .a .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qa .a .try{display:inline-flex;align-items:center;gap:8px;margin-top:14px;height:38px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
+.qa .a .try:hover{background:var(--f-cat);color:#fff}
+.qa .a code{font-family:var(--mono);font-size:14px;background:var(--chip);padding:1px 6px;border-radius:5px}
+.qa.hide,.group.hide{display:none}
+mark{background:color-mix(in srgb,var(--f-price) 40%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.empty{color:var(--mute);text-align:center;padding:40px;display:none}
+@media (max-width:900px){.top{grid-template-columns:1fr}.qa .a{padding-left:22px}}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap top">
+  <div><span class="label">Questions, answered</span><h1 class="h2" data-rise="now" style="margin-top:14px">Everything the jury<br>might ask.</h1></div>
+  <p>Grouped by the judging criteria. Every number here was measured with the organisers' scorer or our own test sets, and where something is not built yet we say so. Most answers have a <b>Try it</b> button that plays the exact request on the real agent.</p>
+</div>
+<div class="tools"><div class="wrap">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search: hindi, wrong, cost, LLM, Rezolve…" autocomplete="off" aria-label="Search the FAQ"><kbd>/</kbd></label>
+  <div class="cats" id="cats"></div>
+  <span class="count" id="count"></span>
+  <button class="tbtn" id="all">Open all</button>
+</div></div>
+<div class="wrap" id="faq"></div>
+<div class="wrap empty" id="empty">Nothing matches that. Try “safe”, “voice” or “score”.</div>
+</main>
+<footer class="site"><div class="wrap"><span>WalkAhead · AgentX, Techfest IIT Bombay 2026–27 × Rezolve AI · Team Arc</span><a href="/">Product</a><a href="/demo">Jury bench</a><a href="/studio">Studio</a><a href="/console">Store console</a><a href="/deck">Deck</a></div></footer>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/wa.js?v=14"></script>
+<script>
+const {$, $$, esc} = WA;
+WA.nav("/faq"); WA.motion();
+const T = (text, store) => `/demo?q=${encodeURIComponent(text)}${store?"&store="+store:""}`;
+const DATA = [
+ {id:"idea", name:"The idea", fc:"var(--f-cat)", qs:[
+  ["What is WalkAhead, in one line?", `<p>An <b>anticipation layer for shopping search</b>: it reads a request one word at a time, finds the product while the shopper is still talking or typing, and shows it only when it can be sure it is right.</p>`, T("I need Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother")],
+  ["Isn't this just another chatbot or voice bot?", `<p>No. A chatbot waits for the full message, then thinks, then searches. WalkAhead decides <b>after every word</b> and knows when it is safe to act. It is a layer <b>under</b> a store's search box, phone line or assistant, not a new bot on top.</p><p>The phone call in our demo is one surface built on it. The same engine powers a search box and a plain API.</p>`],
+  ["Which problem statement is this?", `<p>AgentX Challenge 1, <b>Anticipatory Commerce</b> (Techfest IIT Bombay × Rezolve AI): predict the shopper's filters from a partial request, search early, commit as early as possible, and never commit to a wrong product.</p>`],
+  ["Who would use it?", `<p>Any store where people ask for products in words: <b>search boxes</b> (results while typing), <b>phone and WhatsApp orders</b> (the staff screen shows the product while the customer speaks), <b>voice assistants</b> in shopping apps, and shoppers who would rather talk than type, in English or Hinglish.</p>`],
+  ["What is new compared to round 1?", `<p>Three things. <b>Studio</b>: any store's catalogue, certified before it goes live. <b>Live voice and call demo</b>, with Hindi and a voice clean-up that fixes misheard brand names. <b>Smarter answers</b>: one useful question when a request is vague, the closest product when nothing fits, and an honest “we don't stock that”.</p><p>The scored agent was also hardened against new wording, with 0 wrong commits throughout.</p>`],
+ ]},
+ {id:"how", name:"How it decides", fc:"var(--f-col)", qs:[
+  ["How does it work, step by step?", `<p><b>1. Listen:</b> turns the words so far into five details (category, colour, size, brand, budget). The newest mention wins.</p><p><b>2. Walk to the shelf:</b> the first time it hears a brand or category, it runs one search for that whole shelf, then narrows it locally with every later word.</p><p><b>3. Show only when safe:</b> one product left is not enough. It waits for one word that shows the shopper has moved on, and holds on any correction word or a budget still being spoken.</p>`, T("olive Urbanyx size 6 UK slides not more than seven hundred")],
+  ["Why is waiting one word enough?", `<p>A detail added later can <b>never</b> make a matched product wrong, because the right product fits every detail. Only a change of mind can, and a change of mind comes right after the last detail (“size 8, I mean 7”). So the agent waits exactly one word, and holds whenever it hears “no, wait, I mean, actually, nahi, matlab…”.</p>`, T("Kudova slides black size 8, I mean size 7, for my brother")],
+  ["What is the confidence score?", `<p>It decides “commit now” or “wait”, as the problem statement asks. It is 0 while several products fit, rises towards 1 as the shelf narrows, sits at 0.5 when one product fits, drops to 0.1 on a correction word, and reaches 1.0 only after one “moved on” word. The product is shown at 1.0.</p>`],
+  ["What happens on a change of mind?", `<p>The newest mention overwrites the old one, so the agent's reading corrects itself. Because it never shows a product during a correction, nothing wrong is shown. The organisers' “correction” set (55 requests) scores 100% right and 0 wrong.</p>`, T("show me maroon size M, oops, XS Tanaro kurta max 1500 for a wedding")],
+  ["What about details added at the very end?", `<p>They can't make a matched product wrong, so they cost nothing. If the product was already shown, the final check re-reads the whole request to confirm it. The organisers' “late constraint” set (50 requests) is 100% right and 0 wrong.</p>`],
+  ["What if the request is too vague?", `<p>It asks <b>one</b> question, about the missing detail that splits the remaining products best, and offers only values the shop really has. Example: “I want a watch” → “We have 37 watches. Which colour: black, blue, brown or gold?”</p>`, T("I want a watch")],
+  ["What if nothing matches?", `<p>It never leaves the shopper at a dead end. It relaxes one detail at a time and offers the closest product, saying exactly what differs: “That exact one isn't in our catalogue. The closest is … It differs only in budget.”</p>`, T("I need Kudova slides in black size 9 under 500")],
+  ["What if I ask for a brand you don't sell?", `<p>It says so honestly, names the brands it does have for that kind of product, and asks what you meant: “We don't stock Nike. We do have Kudova, Loomsy, Pacevo. Do you mean running shoes, sneakers or sandals?”</p>`, T("I want Nike shoes size 9")],
+ ]},
+ {id:"safety", name:"Safety & accuracy", fc:"var(--go)", qs:[
+  ["Has it ever shown a wrong product?", `<p>Not in any test we or Studio could write: <b>0 wrong commits</b> on the 300 public requests, on our 300-request stress set, and on 1,600 Studio-generated requests across two stores and four random seeds.</p><p>We have not seen the hidden test set, so we don't claim anything about it.</p>`],
+  ["Could it still be wrong in theory?", `<p>Yes, in one case: a shopper who corrects themselves with no correction word and no pause (“size 8 … 7” said straight through). The agent also holds on commas and on numbers still being spoken, which catches most of these. Studio exists to find cases like this for each store before it goes live.</p>`],
+  ["Why not show the product immediately for more earliness?", `<p>We measured it with the official scorer. Showing at once gives earliness 16.4% but <b>21 wrong products</b>, score 42.8. Waiting one word gives earliness 9.2%, <b>0 wrong</b>, and the best score, 45.4. A wrong commit costs 1.0 and earliness pays at most 0.6, so zero wrong wins.</p>`],
+  ["Isn't the one-word wait overfitted to the dev set?", `<p>It is the only tuned number. We checked it on each half of the dev set separately, on our stress set, and on Studio requests for a different store, with four random seeds. Every time the safe best was one word, and waiting zero words was always wrong (2 to 10 times).</p>`],
+  ["How does the final check work?", `<p>When the request ends, the agent re-reads the whole request, filters the shelf with every detail, and returns the single match. If several fit it ranks them by the words used, and “cheapest” picks the lowest price. Accuracy is scored on this final answer.</p>`],
+ ]},
+ {id:"bench", name:"Benchmark & testing", fc:"var(--f-price)", qs:[
+  ["What are your official numbers?", `<p>On the public dev set with the organisers' <code>evaluate.py</code>: <b>score 45.4</b> (baseline 20.0), <b>accuracy 100%</b> (baseline 52.7%), <b>0 wrong commits</b>, 1.03 searches per request (baseline 1.53), 0.31 ms per word.</p><div class="facts"><span class="pill">plain 177 · 100%</span><span class="pill">corrections 55 · 100%</span><span class="pill">late details 50 · 100%</span><span class="pill">Hindi–English 25 · 100%</span></div>`],
+  ["Why is earliness 9.2% when the best possible is 16.3%?", `<p>That gap is the price of the one-word safety wait. We chose zero wrong over the last few points of earliness, because the scoring punishes a wrong commit harder than it rewards an early one.</p>`],
+  ["How do you know it works on wording it has never seen?", `<p>Three ways. Our <b>stress set</b>: 300 requests with new phrasings (typos, “on second thought”, “2500/-”, “UK10”, “dhai hazaar tak”) scores 45.6 with 0 wrong. <b>Studio</b> writes new requests for any store on every run. And we hand-tested 38 jury-style requests and fixed what they found: Hindi colour forms (kaale, neele), “any colour but black”, “cheapest”, “one piece”, “one more thing, 1500”.</p>`],
+  ["Can we run the scorer ourselves?", `<p>Yes. The product page has a button that runs <code>evaluate.py</code> on the server in about 1.5 seconds, and a second one for our stress set. Locally: <code>python evaluate.py --agent ../../agent.py</code>.</p>`],
+  ["Do you search too much?", `<p>No: 1.03 searches per request, against 1.53 for the baseline. There is a tunable cap on searches while listening (the stretch goal), and you can change it live on the jury bench.</p>`],
+ ]},
+ {id:"voice", name:"Voice & languages", fc:"var(--f-size)", qs:[
+  ["Does it understand Hindi and Hinglish?", `<p>Yes. It reads Hinglish in Latin letters (“Pacevo ke running shoes, nau number, kaale rang mein”, “dhai hazaar tak”, “saadhe teen hazaar”) and, in voice mode, Hindi in Devanagari: “मुझे कुडोवा की काली चप्पल चाहिए” is converted to Latin letters before the agent reads it.</p>`, T("Pacevo ke running shoes chahiye, nau number, kaale rang mein")],
+  ["Speech-to-text gets brand names wrong. What do you do?", `<p>Two things. The browser gives up to <b>5 guesses</b> for each phrase, and we keep the one that matches the store's own words best. Then we <b>snap</b> misheard words to the catalogue by spelling and by sound: “cuddle va” → Kudova, “pace evo” → Pacevo, “urban x” → Urbanyx, “loom see” → Loomsy, “la hanga” → lehenga. The screen shows each fix (“heard X → Y”), and it never touches words the agent already understands.</p>`],
+  ["Which speech-to-text do you use?", `<p>The browser's own (Chrome or Edge), so there is no key and no cost. The design takes any engine that streams partial words. A cloud engine that accepts a store's brand list as hints would be more accurate still, and is a drop-in upgrade.</p>`],
+  ["Is there dead air after the caller stops?", `<p>No. The product is usually ready before the caller finishes, so the reply starts as soon as they stop. In our tests it started 30 to 40 ms after the request ended, on the same laptop.</p>`],
+ ]},
+ {id:"studio", name:"Studio & other stores", fc:"var(--f-brand)", qs:[
+  ["Does it only work on the organisers' catalogue?", `<p>No. The agent builds its vocabulary from any catalogue in the same columns: categories, colours, sizes and brands come from the store's own rows, plus a small Indian retail dictionary (sari, ghagra, jutti, chunni, rani pink). A store's own words win over our built-in synonyms (“off white” means ivory in a store that sells ivory).</p>`, T("mujhe rani pink ghagra chahiye size S", "kesar")],
+  ["What is Studio, exactly?", `<p>Upload a product list. Studio <b>builds</b> the vocabulary, <b>writes</b> 150 test requests from the store's own products (plain, changes of mind, late details, Hinglish, typos), <b>scores</b> them word by word with the organisers' own scoring function, sweeps the wait, and <b>certifies</b> the store only at zero wrong products. It also lists anything that failed.</p>`],
+  ["What is Kesar & Co.?", `<p>A made-up second store we created to test this: 540 products of Indian ethnic wear (sarees, lehengas, sherwanis, mojaris, dupattas…), with fictional brands. The agent never saw it while we built it, and it certifies at 100% right and 0 wrong.</p>`],
+  ["Are Studio's tests independent?", `<p>No: our own generator writes them, so they are a safety check, not a replacement for real shopper data. That is why the rollout plan includes shadow mode on real traffic before going live.</p>`],
+ ]},
+ {id:"integ", name:"Integration", fc:"var(--f-cat)", qs:[
+  ["How would a store or Rezolve plug it in?", `<p>Send words as they arrive (keystrokes or speech partials) to one endpoint. Get back the details heard, the products left, the confidence, whether it is safe to show, and the reason. The store's existing search does the retrieval; WalkAhead decides what and when.</p><p>It fits under conversational and search products like Rezolve's, with the same “verify before you act” idea as auditable AI.</p>`],
+  ["What does the API return?", `<p><code>GET /api/trace?text=…</code> returns, for every word: the details, products left, shelf, searches, confidence, state (listening, narrowing, one left, holding back, shown) and a plain-English reason. At the end: the final product, whether it was exact, alternatives, an optional question, and the reply to say.</p>`],
+  ["Can it work in a phone call?", `<p>Yes, that is our second live demo. The caller's phone streams words to the agent and the store console shows them live through a shared room. On the laptop, a juror can scan a QR code and call from their own phone.</p>`],
+ ]},
+ {id:"scale", name:"Scale, cost & latency", fc:"var(--f-price)", qs:[
+  ["How fast is it?", `<p><b>0.31 ms per word</b> on average, p95 under 1 ms, on a laptop CPU, measured by the organisers' scorer. The whole 300-request benchmark (about 4,000 words) runs in about 1.4 seconds.</p>`],
+  ["What would it cost at scale?", `<p>A million requests a day is about <b>70 CPU-minutes</b> (13.3 words per request × 0.31 ms). That fits on one small cloud machine of about ₹2,500 a month at 60% load, which works out to a tiny fraction of a paisa per request. The product page has a calculator.</p>`],
+  ["Does it scale to a big catalogue?", `<p>It still runs one search per request. With a large catalogue it pulls a narrower shelf (brand plus category) and the store's search engine does the heavy filtering. The agent's own cost per word depends on shelf size, not catalogue size.</p>`],
+  ["Why no LLM in the hot path?", `<p>An LLM call per word adds hundreds of milliseconds and a cost per request, and it can invent a filter the shopper never said. Our rules answer in 0.3 ms and every decision points to a word, so they can be audited. We plan to use a model <b>offline</b> to suggest new store words for a person to approve, after which Studio re-certifies.</p>`],
+ ]},
+ {id:"trust", name:"Privacy & trust", fc:"var(--go)", qs:[
+  ["Does any shopper data leave the store?", `<p>Not to us: no model or third-party API is called while the shopper speaks. In the demo, speech-to-text runs in the browser's own engine.</p>`],
+  ["Can a decision be explained?", `<p>Yes. Every word gets a recorded state and a reason, and every detail points to the word that set it, so a store can see exactly why a product was or wasn't shown.</p>`],
+  ["Is the catalogue real?", `<p>No. Every brand and product is fictional: the organisers' starter kit, plus our own made-up Kesar & Co. store.</p>`],
+ ]},
+ {id:"limits", name:"Limits & roadmap", fc:"var(--hold)", qs:[
+  ["What doesn't it do yet?", `<p>Honestly: “size 9 <b>or</b> 10” keeps only the newest value (10). Fields beyond the five (material, fit, occasion) are not read yet. Hindi voice works through transliteration, so unusual spellings can still slip. Live phone-to-screen calls need the laptop server, because the online version has no live rooms.</p>`],
+  ["What would you build next?", `<p>Keeping “or” alternatives, more fields, per-category wait settings learned in shadow mode, a speech engine with store brand hints, and the offline model that suggests new store words for approval.</p>`],
+  ["What is the rollout plan?", `<p><b>Weeks 1–2:</b> plug in next to the store's search; Studio builds the vocabulary. <b>Weeks 3–4:</b> learn the store's words offline, with a person approving and Studio re-certifying. <b>Month 2:</b> shadow mode on live traffic, where wrong-shown must stay at 0. <b>Month 3:</b> go live with an A/B test on time to product and conversion.</p>`],
+ ]},
+ {id:"team", name:"Team & build", fc:"var(--f-col)", qs:[
+  ["Who is on the team?", `<p>Team Arc: <b>Satej Patil</b> (team leader), <b>Ojas Mali</b> and <b>Shivendra</b>.</p>`],
+  ["What is it built with?", `<p>The agent, Studio and server: Python standard library only, nothing to install. The site: plain HTML, CSS and JavaScript, with GSAP for motion. Deployed on Vercel at walkaheadai.vercel.app. The same agent code runs the scorer, the site and the call.</p>`],
+  ["Where is the code?", `<p>The round-1 repository is <code>github.com/ojxsmali/agentx-walkahead</code>. The finals version is on the team's GitHub with the same layout: <code>agent.py</code>, <code>studio.py</code>, <code>voicefix.py</code>, <code>web_demo.py</code> and <code>web/</code>.</p>`],
+ ]},
+];
+/* render */
+const F = $("#faq");
+F.innerHTML = DATA.map(g=>`<section class="group" data-g="${g.id}" style="--fc:${g.fc}"><h2><i></i>${esc(g.name)} <small>${g.qs.length}</small></h2>${g.qs.map(([q,a,t],i)=>`<details class="qa" id="${g.id}-${i}" style="--fc:${g.fc}"><summary>${esc(q)}</summary><div class="a">${a}${t?`<a class="try" href="${t}" target="_blank">▶ Try it live</a>`:""}</div></details>`).join("")}</section>`).join("");
+$("#cats").innerHTML = `<button class="cat" data-c="all" aria-pressed="true">All</button>` + DATA.map(g=>`<button class="cat" data-c="${g.id}" aria-pressed="false" style="--fc:${g.fc}"><i></i>${esc(g.name)}</button>`).join("");
+let cat = "all";
+const plain = el => el.dataset.plain || (el.dataset.plain = el.textContent.toLowerCase());
+function apply(){
+  const q = $("#q").value.trim().toLowerCase(); let n = 0;
+  $$(".group").forEach(g=>{ let any = false;
+    g.querySelectorAll(".qa").forEach(d=>{ const s=d.querySelector("summary"), a=d.querySelector(".a");
+      const hit = (cat==="all"||g.dataset.g===cat) && (!q || plain(d).includes(q));
+      d.classList.toggle("hide", !hit); if(hit){ any = true; n++; }
+      if(q && hit && !d.open) d.open = true; });
+    g.classList.toggle("hide", !any); });
+  $("#count").textContent = `${n} question${n===1?"":"s"}`; $("#empty").style.display = n ? "none" : "block";
+}
+$("#q").addEventListener("input", apply);
+$("#cats").onclick = e => { const b=e.target.closest(".cat"); if(!b) return; cat=b.dataset.c; $$(".cat").forEach(x=>x.setAttribute("aria-pressed", x===b)); apply(); };
+let openAll = false; $("#all").onclick = () => { openAll = !openAll; $$(".qa:not(.hide)").forEach(d=>d.open=openAll); $("#all").textContent = openAll ? "Close all" : "Open all"; };
+document.addEventListener("keydown", e => { if(e.key==="/" && !e.target.matches("input")){ e.preventDefault(); $("#q").focus(); } });
+if(location.hash){ const d=document.getElementById(location.hash.slice(1)); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({block:"center"}),300); } }
+apply();
+</script>
+</body>
+</html>

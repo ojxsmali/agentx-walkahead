@@ -1,10 +1,64 @@
 {
   "functions": {
     "api/trace.py": {
-      "includeFiles": "{starter_kit/**,agent.py,web_demo.py}"
+      "includeFiles": "{starter_kit/**,stores/**,agent.py,studio.py,voicefix.py,web_demo.py,stress.jsonl}"
+    },
+    "api/bench.py": {
+      "includeFiles": "{starter_kit/**,stores/**,agent.py,studio.py,voicefix.py,web_demo.py,stress.jsonl}",
+      "maxDuration": 30
+    },
+    "api/studio.py": {
+      "includeFiles": "{starter_kit/**,stores/**,agent.py,studio.py,voicefix.py,web_demo.py,stress.jsonl}",
+      "maxDuration": 30
+    },
+    "api/voice.py": {
+      "includeFiles": "{starter_kit/**,stores/**,agent.py,studio.py,voicefix.py,web_demo.py,stress.jsonl}"
     }
   },
   "rewrites": [
-    { "source": "/", "destination": "/web/index.html" }
+    {
+      "source": "/faq",
+      "destination": "/web/faq.html"
+    },
+    {
+      "source": "/",
+      "destination": "/web/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/web/demo.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/web/studio.html"
+    },
+    {
+      "source": "/deck",
+      "destination": "/web/deck.html"
+    },
+    {
+      "source": "/console",
+      "destination": "/web/console.html"
+    },
+    {
+      "source": "/call",
+      "destination": "/web/call.html"
+    },
+    {
+      "source": "/round1",
+      "destination": "/web/round1.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/web/assets/:path*"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/web/favicon.svg"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/web/favicon.svg"
+    }
   ]
 }

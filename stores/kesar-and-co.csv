@@ -1,0 +1,541 @@
+product_id,title,brand,category,colour,size,price,description
+K0001,"Rangrez Organza Saree, Green",Rangrez,sarees,green,,3798,Organza saree by Rangrez in green.
+K0002,"Rangrez Organza Saree, Ivory",Rangrez,sarees,ivory,,11698,Organza saree by Rangrez in ivory.
+K0003,"Rangrez Organza Saree, Gold",Rangrez,sarees,gold,,7998,Organza saree by Rangrez in gold.
+K0004,"Rangrez Georgette Saree, Navy",Rangrez,sarees,navy,,11598,Georgette saree by Rangrez in navy.
+K0005,"Rangrez Georgette Saree, Black",Rangrez,sarees,black,,3798,Georgette saree by Rangrez in black.
+K0006,"Rangrez Georgette Saree, Ivory",Rangrez,sarees,ivory,,2698,Georgette saree by Rangrez in ivory.
+K0007,"Rangrez Chanderi Saree, Navy",Rangrez,sarees,navy,,2598,Chanderi saree by Rangrez in navy.
+K0008,"Rangrez Chanderi Saree, Teal",Rangrez,sarees,teal,,8298,Chanderi saree by Rangrez in teal.
+K0009,"Rangrez Chanderi Saree, Pink",Rangrez,sarees,pink,,11798,Chanderi saree by Rangrez in pink.
+K0010,"Taana Banarasi Silk Saree, Black",Taana,sarees,black,,9398,Banarasi Silk saree by Taana in black.
+K0011,"Taana Banarasi Silk Saree, Ivory",Taana,sarees,ivory,,1598,Banarasi Silk saree by Taana in ivory.
+K0012,"Taana Banarasi Silk Saree, Pink",Taana,sarees,pink,,12098,Banarasi Silk saree by Taana in pink.
+K0013,"Taana Organza Saree, Green",Taana,sarees,green,,1898,Organza saree by Taana in green.
+K0014,"Taana Organza Saree, Red",Taana,sarees,red,,3898,Organza saree by Taana in red.
+K0015,"Taana Organza Saree, Maroon",Taana,sarees,maroon,,12698,Organza saree by Taana in maroon.
+K0016,"Taana Chanderi Saree, Gold",Taana,sarees,gold,,11398,Chanderi saree by Taana in gold.
+K0017,"Taana Chanderi Saree, Ivory",Taana,sarees,ivory,,7398,Chanderi saree by Taana in ivory.
+K0018,"Taana Chanderi Saree, Maroon",Taana,sarees,maroon,,5598,Chanderi saree by Taana in maroon.
+K0019,"Noorani Organza Saree, Gold",Noorani,sarees,gold,,7798,Organza saree by Noorani in gold.
+K0020,"Noorani Organza Saree, Black",Noorani,sarees,black,,1498,Organza saree by Noorani in black.
+K0021,"Noorani Organza Saree, Teal",Noorani,sarees,teal,,9898,Organza saree by Noorani in teal.
+K0022,"Noorani Chanderi Saree, Red",Noorani,sarees,red,,6698,Chanderi saree by Noorani in red.
+K0023,"Noorani Chanderi Saree, Navy",Noorani,sarees,navy,,8498,Chanderi saree by Noorani in navy.
+K0024,"Noorani Chanderi Saree, Teal",Noorani,sarees,teal,,12198,Chanderi saree by Noorani in teal.
+K0025,"Noorani Kanjeevaram Saree, Red",Noorani,sarees,red,,11198,Kanjeevaram saree by Noorani in red.
+K0026,"Noorani Kanjeevaram Saree, Teal",Noorani,sarees,teal,,4398,Kanjeevaram saree by Noorani in teal.
+K0027,"Noorani Kanjeevaram Saree, Peach",Noorani,sarees,peach,,7998,Kanjeevaram saree by Noorani in peach.
+K0028,"Banno Sequin Lehenga, Ivory",Banno,lehengas,ivory,XS,5698,Sequin lehenga by Banno in ivory.
+K0029,"Banno Sequin Lehenga, Ivory",Banno,lehengas,ivory,S,5698,Sequin lehenga by Banno in ivory.
+K0030,"Banno Sequin Lehenga, Ivory",Banno,lehengas,ivory,M,5698,Sequin lehenga by Banno in ivory.
+K0031,"Banno Sequin Lehenga, Ivory",Banno,lehengas,ivory,L,5698,Sequin lehenga by Banno in ivory.
+K0032,"Banno Sequin Lehenga, Ivory",Banno,lehengas,ivory,XL,5698,Sequin lehenga by Banno in ivory.
+K0033,"Banno Sequin Lehenga, Red",Banno,lehengas,red,XS,10398,Sequin lehenga by Banno in red.
+K0034,"Banno Sequin Lehenga, Red",Banno,lehengas,red,S,10398,Sequin lehenga by Banno in red.
+K0035,"Banno Sequin Lehenga, Red",Banno,lehengas,red,M,10398,Sequin lehenga by Banno in red.
+K0036,"Banno Sequin Lehenga, Red",Banno,lehengas,red,L,10398,Sequin lehenga by Banno in red.
+K0037,"Banno Sequin Lehenga, Red",Banno,lehengas,red,XL,10398,Sequin lehenga by Banno in red.
+K0038,"Banno Sequin Lehenga, Magenta",Banno,lehengas,magenta,XS,12798,Sequin lehenga by Banno in magenta.
+K0039,"Banno Sequin Lehenga, Magenta",Banno,lehengas,magenta,S,12798,Sequin lehenga by Banno in magenta.
+K0040,"Banno Sequin Lehenga, Magenta",Banno,lehengas,magenta,M,12798,Sequin lehenga by Banno in magenta.
+K0041,"Banno Sequin Lehenga, Magenta",Banno,lehengas,magenta,L,12798,Sequin lehenga by Banno in magenta.
+K0042,"Banno Sequin Lehenga, Magenta",Banno,lehengas,magenta,XL,12798,Sequin lehenga by Banno in magenta.
+K0043,"Banno Bridal Lehenga, Red",Banno,lehengas,red,XS,8398,Bridal lehenga by Banno in red.
+K0044,"Banno Bridal Lehenga, Red",Banno,lehengas,red,S,8398,Bridal lehenga by Banno in red.
+K0045,"Banno Bridal Lehenga, Red",Banno,lehengas,red,M,8398,Bridal lehenga by Banno in red.
+K0046,"Banno Bridal Lehenga, Red",Banno,lehengas,red,L,8398,Bridal lehenga by Banno in red.
+K0047,"Banno Bridal Lehenga, Red",Banno,lehengas,red,XL,8398,Bridal lehenga by Banno in red.
+K0048,"Banno Bridal Lehenga, Maroon",Banno,lehengas,maroon,XS,8298,Bridal lehenga by Banno in maroon.
+K0049,"Banno Bridal Lehenga, Maroon",Banno,lehengas,maroon,S,8298,Bridal lehenga by Banno in maroon.
+K0050,"Banno Bridal Lehenga, Maroon",Banno,lehengas,maroon,M,8298,Bridal lehenga by Banno in maroon.
+K0051,"Banno Bridal Lehenga, Maroon",Banno,lehengas,maroon,L,8298,Bridal lehenga by Banno in maroon.
+K0052,"Banno Bridal Lehenga, Maroon",Banno,lehengas,maroon,XL,8298,Bridal lehenga by Banno in maroon.
+K0053,"Banno Bridal Lehenga, Black",Banno,lehengas,black,XS,4298,Bridal lehenga by Banno in black.
+K0054,"Banno Bridal Lehenga, Black",Banno,lehengas,black,S,4298,Bridal lehenga by Banno in black.
+K0055,"Banno Bridal Lehenga, Black",Banno,lehengas,black,M,4298,Bridal lehenga by Banno in black.
+K0056,"Banno Bridal Lehenga, Black",Banno,lehengas,black,L,4298,Bridal lehenga by Banno in black.
+K0057,"Banno Bridal Lehenga, Black",Banno,lehengas,black,XL,4298,Bridal lehenga by Banno in black.
+K0058,"Banno Floral Lehenga, Navy",Banno,lehengas,navy,XS,13698,Floral lehenga by Banno in navy.
+K0059,"Banno Floral Lehenga, Navy",Banno,lehengas,navy,S,13698,Floral lehenga by Banno in navy.
+K0060,"Banno Floral Lehenga, Navy",Banno,lehengas,navy,M,13698,Floral lehenga by Banno in navy.
+K0061,"Banno Floral Lehenga, Navy",Banno,lehengas,navy,L,13698,Floral lehenga by Banno in navy.
+K0062,"Banno Floral Lehenga, Navy",Banno,lehengas,navy,XL,13698,Floral lehenga by Banno in navy.
+K0063,"Banno Floral Lehenga, Magenta",Banno,lehengas,magenta,XS,4798,Floral lehenga by Banno in magenta.
+K0064,"Banno Floral Lehenga, Magenta",Banno,lehengas,magenta,S,4798,Floral lehenga by Banno in magenta.
+K0065,"Banno Floral Lehenga, Magenta",Banno,lehengas,magenta,M,4798,Floral lehenga by Banno in magenta.
+K0066,"Banno Floral Lehenga, Magenta",Banno,lehengas,magenta,L,4798,Floral lehenga by Banno in magenta.
+K0067,"Banno Floral Lehenga, Magenta",Banno,lehengas,magenta,XL,4798,Floral lehenga by Banno in magenta.
+K0068,"Banno Floral Lehenga, Black",Banno,lehengas,black,XS,17398,Floral lehenga by Banno in black.
+K0069,"Banno Floral Lehenga, Black",Banno,lehengas,black,S,17398,Floral lehenga by Banno in black.
+K0070,"Banno Floral Lehenga, Black",Banno,lehengas,black,M,17398,Floral lehenga by Banno in black.
+K0071,"Banno Floral Lehenga, Black",Banno,lehengas,black,L,17398,Floral lehenga by Banno in black.
+K0072,"Banno Floral Lehenga, Black",Banno,lehengas,black,XL,17398,Floral lehenga by Banno in black.
+K0073,"Noorani Mirror Work Lehenga, Peach",Noorani,lehengas,peach,XS,11498,Mirror Work lehenga by Noorani in peach.
+K0074,"Noorani Mirror Work Lehenga, Peach",Noorani,lehengas,peach,S,11498,Mirror Work lehenga by Noorani in peach.
+K0075,"Noorani Mirror Work Lehenga, Peach",Noorani,lehengas,peach,M,11498,Mirror Work lehenga by Noorani in peach.
+K0076,"Noorani Mirror Work Lehenga, Peach",Noorani,lehengas,peach,L,11498,Mirror Work lehenga by Noorani in peach.
+K0077,"Noorani Mirror Work Lehenga, Peach",Noorani,lehengas,peach,XL,11498,Mirror Work lehenga by Noorani in peach.
+K0078,"Noorani Mirror Work Lehenga, Red",Noorani,lehengas,red,XS,3298,Mirror Work lehenga by Noorani in red.
+K0079,"Noorani Mirror Work Lehenga, Red",Noorani,lehengas,red,S,3298,Mirror Work lehenga by Noorani in red.
+K0080,"Noorani Mirror Work Lehenga, Red",Noorani,lehengas,red,M,3298,Mirror Work lehenga by Noorani in red.
+K0081,"Noorani Mirror Work Lehenga, Red",Noorani,lehengas,red,L,3298,Mirror Work lehenga by Noorani in red.
+K0082,"Noorani Mirror Work Lehenga, Red",Noorani,lehengas,red,XL,3298,Mirror Work lehenga by Noorani in red.
+K0083,"Noorani Mirror Work Lehenga, Teal",Noorani,lehengas,teal,XS,13398,Mirror Work lehenga by Noorani in teal.
+K0084,"Noorani Mirror Work Lehenga, Teal",Noorani,lehengas,teal,S,13398,Mirror Work lehenga by Noorani in teal.
+K0085,"Noorani Mirror Work Lehenga, Teal",Noorani,lehengas,teal,M,13398,Mirror Work lehenga by Noorani in teal.
+K0086,"Noorani Mirror Work Lehenga, Teal",Noorani,lehengas,teal,L,13398,Mirror Work lehenga by Noorani in teal.
+K0087,"Noorani Mirror Work Lehenga, Teal",Noorani,lehengas,teal,XL,13398,Mirror Work lehenga by Noorani in teal.
+K0088,"Noorani Sequin Lehenga, Red",Noorani,lehengas,red,XS,5498,Sequin lehenga by Noorani in red.
+K0089,"Noorani Sequin Lehenga, Red",Noorani,lehengas,red,S,5498,Sequin lehenga by Noorani in red.
+K0090,"Noorani Sequin Lehenga, Red",Noorani,lehengas,red,M,5498,Sequin lehenga by Noorani in red.
+K0091,"Noorani Sequin Lehenga, Red",Noorani,lehengas,red,L,5498,Sequin lehenga by Noorani in red.
+K0092,"Noorani Sequin Lehenga, Red",Noorani,lehengas,red,XL,5498,Sequin lehenga by Noorani in red.
+K0093,"Noorani Sequin Lehenga, Pink",Noorani,lehengas,pink,XS,3198,Sequin lehenga by Noorani in pink.
+K0094,"Noorani Sequin Lehenga, Pink",Noorani,lehengas,pink,S,3198,Sequin lehenga by Noorani in pink.
+K0095,"Noorani Sequin Lehenga, Pink",Noorani,lehengas,pink,M,3198,Sequin lehenga by Noorani in pink.
+K0096,"Noorani Sequin Lehenga, Pink",Noorani,lehengas,pink,L,3198,Sequin lehenga by Noorani in pink.
+K0097,"Noorani Sequin Lehenga, Pink",Noorani,lehengas,pink,XL,3198,Sequin lehenga by Noorani in pink.
+K0098,"Noorani Sequin Lehenga, Gold",Noorani,lehengas,gold,XS,4498,Sequin lehenga by Noorani in gold.
+K0099,"Noorani Sequin Lehenga, Gold",Noorani,lehengas,gold,S,4498,Sequin lehenga by Noorani in gold.
+K0100,"Noorani Sequin Lehenga, Gold",Noorani,lehengas,gold,M,4498,Sequin lehenga by Noorani in gold.
+K0101,"Noorani Sequin Lehenga, Gold",Noorani,lehengas,gold,L,4498,Sequin lehenga by Noorani in gold.
+K0102,"Noorani Sequin Lehenga, Gold",Noorani,lehengas,gold,XL,4498,Sequin lehenga by Noorani in gold.
+K0103,"Noorani Floral Lehenga, Navy",Noorani,lehengas,navy,XS,17298,Floral lehenga by Noorani in navy.
+K0104,"Noorani Floral Lehenga, Navy",Noorani,lehengas,navy,S,17298,Floral lehenga by Noorani in navy.
+K0105,"Noorani Floral Lehenga, Navy",Noorani,lehengas,navy,M,17298,Floral lehenga by Noorani in navy.
+K0106,"Noorani Floral Lehenga, Navy",Noorani,lehengas,navy,L,17298,Floral lehenga by Noorani in navy.
+K0107,"Noorani Floral Lehenga, Navy",Noorani,lehengas,navy,XL,17298,Floral lehenga by Noorani in navy.
+K0108,"Noorani Floral Lehenga, Rust",Noorani,lehengas,rust,XS,7798,Floral lehenga by Noorani in rust.
+K0109,"Noorani Floral Lehenga, Rust",Noorani,lehengas,rust,S,7798,Floral lehenga by Noorani in rust.
+K0110,"Noorani Floral Lehenga, Rust",Noorani,lehengas,rust,M,7798,Floral lehenga by Noorani in rust.
+K0111,"Noorani Floral Lehenga, Rust",Noorani,lehengas,rust,L,7798,Floral lehenga by Noorani in rust.
+K0112,"Noorani Floral Lehenga, Rust",Noorani,lehengas,rust,XL,7798,Floral lehenga by Noorani in rust.
+K0113,"Noorani Floral Lehenga, Pink",Noorani,lehengas,pink,XS,14398,Floral lehenga by Noorani in pink.
+K0114,"Noorani Floral Lehenga, Pink",Noorani,lehengas,pink,S,14398,Floral lehenga by Noorani in pink.
+K0115,"Noorani Floral Lehenga, Pink",Noorani,lehengas,pink,M,14398,Floral lehenga by Noorani in pink.
+K0116,"Noorani Floral Lehenga, Pink",Noorani,lehengas,pink,L,14398,Floral lehenga by Noorani in pink.
+K0117,"Noorani Floral Lehenga, Pink",Noorani,lehengas,pink,XL,14398,Floral lehenga by Noorani in pink.
+K0118,"Chandni Mirror Work Lehenga, Magenta",Chandni,lehengas,magenta,XS,5898,Mirror Work lehenga by Chandni in magenta.
+K0119,"Chandni Mirror Work Lehenga, Magenta",Chandni,lehengas,magenta,S,5898,Mirror Work lehenga by Chandni in magenta.
+K0120,"Chandni Mirror Work Lehenga, Magenta",Chandni,lehengas,magenta,M,5898,Mirror Work lehenga by Chandni in magenta.
+K0121,"Chandni Mirror Work Lehenga, Magenta",Chandni,lehengas,magenta,L,5898,Mirror Work lehenga by Chandni in magenta.
+K0122,"Chandni Mirror Work Lehenga, Magenta",Chandni,lehengas,magenta,XL,5898,Mirror Work lehenga by Chandni in magenta.
+K0123,"Chandni Mirror Work Lehenga, Black",Chandni,lehengas,black,XS,13098,Mirror Work lehenga by Chandni in black.
+K0124,"Chandni Mirror Work Lehenga, Black",Chandni,lehengas,black,S,13098,Mirror Work lehenga by Chandni in black.
+K0125,"Chandni Mirror Work Lehenga, Black",Chandni,lehengas,black,M,13098,Mirror Work lehenga by Chandni in black.
+K0126,"Chandni Mirror Work Lehenga, Black",Chandni,lehengas,black,L,13098,Mirror Work lehenga by Chandni in black.
+K0127,"Chandni Mirror Work Lehenga, Black",Chandni,lehengas,black,XL,13098,Mirror Work lehenga by Chandni in black.
+K0128,"Chandni Mirror Work Lehenga, Rust",Chandni,lehengas,rust,XS,13698,Mirror Work lehenga by Chandni in rust.
+K0129,"Chandni Mirror Work Lehenga, Rust",Chandni,lehengas,rust,S,13698,Mirror Work lehenga by Chandni in rust.
+K0130,"Chandni Mirror Work Lehenga, Rust",Chandni,lehengas,rust,M,13698,Mirror Work lehenga by Chandni in rust.
+K0131,"Chandni Mirror Work Lehenga, Rust",Chandni,lehengas,rust,L,13698,Mirror Work lehenga by Chandni in rust.
+K0132,"Chandni Mirror Work Lehenga, Rust",Chandni,lehengas,rust,XL,13698,Mirror Work lehenga by Chandni in rust.
+K0133,"Chandni Sequin Lehenga, Gold",Chandni,lehengas,gold,XS,18098,Sequin lehenga by Chandni in gold.
+K0134,"Chandni Sequin Lehenga, Gold",Chandni,lehengas,gold,S,18098,Sequin lehenga by Chandni in gold.
+K0135,"Chandni Sequin Lehenga, Gold",Chandni,lehengas,gold,M,18098,Sequin lehenga by Chandni in gold.
+K0136,"Chandni Sequin Lehenga, Gold",Chandni,lehengas,gold,L,18098,Sequin lehenga by Chandni in gold.
+K0137,"Chandni Sequin Lehenga, Gold",Chandni,lehengas,gold,XL,18098,Sequin lehenga by Chandni in gold.
+K0138,"Chandni Sequin Lehenga, Maroon",Chandni,lehengas,maroon,XS,10698,Sequin lehenga by Chandni in maroon.
+K0139,"Chandni Sequin Lehenga, Maroon",Chandni,lehengas,maroon,S,10698,Sequin lehenga by Chandni in maroon.
+K0140,"Chandni Sequin Lehenga, Maroon",Chandni,lehengas,maroon,M,10698,Sequin lehenga by Chandni in maroon.
+K0141,"Chandni Sequin Lehenga, Maroon",Chandni,lehengas,maroon,L,10698,Sequin lehenga by Chandni in maroon.
+K0142,"Chandni Sequin Lehenga, Maroon",Chandni,lehengas,maroon,XL,10698,Sequin lehenga by Chandni in maroon.
+K0143,"Chandni Sequin Lehenga, Teal",Chandni,lehengas,teal,XS,3498,Sequin lehenga by Chandni in teal.
+K0144,"Chandni Sequin Lehenga, Teal",Chandni,lehengas,teal,S,3498,Sequin lehenga by Chandni in teal.
+K0145,"Chandni Sequin Lehenga, Teal",Chandni,lehengas,teal,M,3498,Sequin lehenga by Chandni in teal.
+K0146,"Chandni Sequin Lehenga, Teal",Chandni,lehengas,teal,L,3498,Sequin lehenga by Chandni in teal.
+K0147,"Chandni Sequin Lehenga, Teal",Chandni,lehengas,teal,XL,3498,Sequin lehenga by Chandni in teal.
+K0148,"Chandni Bridal Lehenga, Gold",Chandni,lehengas,gold,XS,18398,Bridal lehenga by Chandni in gold.
+K0149,"Chandni Bridal Lehenga, Gold",Chandni,lehengas,gold,S,18398,Bridal lehenga by Chandni in gold.
+K0150,"Chandni Bridal Lehenga, Gold",Chandni,lehengas,gold,M,18398,Bridal lehenga by Chandni in gold.
+K0151,"Chandni Bridal Lehenga, Gold",Chandni,lehengas,gold,L,18398,Bridal lehenga by Chandni in gold.
+K0152,"Chandni Bridal Lehenga, Gold",Chandni,lehengas,gold,XL,18398,Bridal lehenga by Chandni in gold.
+K0153,"Chandni Bridal Lehenga, Pink",Chandni,lehengas,pink,XS,17698,Bridal lehenga by Chandni in pink.
+K0154,"Chandni Bridal Lehenga, Pink",Chandni,lehengas,pink,S,17698,Bridal lehenga by Chandni in pink.
+K0155,"Chandni Bridal Lehenga, Pink",Chandni,lehengas,pink,M,17698,Bridal lehenga by Chandni in pink.
+K0156,"Chandni Bridal Lehenga, Pink",Chandni,lehengas,pink,L,17698,Bridal lehenga by Chandni in pink.
+K0157,"Chandni Bridal Lehenga, Pink",Chandni,lehengas,pink,XL,17698,Bridal lehenga by Chandni in pink.
+K0158,"Chandni Bridal Lehenga, Magenta",Chandni,lehengas,magenta,XS,5498,Bridal lehenga by Chandni in magenta.
+K0159,"Chandni Bridal Lehenga, Magenta",Chandni,lehengas,magenta,S,5498,Bridal lehenga by Chandni in magenta.
+K0160,"Chandni Bridal Lehenga, Magenta",Chandni,lehengas,magenta,M,5498,Bridal lehenga by Chandni in magenta.
+K0161,"Chandni Bridal Lehenga, Magenta",Chandni,lehengas,magenta,L,5498,Bridal lehenga by Chandni in magenta.
+K0162,"Chandni Bridal Lehenga, Magenta",Chandni,lehengas,magenta,XL,5498,Bridal lehenga by Chandni in magenta.
+K0163,"Shahi Classic Sherwani, Navy",Shahi,sherwanis,navy,S,14798,Classic sherwani by Shahi in navy.
+K0164,"Shahi Classic Sherwani, Navy",Shahi,sherwanis,navy,M,14798,Classic sherwani by Shahi in navy.
+K0165,"Shahi Classic Sherwani, Navy",Shahi,sherwanis,navy,L,14798,Classic sherwani by Shahi in navy.
+K0166,"Shahi Classic Sherwani, Navy",Shahi,sherwanis,navy,XL,14798,Classic sherwani by Shahi in navy.
+K0167,"Shahi Classic Sherwani, Navy",Shahi,sherwanis,navy,XXL,14798,Classic sherwani by Shahi in navy.
+K0168,"Shahi Classic Sherwani, Teal",Shahi,sherwanis,teal,S,12798,Classic sherwani by Shahi in teal.
+K0169,"Shahi Classic Sherwani, Teal",Shahi,sherwanis,teal,M,12798,Classic sherwani by Shahi in teal.
+K0170,"Shahi Classic Sherwani, Teal",Shahi,sherwanis,teal,L,12798,Classic sherwani by Shahi in teal.
+K0171,"Shahi Classic Sherwani, Teal",Shahi,sherwanis,teal,XL,12798,Classic sherwani by Shahi in teal.
+K0172,"Shahi Classic Sherwani, Teal",Shahi,sherwanis,teal,XXL,12798,Classic sherwani by Shahi in teal.
+K0173,"Shahi Classic Sherwani, Maroon",Shahi,sherwanis,maroon,S,9198,Classic sherwani by Shahi in maroon.
+K0174,"Shahi Classic Sherwani, Maroon",Shahi,sherwanis,maroon,M,9198,Classic sherwani by Shahi in maroon.
+K0175,"Shahi Classic Sherwani, Maroon",Shahi,sherwanis,maroon,L,9198,Classic sherwani by Shahi in maroon.
+K0176,"Shahi Classic Sherwani, Maroon",Shahi,sherwanis,maroon,XL,9198,Classic sherwani by Shahi in maroon.
+K0177,"Shahi Classic Sherwani, Maroon",Shahi,sherwanis,maroon,XXL,9198,Classic sherwani by Shahi in maroon.
+K0178,"Shahi Embroidered Sherwani, Teal",Shahi,sherwanis,teal,S,5898,Embroidered sherwani by Shahi in teal.
+K0179,"Shahi Embroidered Sherwani, Teal",Shahi,sherwanis,teal,M,5898,Embroidered sherwani by Shahi in teal.
+K0180,"Shahi Embroidered Sherwani, Teal",Shahi,sherwanis,teal,L,5898,Embroidered sherwani by Shahi in teal.
+K0181,"Shahi Embroidered Sherwani, Teal",Shahi,sherwanis,teal,XL,5898,Embroidered sherwani by Shahi in teal.
+K0182,"Shahi Embroidered Sherwani, Teal",Shahi,sherwanis,teal,XXL,5898,Embroidered sherwani by Shahi in teal.
+K0183,"Shahi Embroidered Sherwani, Magenta",Shahi,sherwanis,magenta,S,6098,Embroidered sherwani by Shahi in magenta.
+K0184,"Shahi Embroidered Sherwani, Magenta",Shahi,sherwanis,magenta,M,6098,Embroidered sherwani by Shahi in magenta.
+K0185,"Shahi Embroidered Sherwani, Magenta",Shahi,sherwanis,magenta,L,6098,Embroidered sherwani by Shahi in magenta.
+K0186,"Shahi Embroidered Sherwani, Magenta",Shahi,sherwanis,magenta,XL,6098,Embroidered sherwani by Shahi in magenta.
+K0187,"Shahi Embroidered Sherwani, Magenta",Shahi,sherwanis,magenta,XXL,6098,Embroidered sherwani by Shahi in magenta.
+K0188,"Shahi Embroidered Sherwani, Red",Shahi,sherwanis,red,S,7598,Embroidered sherwani by Shahi in red.
+K0189,"Shahi Embroidered Sherwani, Red",Shahi,sherwanis,red,M,7598,Embroidered sherwani by Shahi in red.
+K0190,"Shahi Embroidered Sherwani, Red",Shahi,sherwanis,red,L,7598,Embroidered sherwani by Shahi in red.
+K0191,"Shahi Embroidered Sherwani, Red",Shahi,sherwanis,red,XL,7598,Embroidered sherwani by Shahi in red.
+K0192,"Shahi Embroidered Sherwani, Red",Shahi,sherwanis,red,XXL,7598,Embroidered sherwani by Shahi in red.
+K0193,"Shahi Jacquard Sherwani, Ivory",Shahi,sherwanis,ivory,S,5098,Jacquard sherwani by Shahi in ivory.
+K0194,"Shahi Jacquard Sherwani, Ivory",Shahi,sherwanis,ivory,M,5098,Jacquard sherwani by Shahi in ivory.
+K0195,"Shahi Jacquard Sherwani, Ivory",Shahi,sherwanis,ivory,L,5098,Jacquard sherwani by Shahi in ivory.
+K0196,"Shahi Jacquard Sherwani, Ivory",Shahi,sherwanis,ivory,XL,5098,Jacquard sherwani by Shahi in ivory.
+K0197,"Shahi Jacquard Sherwani, Ivory",Shahi,sherwanis,ivory,XXL,5098,Jacquard sherwani by Shahi in ivory.
+K0198,"Shahi Jacquard Sherwani, Black",Shahi,sherwanis,black,S,12598,Jacquard sherwani by Shahi in black.
+K0199,"Shahi Jacquard Sherwani, Black",Shahi,sherwanis,black,M,12598,Jacquard sherwani by Shahi in black.
+K0200,"Shahi Jacquard Sherwani, Black",Shahi,sherwanis,black,L,12598,Jacquard sherwani by Shahi in black.
+K0201,"Shahi Jacquard Sherwani, Black",Shahi,sherwanis,black,XL,12598,Jacquard sherwani by Shahi in black.
+K0202,"Shahi Jacquard Sherwani, Black",Shahi,sherwanis,black,XXL,12598,Jacquard sherwani by Shahi in black.
+K0203,"Shahi Jacquard Sherwani, Gold",Shahi,sherwanis,gold,S,9698,Jacquard sherwani by Shahi in gold.
+K0204,"Shahi Jacquard Sherwani, Gold",Shahi,sherwanis,gold,M,9698,Jacquard sherwani by Shahi in gold.
+K0205,"Shahi Jacquard Sherwani, Gold",Shahi,sherwanis,gold,L,9698,Jacquard sherwani by Shahi in gold.
+K0206,"Shahi Jacquard Sherwani, Gold",Shahi,sherwanis,gold,XL,9698,Jacquard sherwani by Shahi in gold.
+K0207,"Shahi Jacquard Sherwani, Gold",Shahi,sherwanis,gold,XXL,9698,Jacquard sherwani by Shahi in gold.
+K0208,"Chandni Jacquard Sherwani, Ivory",Chandni,sherwanis,ivory,S,6698,Jacquard sherwani by Chandni in ivory.
+K0209,"Chandni Jacquard Sherwani, Ivory",Chandni,sherwanis,ivory,M,6698,Jacquard sherwani by Chandni in ivory.
+K0210,"Chandni Jacquard Sherwani, Ivory",Chandni,sherwanis,ivory,L,6698,Jacquard sherwani by Chandni in ivory.
+K0211,"Chandni Jacquard Sherwani, Ivory",Chandni,sherwanis,ivory,XL,6698,Jacquard sherwani by Chandni in ivory.
+K0212,"Chandni Jacquard Sherwani, Ivory",Chandni,sherwanis,ivory,XXL,6698,Jacquard sherwani by Chandni in ivory.
+K0213,"Chandni Jacquard Sherwani, Navy",Chandni,sherwanis,navy,S,9898,Jacquard sherwani by Chandni in navy.
+K0214,"Chandni Jacquard Sherwani, Navy",Chandni,sherwanis,navy,M,9898,Jacquard sherwani by Chandni in navy.
+K0215,"Chandni Jacquard Sherwani, Navy",Chandni,sherwanis,navy,L,9898,Jacquard sherwani by Chandni in navy.
+K0216,"Chandni Jacquard Sherwani, Navy",Chandni,sherwanis,navy,XL,9898,Jacquard sherwani by Chandni in navy.
+K0217,"Chandni Jacquard Sherwani, Navy",Chandni,sherwanis,navy,XXL,9898,Jacquard sherwani by Chandni in navy.
+K0218,"Chandni Jacquard Sherwani, Rust",Chandni,sherwanis,rust,S,7298,Jacquard sherwani by Chandni in rust.
+K0219,"Chandni Jacquard Sherwani, Rust",Chandni,sherwanis,rust,M,7298,Jacquard sherwani by Chandni in rust.
+K0220,"Chandni Jacquard Sherwani, Rust",Chandni,sherwanis,rust,L,7298,Jacquard sherwani by Chandni in rust.
+K0221,"Chandni Jacquard Sherwani, Rust",Chandni,sherwanis,rust,XL,7298,Jacquard sherwani by Chandni in rust.
+K0222,"Chandni Jacquard Sherwani, Rust",Chandni,sherwanis,rust,XXL,7298,Jacquard sherwani by Chandni in rust.
+K0223,"Chandni Embroidered Sherwani, Black",Chandni,sherwanis,black,S,7898,Embroidered sherwani by Chandni in black.
+K0224,"Chandni Embroidered Sherwani, Black",Chandni,sherwanis,black,M,7898,Embroidered sherwani by Chandni in black.
+K0225,"Chandni Embroidered Sherwani, Black",Chandni,sherwanis,black,L,7898,Embroidered sherwani by Chandni in black.
+K0226,"Chandni Embroidered Sherwani, Black",Chandni,sherwanis,black,XL,7898,Embroidered sherwani by Chandni in black.
+K0227,"Chandni Embroidered Sherwani, Black",Chandni,sherwanis,black,XXL,7898,Embroidered sherwani by Chandni in black.
+K0228,"Chandni Embroidered Sherwani, Pink",Chandni,sherwanis,pink,S,15398,Embroidered sherwani by Chandni in pink.
+K0229,"Chandni Embroidered Sherwani, Pink",Chandni,sherwanis,pink,M,15398,Embroidered sherwani by Chandni in pink.
+K0230,"Chandni Embroidered Sherwani, Pink",Chandni,sherwanis,pink,L,15398,Embroidered sherwani by Chandni in pink.
+K0231,"Chandni Embroidered Sherwani, Pink",Chandni,sherwanis,pink,XL,15398,Embroidered sherwani by Chandni in pink.
+K0232,"Chandni Embroidered Sherwani, Pink",Chandni,sherwanis,pink,XXL,15398,Embroidered sherwani by Chandni in pink.
+K0233,"Chandni Embroidered Sherwani, Teal",Chandni,sherwanis,teal,S,12798,Embroidered sherwani by Chandni in teal.
+K0234,"Chandni Embroidered Sherwani, Teal",Chandni,sherwanis,teal,M,12798,Embroidered sherwani by Chandni in teal.
+K0235,"Chandni Embroidered Sherwani, Teal",Chandni,sherwanis,teal,L,12798,Embroidered sherwani by Chandni in teal.
+K0236,"Chandni Embroidered Sherwani, Teal",Chandni,sherwanis,teal,XL,12798,Embroidered sherwani by Chandni in teal.
+K0237,"Chandni Embroidered Sherwani, Teal",Chandni,sherwanis,teal,XXL,12798,Embroidered sherwani by Chandni in teal.
+K0238,"Chandni Classic Sherwani, Gold",Chandni,sherwanis,gold,S,14398,Classic sherwani by Chandni in gold.
+K0239,"Chandni Classic Sherwani, Gold",Chandni,sherwanis,gold,M,14398,Classic sherwani by Chandni in gold.
+K0240,"Chandni Classic Sherwani, Gold",Chandni,sherwanis,gold,L,14398,Classic sherwani by Chandni in gold.
+K0241,"Chandni Classic Sherwani, Gold",Chandni,sherwanis,gold,XL,14398,Classic sherwani by Chandni in gold.
+K0242,"Chandni Classic Sherwani, Gold",Chandni,sherwanis,gold,XXL,14398,Classic sherwani by Chandni in gold.
+K0243,"Chandni Classic Sherwani, Rust",Chandni,sherwanis,rust,S,12998,Classic sherwani by Chandni in rust.
+K0244,"Chandni Classic Sherwani, Rust",Chandni,sherwanis,rust,M,12998,Classic sherwani by Chandni in rust.
+K0245,"Chandni Classic Sherwani, Rust",Chandni,sherwanis,rust,L,12998,Classic sherwani by Chandni in rust.
+K0246,"Chandni Classic Sherwani, Rust",Chandni,sherwanis,rust,XL,12998,Classic sherwani by Chandni in rust.
+K0247,"Chandni Classic Sherwani, Rust",Chandni,sherwanis,rust,XXL,12998,Classic sherwani by Chandni in rust.
+K0248,"Chandni Classic Sherwani, Pink",Chandni,sherwanis,pink,S,11998,Classic sherwani by Chandni in pink.
+K0249,"Chandni Classic Sherwani, Pink",Chandni,sherwanis,pink,M,11998,Classic sherwani by Chandni in pink.
+K0250,"Chandni Classic Sherwani, Pink",Chandni,sherwanis,pink,L,11998,Classic sherwani by Chandni in pink.
+K0251,"Chandni Classic Sherwani, Pink",Chandni,sherwanis,pink,XL,11998,Classic sherwani by Chandni in pink.
+K0252,"Chandni Classic Sherwani, Pink",Chandni,sherwanis,pink,XXL,11998,Classic sherwani by Chandni in pink.
+K0253,"Taana Chikankari Kurta Set, Ivory",Taana,kurta sets,ivory,S,1298,Chikankari kurta set by Taana in ivory.
+K0254,"Taana Chikankari Kurta Set, Ivory",Taana,kurta sets,ivory,M,1298,Chikankari kurta set by Taana in ivory.
+K0255,"Taana Chikankari Kurta Set, Ivory",Taana,kurta sets,ivory,L,1298,Chikankari kurta set by Taana in ivory.
+K0256,"Taana Chikankari Kurta Set, Ivory",Taana,kurta sets,ivory,XL,1298,Chikankari kurta set by Taana in ivory.
+K0257,"Taana Chikankari Kurta Set, Red",Taana,kurta sets,red,S,1598,Chikankari kurta set by Taana in red.
+K0258,"Taana Chikankari Kurta Set, Red",Taana,kurta sets,red,M,1598,Chikankari kurta set by Taana in red.
+K0259,"Taana Chikankari Kurta Set, Red",Taana,kurta sets,red,L,1598,Chikankari kurta set by Taana in red.
+K0260,"Taana Chikankari Kurta Set, Red",Taana,kurta sets,red,XL,1598,Chikankari kurta set by Taana in red.
+K0261,"Taana Chikankari Kurta Set, Magenta",Taana,kurta sets,magenta,S,1598,Chikankari kurta set by Taana in magenta.
+K0262,"Taana Chikankari Kurta Set, Magenta",Taana,kurta sets,magenta,M,1598,Chikankari kurta set by Taana in magenta.
+K0263,"Taana Chikankari Kurta Set, Magenta",Taana,kurta sets,magenta,L,1598,Chikankari kurta set by Taana in magenta.
+K0264,"Taana Chikankari Kurta Set, Magenta",Taana,kurta sets,magenta,XL,1598,Chikankari kurta set by Taana in magenta.
+K0265,"Taana Cotton Kurta Set, Maroon",Taana,kurta sets,maroon,S,2498,Cotton kurta set by Taana in maroon.
+K0266,"Taana Cotton Kurta Set, Maroon",Taana,kurta sets,maroon,M,2498,Cotton kurta set by Taana in maroon.
+K0267,"Taana Cotton Kurta Set, Maroon",Taana,kurta sets,maroon,L,2498,Cotton kurta set by Taana in maroon.
+K0268,"Taana Cotton Kurta Set, Maroon",Taana,kurta sets,maroon,XL,2498,Cotton kurta set by Taana in maroon.
+K0269,"Taana Cotton Kurta Set, Green",Taana,kurta sets,green,S,3498,Cotton kurta set by Taana in green.
+K0270,"Taana Cotton Kurta Set, Green",Taana,kurta sets,green,M,3498,Cotton kurta set by Taana in green.
+K0271,"Taana Cotton Kurta Set, Green",Taana,kurta sets,green,L,3498,Cotton kurta set by Taana in green.
+K0272,"Taana Cotton Kurta Set, Green",Taana,kurta sets,green,XL,3498,Cotton kurta set by Taana in green.
+K0273,"Taana Cotton Kurta Set, Teal",Taana,kurta sets,teal,S,2598,Cotton kurta set by Taana in teal.
+K0274,"Taana Cotton Kurta Set, Teal",Taana,kurta sets,teal,M,2598,Cotton kurta set by Taana in teal.
+K0275,"Taana Cotton Kurta Set, Teal",Taana,kurta sets,teal,L,2598,Cotton kurta set by Taana in teal.
+K0276,"Taana Cotton Kurta Set, Teal",Taana,kurta sets,teal,XL,2598,Cotton kurta set by Taana in teal.
+K0277,"Taana Silk Blend Kurta Set, Magenta",Taana,kurta sets,magenta,S,2798,Silk Blend kurta set by Taana in magenta.
+K0278,"Taana Silk Blend Kurta Set, Magenta",Taana,kurta sets,magenta,M,2798,Silk Blend kurta set by Taana in magenta.
+K0279,"Taana Silk Blend Kurta Set, Magenta",Taana,kurta sets,magenta,L,2798,Silk Blend kurta set by Taana in magenta.
+K0280,"Taana Silk Blend Kurta Set, Magenta",Taana,kurta sets,magenta,XL,2798,Silk Blend kurta set by Taana in magenta.
+K0281,"Taana Silk Blend Kurta Set, Ivory",Taana,kurta sets,ivory,S,4298,Silk Blend kurta set by Taana in ivory.
+K0282,"Taana Silk Blend Kurta Set, Ivory",Taana,kurta sets,ivory,M,4298,Silk Blend kurta set by Taana in ivory.
+K0283,"Taana Silk Blend Kurta Set, Ivory",Taana,kurta sets,ivory,L,4298,Silk Blend kurta set by Taana in ivory.
+K0284,"Taana Silk Blend Kurta Set, Ivory",Taana,kurta sets,ivory,XL,4298,Silk Blend kurta set by Taana in ivory.
+K0285,"Taana Silk Blend Kurta Set, Navy",Taana,kurta sets,navy,S,2098,Silk Blend kurta set by Taana in navy.
+K0286,"Taana Silk Blend Kurta Set, Navy",Taana,kurta sets,navy,M,2098,Silk Blend kurta set by Taana in navy.
+K0287,"Taana Silk Blend Kurta Set, Navy",Taana,kurta sets,navy,L,2098,Silk Blend kurta set by Taana in navy.
+K0288,"Taana Silk Blend Kurta Set, Navy",Taana,kurta sets,navy,XL,2098,Silk Blend kurta set by Taana in navy.
+K0289,"Rangrez Silk Blend Kurta Set, Gold",Rangrez,kurta sets,gold,S,4898,Silk Blend kurta set by Rangrez in gold.
+K0290,"Rangrez Silk Blend Kurta Set, Gold",Rangrez,kurta sets,gold,M,4898,Silk Blend kurta set by Rangrez in gold.
+K0291,"Rangrez Silk Blend Kurta Set, Gold",Rangrez,kurta sets,gold,L,4898,Silk Blend kurta set by Rangrez in gold.
+K0292,"Rangrez Silk Blend Kurta Set, Gold",Rangrez,kurta sets,gold,XL,4898,Silk Blend kurta set by Rangrez in gold.
+K0293,"Rangrez Silk Blend Kurta Set, Navy",Rangrez,kurta sets,navy,S,4898,Silk Blend kurta set by Rangrez in navy.
+K0294,"Rangrez Silk Blend Kurta Set, Navy",Rangrez,kurta sets,navy,M,4898,Silk Blend kurta set by Rangrez in navy.
+K0295,"Rangrez Silk Blend Kurta Set, Navy",Rangrez,kurta sets,navy,L,4898,Silk Blend kurta set by Rangrez in navy.
+K0296,"Rangrez Silk Blend Kurta Set, Navy",Rangrez,kurta sets,navy,XL,4898,Silk Blend kurta set by Rangrez in navy.
+K0297,"Rangrez Silk Blend Kurta Set, Green",Rangrez,kurta sets,green,S,1398,Silk Blend kurta set by Rangrez in green.
+K0298,"Rangrez Silk Blend Kurta Set, Green",Rangrez,kurta sets,green,M,1398,Silk Blend kurta set by Rangrez in green.
+K0299,"Rangrez Silk Blend Kurta Set, Green",Rangrez,kurta sets,green,L,1398,Silk Blend kurta set by Rangrez in green.
+K0300,"Rangrez Silk Blend Kurta Set, Green",Rangrez,kurta sets,green,XL,1398,Silk Blend kurta set by Rangrez in green.
+K0301,"Rangrez Chikankari Kurta Set, Teal",Rangrez,kurta sets,teal,S,1098,Chikankari kurta set by Rangrez in teal.
+K0302,"Rangrez Chikankari Kurta Set, Teal",Rangrez,kurta sets,teal,M,1098,Chikankari kurta set by Rangrez in teal.
+K0303,"Rangrez Chikankari Kurta Set, Teal",Rangrez,kurta sets,teal,L,1098,Chikankari kurta set by Rangrez in teal.
+K0304,"Rangrez Chikankari Kurta Set, Teal",Rangrez,kurta sets,teal,XL,1098,Chikankari kurta set by Rangrez in teal.
+K0305,"Rangrez Chikankari Kurta Set, Gold",Rangrez,kurta sets,gold,S,1398,Chikankari kurta set by Rangrez in gold.
+K0306,"Rangrez Chikankari Kurta Set, Gold",Rangrez,kurta sets,gold,M,1398,Chikankari kurta set by Rangrez in gold.
+K0307,"Rangrez Chikankari Kurta Set, Gold",Rangrez,kurta sets,gold,L,1398,Chikankari kurta set by Rangrez in gold.
+K0308,"Rangrez Chikankari Kurta Set, Gold",Rangrez,kurta sets,gold,XL,1398,Chikankari kurta set by Rangrez in gold.
+K0309,"Rangrez Chikankari Kurta Set, Black",Rangrez,kurta sets,black,S,2698,Chikankari kurta set by Rangrez in black.
+K0310,"Rangrez Chikankari Kurta Set, Black",Rangrez,kurta sets,black,M,2698,Chikankari kurta set by Rangrez in black.
+K0311,"Rangrez Chikankari Kurta Set, Black",Rangrez,kurta sets,black,L,2698,Chikankari kurta set by Rangrez in black.
+K0312,"Rangrez Chikankari Kurta Set, Black",Rangrez,kurta sets,black,XL,2698,Chikankari kurta set by Rangrez in black.
+K0313,"Rangrez Cotton Kurta Set, Magenta",Rangrez,kurta sets,magenta,S,1298,Cotton kurta set by Rangrez in magenta.
+K0314,"Rangrez Cotton Kurta Set, Magenta",Rangrez,kurta sets,magenta,M,1298,Cotton kurta set by Rangrez in magenta.
+K0315,"Rangrez Cotton Kurta Set, Magenta",Rangrez,kurta sets,magenta,L,1298,Cotton kurta set by Rangrez in magenta.
+K0316,"Rangrez Cotton Kurta Set, Magenta",Rangrez,kurta sets,magenta,XL,1298,Cotton kurta set by Rangrez in magenta.
+K0317,"Rangrez Cotton Kurta Set, Navy",Rangrez,kurta sets,navy,S,1198,Cotton kurta set by Rangrez in navy.
+K0318,"Rangrez Cotton Kurta Set, Navy",Rangrez,kurta sets,navy,M,1198,Cotton kurta set by Rangrez in navy.
+K0319,"Rangrez Cotton Kurta Set, Navy",Rangrez,kurta sets,navy,L,1198,Cotton kurta set by Rangrez in navy.
+K0320,"Rangrez Cotton Kurta Set, Navy",Rangrez,kurta sets,navy,XL,1198,Cotton kurta set by Rangrez in navy.
+K0321,"Rangrez Cotton Kurta Set, Gold",Rangrez,kurta sets,gold,S,2098,Cotton kurta set by Rangrez in gold.
+K0322,"Rangrez Cotton Kurta Set, Gold",Rangrez,kurta sets,gold,M,2098,Cotton kurta set by Rangrez in gold.
+K0323,"Rangrez Cotton Kurta Set, Gold",Rangrez,kurta sets,gold,L,2098,Cotton kurta set by Rangrez in gold.
+K0324,"Rangrez Cotton Kurta Set, Gold",Rangrez,kurta sets,gold,XL,2098,Cotton kurta set by Rangrez in gold.
+K0325,"Shahi Cotton Kurta Set, Red",Shahi,kurta sets,red,S,3798,Cotton kurta set by Shahi in red.
+K0326,"Shahi Cotton Kurta Set, Red",Shahi,kurta sets,red,M,3798,Cotton kurta set by Shahi in red.
+K0327,"Shahi Cotton Kurta Set, Red",Shahi,kurta sets,red,L,3798,Cotton kurta set by Shahi in red.
+K0328,"Shahi Cotton Kurta Set, Red",Shahi,kurta sets,red,XL,3798,Cotton kurta set by Shahi in red.
+K0329,"Shahi Cotton Kurta Set, Peach",Shahi,kurta sets,peach,S,3098,Cotton kurta set by Shahi in peach.
+K0330,"Shahi Cotton Kurta Set, Peach",Shahi,kurta sets,peach,M,3098,Cotton kurta set by Shahi in peach.
+K0331,"Shahi Cotton Kurta Set, Peach",Shahi,kurta sets,peach,L,3098,Cotton kurta set by Shahi in peach.
+K0332,"Shahi Cotton Kurta Set, Peach",Shahi,kurta sets,peach,XL,3098,Cotton kurta set by Shahi in peach.
+K0333,"Shahi Cotton Kurta Set, Pink",Shahi,kurta sets,pink,S,4298,Cotton kurta set by Shahi in pink.
+K0334,"Shahi Cotton Kurta Set, Pink",Shahi,kurta sets,pink,M,4298,Cotton kurta set by Shahi in pink.
+K0335,"Shahi Cotton Kurta Set, Pink",Shahi,kurta sets,pink,L,4298,Cotton kurta set by Shahi in pink.
+K0336,"Shahi Cotton Kurta Set, Pink",Shahi,kurta sets,pink,XL,4298,Cotton kurta set by Shahi in pink.
+K0337,"Shahi Silk Blend Kurta Set, Ivory",Shahi,kurta sets,ivory,S,1198,Silk Blend kurta set by Shahi in ivory.
+K0338,"Shahi Silk Blend Kurta Set, Ivory",Shahi,kurta sets,ivory,M,1198,Silk Blend kurta set by Shahi in ivory.
+K0339,"Shahi Silk Blend Kurta Set, Ivory",Shahi,kurta sets,ivory,L,1198,Silk Blend kurta set by Shahi in ivory.
+K0340,"Shahi Silk Blend Kurta Set, Ivory",Shahi,kurta sets,ivory,XL,1198,Silk Blend kurta set by Shahi in ivory.
+K0341,"Shahi Silk Blend Kurta Set, Pink",Shahi,kurta sets,pink,S,1098,Silk Blend kurta set by Shahi in pink.
+K0342,"Shahi Silk Blend Kurta Set, Pink",Shahi,kurta sets,pink,M,1098,Silk Blend kurta set by Shahi in pink.
+K0343,"Shahi Silk Blend Kurta Set, Pink",Shahi,kurta sets,pink,L,1098,Silk Blend kurta set by Shahi in pink.
+K0344,"Shahi Silk Blend Kurta Set, Pink",Shahi,kurta sets,pink,XL,1098,Silk Blend kurta set by Shahi in pink.
+K0345,"Shahi Silk Blend Kurta Set, Rust",Shahi,kurta sets,rust,S,3998,Silk Blend kurta set by Shahi in rust.
+K0346,"Shahi Silk Blend Kurta Set, Rust",Shahi,kurta sets,rust,M,3998,Silk Blend kurta set by Shahi in rust.
+K0347,"Shahi Silk Blend Kurta Set, Rust",Shahi,kurta sets,rust,L,3998,Silk Blend kurta set by Shahi in rust.
+K0348,"Shahi Silk Blend Kurta Set, Rust",Shahi,kurta sets,rust,XL,3998,Silk Blend kurta set by Shahi in rust.
+K0349,"Shahi Chikankari Kurta Set, Peach",Shahi,kurta sets,peach,S,1098,Chikankari kurta set by Shahi in peach.
+K0350,"Shahi Chikankari Kurta Set, Peach",Shahi,kurta sets,peach,M,1098,Chikankari kurta set by Shahi in peach.
+K0351,"Shahi Chikankari Kurta Set, Peach",Shahi,kurta sets,peach,L,1098,Chikankari kurta set by Shahi in peach.
+K0352,"Shahi Chikankari Kurta Set, Peach",Shahi,kurta sets,peach,XL,1098,Chikankari kurta set by Shahi in peach.
+K0353,"Shahi Chikankari Kurta Set, Teal",Shahi,kurta sets,teal,S,4798,Chikankari kurta set by Shahi in teal.
+K0354,"Shahi Chikankari Kurta Set, Teal",Shahi,kurta sets,teal,M,4798,Chikankari kurta set by Shahi in teal.
+K0355,"Shahi Chikankari Kurta Set, Teal",Shahi,kurta sets,teal,L,4798,Chikankari kurta set by Shahi in teal.
+K0356,"Shahi Chikankari Kurta Set, Teal",Shahi,kurta sets,teal,XL,4798,Chikankari kurta set by Shahi in teal.
+K0357,"Shahi Chikankari Kurta Set, Maroon",Shahi,kurta sets,maroon,S,1398,Chikankari kurta set by Shahi in maroon.
+K0358,"Shahi Chikankari Kurta Set, Maroon",Shahi,kurta sets,maroon,M,1398,Chikankari kurta set by Shahi in maroon.
+K0359,"Shahi Chikankari Kurta Set, Maroon",Shahi,kurta sets,maroon,L,1398,Chikankari kurta set by Shahi in maroon.
+K0360,"Shahi Chikankari Kurta Set, Maroon",Shahi,kurta sets,maroon,XL,1398,Chikankari kurta set by Shahi in maroon.
+K0361,"Jootiwala Embroidered Mojari, Peach",Jootiwala,mojaris,peach,6,898,Embroidered mojari by Jootiwala in peach.
+K0362,"Jootiwala Embroidered Mojari, Peach",Jootiwala,mojaris,peach,7,898,Embroidered mojari by Jootiwala in peach.
+K0363,"Jootiwala Embroidered Mojari, Peach",Jootiwala,mojaris,peach,8,898,Embroidered mojari by Jootiwala in peach.
+K0364,"Jootiwala Embroidered Mojari, Peach",Jootiwala,mojaris,peach,9,898,Embroidered mojari by Jootiwala in peach.
+K0365,"Jootiwala Embroidered Mojari, Peach",Jootiwala,mojaris,peach,10,898,Embroidered mojari by Jootiwala in peach.
+K0366,"Jootiwala Embroidered Mojari, Pink",Jootiwala,mojaris,pink,6,2098,Embroidered mojari by Jootiwala in pink.
+K0367,"Jootiwala Embroidered Mojari, Pink",Jootiwala,mojaris,pink,7,2098,Embroidered mojari by Jootiwala in pink.
+K0368,"Jootiwala Embroidered Mojari, Pink",Jootiwala,mojaris,pink,8,2098,Embroidered mojari by Jootiwala in pink.
+K0369,"Jootiwala Embroidered Mojari, Pink",Jootiwala,mojaris,pink,9,2098,Embroidered mojari by Jootiwala in pink.
+K0370,"Jootiwala Embroidered Mojari, Pink",Jootiwala,mojaris,pink,10,2098,Embroidered mojari by Jootiwala in pink.
+K0371,"Jootiwala Embroidered Mojari, Red",Jootiwala,mojaris,red,6,2398,Embroidered mojari by Jootiwala in red.
+K0372,"Jootiwala Embroidered Mojari, Red",Jootiwala,mojaris,red,7,2398,Embroidered mojari by Jootiwala in red.
+K0373,"Jootiwala Embroidered Mojari, Red",Jootiwala,mojaris,red,8,2398,Embroidered mojari by Jootiwala in red.
+K0374,"Jootiwala Embroidered Mojari, Red",Jootiwala,mojaris,red,9,2398,Embroidered mojari by Jootiwala in red.
+K0375,"Jootiwala Embroidered Mojari, Red",Jootiwala,mojaris,red,10,2398,Embroidered mojari by Jootiwala in red.
+K0376,"Jootiwala Leather Mojari, Peach",Jootiwala,mojaris,peach,6,1698,Leather mojari by Jootiwala in peach.
+K0377,"Jootiwala Leather Mojari, Peach",Jootiwala,mojaris,peach,7,1698,Leather mojari by Jootiwala in peach.
+K0378,"Jootiwala Leather Mojari, Peach",Jootiwala,mojaris,peach,8,1698,Leather mojari by Jootiwala in peach.
+K0379,"Jootiwala Leather Mojari, Peach",Jootiwala,mojaris,peach,9,1698,Leather mojari by Jootiwala in peach.
+K0380,"Jootiwala Leather Mojari, Peach",Jootiwala,mojaris,peach,10,1698,Leather mojari by Jootiwala in peach.
+K0381,"Jootiwala Leather Mojari, Maroon",Jootiwala,mojaris,maroon,6,1798,Leather mojari by Jootiwala in maroon.
+K0382,"Jootiwala Leather Mojari, Maroon",Jootiwala,mojaris,maroon,7,1798,Leather mojari by Jootiwala in maroon.
+K0383,"Jootiwala Leather Mojari, Maroon",Jootiwala,mojaris,maroon,8,1798,Leather mojari by Jootiwala in maroon.
+K0384,"Jootiwala Leather Mojari, Maroon",Jootiwala,mojaris,maroon,9,1798,Leather mojari by Jootiwala in maroon.
+K0385,"Jootiwala Leather Mojari, Maroon",Jootiwala,mojaris,maroon,10,1798,Leather mojari by Jootiwala in maroon.
+K0386,"Jootiwala Leather Mojari, Pink",Jootiwala,mojaris,pink,6,898,Leather mojari by Jootiwala in pink.
+K0387,"Jootiwala Leather Mojari, Pink",Jootiwala,mojaris,pink,7,898,Leather mojari by Jootiwala in pink.
+K0388,"Jootiwala Leather Mojari, Pink",Jootiwala,mojaris,pink,8,898,Leather mojari by Jootiwala in pink.
+K0389,"Jootiwala Leather Mojari, Pink",Jootiwala,mojaris,pink,9,898,Leather mojari by Jootiwala in pink.
+K0390,"Jootiwala Leather Mojari, Pink",Jootiwala,mojaris,pink,10,898,Leather mojari by Jootiwala in pink.
+K0391,"Jootiwala Velvet Mojari, Black",Jootiwala,mojaris,black,6,1998,Velvet mojari by Jootiwala in black.
+K0392,"Jootiwala Velvet Mojari, Black",Jootiwala,mojaris,black,7,1998,Velvet mojari by Jootiwala in black.
+K0393,"Jootiwala Velvet Mojari, Black",Jootiwala,mojaris,black,8,1998,Velvet mojari by Jootiwala in black.
+K0394,"Jootiwala Velvet Mojari, Black",Jootiwala,mojaris,black,9,1998,Velvet mojari by Jootiwala in black.
+K0395,"Jootiwala Velvet Mojari, Black",Jootiwala,mojaris,black,10,1998,Velvet mojari by Jootiwala in black.
+K0396,"Jootiwala Velvet Mojari, Navy",Jootiwala,mojaris,navy,6,698,Velvet mojari by Jootiwala in navy.
+K0397,"Jootiwala Velvet Mojari, Navy",Jootiwala,mojaris,navy,7,698,Velvet mojari by Jootiwala in navy.
+K0398,"Jootiwala Velvet Mojari, Navy",Jootiwala,mojaris,navy,8,698,Velvet mojari by Jootiwala in navy.
+K0399,"Jootiwala Velvet Mojari, Navy",Jootiwala,mojaris,navy,9,698,Velvet mojari by Jootiwala in navy.
+K0400,"Jootiwala Velvet Mojari, Navy",Jootiwala,mojaris,navy,10,698,Velvet mojari by Jootiwala in navy.
+K0401,"Jootiwala Velvet Mojari, Red",Jootiwala,mojaris,red,6,2198,Velvet mojari by Jootiwala in red.
+K0402,"Jootiwala Velvet Mojari, Red",Jootiwala,mojaris,red,7,2198,Velvet mojari by Jootiwala in red.
+K0403,"Jootiwala Velvet Mojari, Red",Jootiwala,mojaris,red,8,2198,Velvet mojari by Jootiwala in red.
+K0404,"Jootiwala Velvet Mojari, Red",Jootiwala,mojaris,red,9,2198,Velvet mojari by Jootiwala in red.
+K0405,"Jootiwala Velvet Mojari, Red",Jootiwala,mojaris,red,10,2198,Velvet mojari by Jootiwala in red.
+K0406,"Shahi Velvet Mojari, Magenta",Shahi,mojaris,magenta,6,898,Velvet mojari by Shahi in magenta.
+K0407,"Shahi Velvet Mojari, Magenta",Shahi,mojaris,magenta,7,898,Velvet mojari by Shahi in magenta.
+K0408,"Shahi Velvet Mojari, Magenta",Shahi,mojaris,magenta,8,898,Velvet mojari by Shahi in magenta.
+K0409,"Shahi Velvet Mojari, Magenta",Shahi,mojaris,magenta,9,898,Velvet mojari by Shahi in magenta.
+K0410,"Shahi Velvet Mojari, Magenta",Shahi,mojaris,magenta,10,898,Velvet mojari by Shahi in magenta.
+K0411,"Shahi Velvet Mojari, Ivory",Shahi,mojaris,ivory,6,898,Velvet mojari by Shahi in ivory.
+K0412,"Shahi Velvet Mojari, Ivory",Shahi,mojaris,ivory,7,898,Velvet mojari by Shahi in ivory.
+K0413,"Shahi Velvet Mojari, Ivory",Shahi,mojaris,ivory,8,898,Velvet mojari by Shahi in ivory.
+K0414,"Shahi Velvet Mojari, Ivory",Shahi,mojaris,ivory,9,898,Velvet mojari by Shahi in ivory.
+K0415,"Shahi Velvet Mojari, Ivory",Shahi,mojaris,ivory,10,898,Velvet mojari by Shahi in ivory.
+K0416,"Shahi Velvet Mojari, Maroon",Shahi,mojaris,maroon,6,898,Velvet mojari by Shahi in maroon.
+K0417,"Shahi Velvet Mojari, Maroon",Shahi,mojaris,maroon,7,898,Velvet mojari by Shahi in maroon.
+K0418,"Shahi Velvet Mojari, Maroon",Shahi,mojaris,maroon,8,898,Velvet mojari by Shahi in maroon.
+K0419,"Shahi Velvet Mojari, Maroon",Shahi,mojaris,maroon,9,898,Velvet mojari by Shahi in maroon.
+K0420,"Shahi Velvet Mojari, Maroon",Shahi,mojaris,maroon,10,898,Velvet mojari by Shahi in maroon.
+K0421,"Shahi Leather Mojari, Black",Shahi,mojaris,black,6,1998,Leather mojari by Shahi in black.
+K0422,"Shahi Leather Mojari, Black",Shahi,mojaris,black,7,1998,Leather mojari by Shahi in black.
+K0423,"Shahi Leather Mojari, Black",Shahi,mojaris,black,8,1998,Leather mojari by Shahi in black.
+K0424,"Shahi Leather Mojari, Black",Shahi,mojaris,black,9,1998,Leather mojari by Shahi in black.
+K0425,"Shahi Leather Mojari, Black",Shahi,mojaris,black,10,1998,Leather mojari by Shahi in black.
+K0426,"Shahi Leather Mojari, Red",Shahi,mojaris,red,6,1698,Leather mojari by Shahi in red.
+K0427,"Shahi Leather Mojari, Red",Shahi,mojaris,red,7,1698,Leather mojari by Shahi in red.
+K0428,"Shahi Leather Mojari, Red",Shahi,mojaris,red,8,1698,Leather mojari by Shahi in red.
+K0429,"Shahi Leather Mojari, Red",Shahi,mojaris,red,9,1698,Leather mojari by Shahi in red.
+K0430,"Shahi Leather Mojari, Red",Shahi,mojaris,red,10,1698,Leather mojari by Shahi in red.
+K0431,"Shahi Leather Mojari, Teal",Shahi,mojaris,teal,6,1898,Leather mojari by Shahi in teal.
+K0432,"Shahi Leather Mojari, Teal",Shahi,mojaris,teal,7,1898,Leather mojari by Shahi in teal.
+K0433,"Shahi Leather Mojari, Teal",Shahi,mojaris,teal,8,1898,Leather mojari by Shahi in teal.
+K0434,"Shahi Leather Mojari, Teal",Shahi,mojaris,teal,9,1898,Leather mojari by Shahi in teal.
+K0435,"Shahi Leather Mojari, Teal",Shahi,mojaris,teal,10,1898,Leather mojari by Shahi in teal.
+K0436,"Shahi Embroidered Mojari, Rust",Shahi,mojaris,rust,6,2098,Embroidered mojari by Shahi in rust.
+K0437,"Shahi Embroidered Mojari, Rust",Shahi,mojaris,rust,7,2098,Embroidered mojari by Shahi in rust.
+K0438,"Shahi Embroidered Mojari, Rust",Shahi,mojaris,rust,8,2098,Embroidered mojari by Shahi in rust.
+K0439,"Shahi Embroidered Mojari, Rust",Shahi,mojaris,rust,9,2098,Embroidered mojari by Shahi in rust.
+K0440,"Shahi Embroidered Mojari, Rust",Shahi,mojaris,rust,10,2098,Embroidered mojari by Shahi in rust.
+K0441,"Shahi Embroidered Mojari, Ivory",Shahi,mojaris,ivory,6,2098,Embroidered mojari by Shahi in ivory.
+K0442,"Shahi Embroidered Mojari, Ivory",Shahi,mojaris,ivory,7,2098,Embroidered mojari by Shahi in ivory.
+K0443,"Shahi Embroidered Mojari, Ivory",Shahi,mojaris,ivory,8,2098,Embroidered mojari by Shahi in ivory.
+K0444,"Shahi Embroidered Mojari, Ivory",Shahi,mojaris,ivory,9,2098,Embroidered mojari by Shahi in ivory.
+K0445,"Shahi Embroidered Mojari, Ivory",Shahi,mojaris,ivory,10,2098,Embroidered mojari by Shahi in ivory.
+K0446,"Shahi Embroidered Mojari, Navy",Shahi,mojaris,navy,6,2398,Embroidered mojari by Shahi in navy.
+K0447,"Shahi Embroidered Mojari, Navy",Shahi,mojaris,navy,7,2398,Embroidered mojari by Shahi in navy.
+K0448,"Shahi Embroidered Mojari, Navy",Shahi,mojaris,navy,8,2398,Embroidered mojari by Shahi in navy.
+K0449,"Shahi Embroidered Mojari, Navy",Shahi,mojaris,navy,9,2398,Embroidered mojari by Shahi in navy.
+K0450,"Shahi Embroidered Mojari, Navy",Shahi,mojaris,navy,10,2398,Embroidered mojari by Shahi in navy.
+K0451,"Rangrez Bandhani Dupatta, Ivory",Rangrez,dupattas,ivory,,398,Bandhani dupatta by Rangrez in ivory.
+K0452,"Rangrez Bandhani Dupatta, Red",Rangrez,dupattas,red,,1098,Bandhani dupatta by Rangrez in red.
+K0453,"Rangrez Bandhani Dupatta, Navy",Rangrez,dupattas,navy,,698,Bandhani dupatta by Rangrez in navy.
+K0454,"Rangrez Net Dupatta, Navy",Rangrez,dupattas,navy,,1198,Net dupatta by Rangrez in navy.
+K0455,"Rangrez Net Dupatta, Ivory",Rangrez,dupattas,ivory,,398,Net dupatta by Rangrez in ivory.
+K0456,"Rangrez Net Dupatta, Rust",Rangrez,dupattas,rust,,1498,Net dupatta by Rangrez in rust.
+K0457,"Rangrez Phulkari Dupatta, Teal",Rangrez,dupattas,teal,,998,Phulkari dupatta by Rangrez in teal.
+K0458,"Rangrez Phulkari Dupatta, Pink",Rangrez,dupattas,pink,,898,Phulkari dupatta by Rangrez in pink.
+K0459,"Rangrez Phulkari Dupatta, Ivory",Rangrez,dupattas,ivory,,1398,Phulkari dupatta by Rangrez in ivory.
+K0460,"Banno Net Dupatta, Gold",Banno,dupattas,gold,,1198,Net dupatta by Banno in gold.
+K0461,"Banno Net Dupatta, Peach",Banno,dupattas,peach,,998,Net dupatta by Banno in peach.
+K0462,"Banno Net Dupatta, Magenta",Banno,dupattas,magenta,,1698,Net dupatta by Banno in magenta.
+K0463,"Banno Phulkari Dupatta, Gold",Banno,dupattas,gold,,1098,Phulkari dupatta by Banno in gold.
+K0464,"Banno Phulkari Dupatta, Rust",Banno,dupattas,rust,,1398,Phulkari dupatta by Banno in rust.
+K0465,"Banno Phulkari Dupatta, Magenta",Banno,dupattas,magenta,,998,Phulkari dupatta by Banno in magenta.
+K0466,"Banno Bandhani Dupatta, Pink",Banno,dupattas,pink,,1498,Bandhani dupatta by Banno in pink.
+K0467,"Banno Bandhani Dupatta, Rust",Banno,dupattas,rust,,498,Bandhani dupatta by Banno in rust.
+K0468,"Banno Bandhani Dupatta, Navy",Banno,dupattas,navy,,598,Bandhani dupatta by Banno in navy.
+K0469,"Shahi Brocade Nehru Jacket, Navy",Shahi,nehru jackets,navy,S,1898,Brocade nehru jacket by Shahi in navy.
+K0470,"Shahi Brocade Nehru Jacket, Navy",Shahi,nehru jackets,navy,M,1898,Brocade nehru jacket by Shahi in navy.
+K0471,"Shahi Brocade Nehru Jacket, Navy",Shahi,nehru jackets,navy,L,1898,Brocade nehru jacket by Shahi in navy.
+K0472,"Shahi Brocade Nehru Jacket, Navy",Shahi,nehru jackets,navy,XL,1898,Brocade nehru jacket by Shahi in navy.
+K0473,"Shahi Brocade Nehru Jacket, Rust",Shahi,nehru jackets,rust,S,3898,Brocade nehru jacket by Shahi in rust.
+K0474,"Shahi Brocade Nehru Jacket, Rust",Shahi,nehru jackets,rust,M,3898,Brocade nehru jacket by Shahi in rust.
+K0475,"Shahi Brocade Nehru Jacket, Rust",Shahi,nehru jackets,rust,L,3898,Brocade nehru jacket by Shahi in rust.
+K0476,"Shahi Brocade Nehru Jacket, Rust",Shahi,nehru jackets,rust,XL,3898,Brocade nehru jacket by Shahi in rust.
+K0477,"Shahi Brocade Nehru Jacket, Teal",Shahi,nehru jackets,teal,S,2598,Brocade nehru jacket by Shahi in teal.
+K0478,"Shahi Brocade Nehru Jacket, Teal",Shahi,nehru jackets,teal,M,2598,Brocade nehru jacket by Shahi in teal.
+K0479,"Shahi Brocade Nehru Jacket, Teal",Shahi,nehru jackets,teal,L,2598,Brocade nehru jacket by Shahi in teal.
+K0480,"Shahi Brocade Nehru Jacket, Teal",Shahi,nehru jackets,teal,XL,2598,Brocade nehru jacket by Shahi in teal.
+K0481,"Shahi Linen Nehru Jacket, Magenta",Shahi,nehru jackets,magenta,S,2798,Linen nehru jacket by Shahi in magenta.
+K0482,"Shahi Linen Nehru Jacket, Magenta",Shahi,nehru jackets,magenta,M,2798,Linen nehru jacket by Shahi in magenta.
+K0483,"Shahi Linen Nehru Jacket, Magenta",Shahi,nehru jackets,magenta,L,2798,Linen nehru jacket by Shahi in magenta.
+K0484,"Shahi Linen Nehru Jacket, Magenta",Shahi,nehru jackets,magenta,XL,2798,Linen nehru jacket by Shahi in magenta.
+K0485,"Shahi Linen Nehru Jacket, Black",Shahi,nehru jackets,black,S,3398,Linen nehru jacket by Shahi in black.
+K0486,"Shahi Linen Nehru Jacket, Black",Shahi,nehru jackets,black,M,3398,Linen nehru jacket by Shahi in black.
+K0487,"Shahi Linen Nehru Jacket, Black",Shahi,nehru jackets,black,L,3398,Linen nehru jacket by Shahi in black.
+K0488,"Shahi Linen Nehru Jacket, Black",Shahi,nehru jackets,black,XL,3398,Linen nehru jacket by Shahi in black.
+K0489,"Shahi Linen Nehru Jacket, Green",Shahi,nehru jackets,green,S,2298,Linen nehru jacket by Shahi in green.
+K0490,"Shahi Linen Nehru Jacket, Green",Shahi,nehru jackets,green,M,2298,Linen nehru jacket by Shahi in green.
+K0491,"Shahi Linen Nehru Jacket, Green",Shahi,nehru jackets,green,L,2298,Linen nehru jacket by Shahi in green.
+K0492,"Shahi Linen Nehru Jacket, Green",Shahi,nehru jackets,green,XL,2298,Linen nehru jacket by Shahi in green.
+K0493,"Shahi Khadi Nehru Jacket, Rust",Shahi,nehru jackets,rust,S,2298,Khadi nehru jacket by Shahi in rust.
+K0494,"Shahi Khadi Nehru Jacket, Rust",Shahi,nehru jackets,rust,M,2298,Khadi nehru jacket by Shahi in rust.
+K0495,"Shahi Khadi Nehru Jacket, Rust",Shahi,nehru jackets,rust,L,2298,Khadi nehru jacket by Shahi in rust.
+K0496,"Shahi Khadi Nehru Jacket, Rust",Shahi,nehru jackets,rust,XL,2298,Khadi nehru jacket by Shahi in rust.
+K0497,"Shahi Khadi Nehru Jacket, Ivory",Shahi,nehru jackets,ivory,S,1498,Khadi nehru jacket by Shahi in ivory.
+K0498,"Shahi Khadi Nehru Jacket, Ivory",Shahi,nehru jackets,ivory,M,1498,Khadi nehru jacket by Shahi in ivory.
+K0499,"Shahi Khadi Nehru Jacket, Ivory",Shahi,nehru jackets,ivory,L,1498,Khadi nehru jacket by Shahi in ivory.
+K0500,"Shahi Khadi Nehru Jacket, Ivory",Shahi,nehru jackets,ivory,XL,1498,Khadi nehru jacket by Shahi in ivory.
+K0501,"Shahi Khadi Nehru Jacket, Navy",Shahi,nehru jackets,navy,S,3898,Khadi nehru jacket by Shahi in navy.
+K0502,"Shahi Khadi Nehru Jacket, Navy",Shahi,nehru jackets,navy,M,3898,Khadi nehru jacket by Shahi in navy.
+K0503,"Shahi Khadi Nehru Jacket, Navy",Shahi,nehru jackets,navy,L,3898,Khadi nehru jacket by Shahi in navy.
+K0504,"Shahi Khadi Nehru Jacket, Navy",Shahi,nehru jackets,navy,XL,3898,Khadi nehru jacket by Shahi in navy.
+K0505,"Taana Linen Nehru Jacket, Black",Taana,nehru jackets,black,S,2398,Linen nehru jacket by Taana in black.
+K0506,"Taana Linen Nehru Jacket, Black",Taana,nehru jackets,black,M,2398,Linen nehru jacket by Taana in black.
+K0507,"Taana Linen Nehru Jacket, Black",Taana,nehru jackets,black,L,2398,Linen nehru jacket by Taana in black.
+K0508,"Taana Linen Nehru Jacket, Black",Taana,nehru jackets,black,XL,2398,Linen nehru jacket by Taana in black.
+K0509,"Taana Linen Nehru Jacket, Teal",Taana,nehru jackets,teal,S,2198,Linen nehru jacket by Taana in teal.
+K0510,"Taana Linen Nehru Jacket, Teal",Taana,nehru jackets,teal,M,2198,Linen nehru jacket by Taana in teal.
+K0511,"Taana Linen Nehru Jacket, Teal",Taana,nehru jackets,teal,L,2198,Linen nehru jacket by Taana in teal.
+K0512,"Taana Linen Nehru Jacket, Teal",Taana,nehru jackets,teal,XL,2198,Linen nehru jacket by Taana in teal.
+K0513,"Taana Linen Nehru Jacket, Ivory",Taana,nehru jackets,ivory,S,3298,Linen nehru jacket by Taana in ivory.
+K0514,"Taana Linen Nehru Jacket, Ivory",Taana,nehru jackets,ivory,M,3298,Linen nehru jacket by Taana in ivory.
+K0515,"Taana Linen Nehru Jacket, Ivory",Taana,nehru jackets,ivory,L,3298,Linen nehru jacket by Taana in ivory.
+K0516,"Taana Linen Nehru Jacket, Ivory",Taana,nehru jackets,ivory,XL,3298,Linen nehru jacket by Taana in ivory.
+K0517,"Taana Brocade Nehru Jacket, Ivory",Taana,nehru jackets,ivory,S,2498,Brocade nehru jacket by Taana in ivory.
+K0518,"Taana Brocade Nehru Jacket, Ivory",Taana,nehru jackets,ivory,M,2498,Brocade nehru jacket by Taana in ivory.
+K0519,"Taana Brocade Nehru Jacket, Ivory",Taana,nehru jackets,ivory,L,2498,Brocade nehru jacket by Taana in ivory.
+K0520,"Taana Brocade Nehru Jacket, Ivory",Taana,nehru jackets,ivory,XL,2498,Brocade nehru jacket by Taana in ivory.
+K0521,"Taana Brocade Nehru Jacket, Maroon",Taana,nehru jackets,maroon,S,2698,Brocade nehru jacket by Taana in maroon.
+K0522,"Taana Brocade Nehru Jacket, Maroon",Taana,nehru jackets,maroon,M,2698,Brocade nehru jacket by Taana in maroon.
+K0523,"Taana Brocade Nehru Jacket, Maroon",Taana,nehru jackets,maroon,L,2698,Brocade nehru jacket by Taana in maroon.
+K0524,"Taana Brocade Nehru Jacket, Maroon",Taana,nehru jackets,maroon,XL,2698,Brocade nehru jacket by Taana in maroon.
+K0525,"Taana Brocade Nehru Jacket, Pink",Taana,nehru jackets,pink,S,1898,Brocade nehru jacket by Taana in pink.
+K0526,"Taana Brocade Nehru Jacket, Pink",Taana,nehru jackets,pink,M,1898,Brocade nehru jacket by Taana in pink.
+K0527,"Taana Brocade Nehru Jacket, Pink",Taana,nehru jackets,pink,L,1898,Brocade nehru jacket by Taana in pink.
+K0528,"Taana Brocade Nehru Jacket, Pink",Taana,nehru jackets,pink,XL,1898,Brocade nehru jacket by Taana in pink.
+K0529,"Taana Khadi Nehru Jacket, Maroon",Taana,nehru jackets,maroon,S,3698,Khadi nehru jacket by Taana in maroon.
+K0530,"Taana Khadi Nehru Jacket, Maroon",Taana,nehru jackets,maroon,M,3698,Khadi nehru jacket by Taana in maroon.
+K0531,"Taana Khadi Nehru Jacket, Maroon",Taana,nehru jackets,maroon,L,3698,Khadi nehru jacket by Taana in maroon.
+K0532,"Taana Khadi Nehru Jacket, Maroon",Taana,nehru jackets,maroon,XL,3698,Khadi nehru jacket by Taana in maroon.
+K0533,"Taana Khadi Nehru Jacket, Teal",Taana,nehru jackets,teal,S,1698,Khadi nehru jacket by Taana in teal.
+K0534,"Taana Khadi Nehru Jacket, Teal",Taana,nehru jackets,teal,M,1698,Khadi nehru jacket by Taana in teal.
+K0535,"Taana Khadi Nehru Jacket, Teal",Taana,nehru jackets,teal,L,1698,Khadi nehru jacket by Taana in teal.
+K0536,"Taana Khadi Nehru Jacket, Teal",Taana,nehru jackets,teal,XL,1698,Khadi nehru jacket by Taana in teal.
+K0537,"Taana Khadi Nehru Jacket, Gold",Taana,nehru jackets,gold,S,3798,Khadi nehru jacket by Taana in gold.
+K0538,"Taana Khadi Nehru Jacket, Gold",Taana,nehru jackets,gold,M,3798,Khadi nehru jacket by Taana in gold.
+K0539,"Taana Khadi Nehru Jacket, Gold",Taana,nehru jackets,gold,L,3798,Khadi nehru jacket by Taana in gold.
+K0540,"Taana Khadi Nehru Jacket, Gold",Taana,nehru jackets,gold,XL,3798,Khadi nehru jacket by Taana in gold.

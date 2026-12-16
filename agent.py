@@ -45,15 +45,15 @@ CATEGORY_PHRASES = {
 COLOUR_PHRASES = {
     "navy": ["navy", "navy blue", "dark blue", "midnight blue", "neevy"],
     "olive": ["olive", "olive green", "army green", "military green"],
-    "blue": ["blue", "sky blue", "light blue", "royal blue", "neela", "nila", "neeli", "nili", "aasmani"],
-    "black": ["black", "jet black", "kaala", "kala", "kaali", "kali"],
-    "white": ["white", "off white", "safed", "safaid", "safed rang"],
+    "blue": ["blue", "sky blue", "light blue", "royal blue", "neela", "nila", "neeli", "nili", "neele", "nile", "aasmani"],
+    "black": ["black", "jet black", "kaala", "kala", "kaali", "kali", "kaale", "kale", "kaale rang", "kala rang"],
+    "white": ["white", "off white", "safed", "safaid", "safed rang", "safeid", "sufaid"],
     "grey": ["grey", "gray", "charcoal", "ash", "slate", "dark grey", "light grey", "dark gray", "light gray"],
-    "red": ["red", "crimson", "laal", "lal", "scarlet"],
-    "green": ["green", "hara", "hari", "dark green", "light green", "bottle green"],
-    "yellow": ["yellow", "mustard", "peela", "pila", "peeli", "pili"],
-    "pink": ["pink", "gulabi", "rose", "baby pink"],
-    "brown": ["brown", "bhura", "bhoora", "chocolate", "coffee"],
+    "red": ["red", "crimson", "laal", "lal", "scarlet", "laal rang"],
+    "green": ["green", "hara", "hari", "hare", "dark green", "light green", "bottle green"],
+    "yellow": ["yellow", "mustard", "peela", "pila", "peeli", "pili", "peele", "pile"],
+    "pink": ["pink", "gulabi", "gulaabi", "rose", "baby pink"],
+    "brown": ["brown", "bhura", "bhoora", "bhure", "chocolate", "coffee"],
     "maroon": ["maroon", "burgundy", "wine", "mehroon", "maroon red"],
     "beige": ["beige", "cream", "ivory", "off-white beige", "sand"],
     "tan": ["tan", "camel"],
@@ -135,18 +135,52 @@ def pause_after(words, toks, j):
 class Reader:
     """Turns the words heard so far into filters. Later mentions override earlier ones."""
 
-    def __init__(self, catalogue):
+    def __init__(self, catalogue, extra=None):
+        """Builds the vocabulary from the catalogue itself: brands, categories, colours and sizes.
+        Words for categories/colours this file does not know yet come from the catalogue values
+        (and their singular/plural), plus any `extra` synonyms a store adds: {"field": {value: [forms]}}."""
+        extra = extra or {}
         self.brands = {}
         for p in catalogue:
             self.brands[p["brand"].lower()] = p["brand"]
         self.sized = {}
         for p in catalogue:
             self.sized.setdefault(p["category"], set()).add(p["size"])
+        self.num_sizes = {p["size"] for p in catalogue if p["size"].isdigit()}
         self.phrases = []            # (token tuple, field, value)
-        for cat, forms in CATEGORY_PHRASES.items():
+        store_cats = {p["category"] for p in catalogue}
+        cat_forms = {c: list(v) for c, v in CATEGORY_PHRASES.items() if c in store_cats}
+        col_forms = {c: list(v) for c, v in COLOUR_PHRASES.items()}
+        new_cats = [c for c in store_cats if c not in cat_forms]
+        heads = {}
+        for c in new_cats:
+            base = c.lower()
+            cat_forms[c] = [base, base[:-1] if base.endswith("s") else base + "s"]
+            if " " in base:                       # "nehru jackets": "jacket" alone also means it
+                heads.setdefault(base.split()[-1].rstrip("s"), []).append(c)
+        taken = {f for forms in cat_forms.values() for f in forms}
+        for head, cs in heads.items():
+            if len(cs) == 1 and len(head) >= 4 and head not in taken:
+                cat_forms[cs[0]] += [head, head + "s"]
+        for c in {p["colour"] for p in catalogue if p["colour"]}:
+            if c not in col_forms:
+                col_forms[c] = [c.lower()]
+        # a store's own colour name beats our synonym for it ("ivory" is a colour here, not beige)
+        own = {p["colour"].lower() for p in catalogue if p["colour"]}
+        for c in col_forms:
+            if c not in own:
+                col_forms[c] = [f for f in col_forms[c] if f not in own]
+        # and a store's own synonyms beat ours ("off white" means ivory in a store that sells ivory)
+        for field, table in (("category", cat_forms), ("colour", col_forms)):
+            mine = {f: c for c, forms in extra.get(field, {}).items() for f in forms}
+            for c in table:
+                table[c] = [f for f in table[c] if mine.get(f, c) == c]
+            for c, forms in extra.get(field, {}).items():
+                table.setdefault(c, []).extend(forms)
+        for cat, forms in cat_forms.items():
             for f in forms + [cat]:
                 self.phrases.append((tuple(f.replace("-", " ").split()), "category", cat))
-        for col, forms in COLOUR_PHRASES.items():
+        for col, forms in col_forms.items():
             for f in forms:
                 self.phrases.append((tuple(f.replace("-", " ").split()), "colour", col))
         for b_low, b in self.brands.items():
@@ -221,7 +255,22 @@ class Reader:
             tok, raw, wi = toks[i]
             prev = toks[i - 1][0] if i else ""
             prev2 = toks[i - 2][0] if i > 1 else ""
-            negated = prev in NEGATORS or (prev == "but" and prev2 == "anything")
+            negated = prev in NEGATORS or (prev == "but" and prev2 in ("anything", "any", "colour", "color", "brand", "one", "else"))
+
+            # a vocabulary phrase that starts with a number word ("one piece") is not a number
+            multi = None
+            if tok in ONES:
+                for ph, field, value in self.phrases:
+                    k = len(ph)
+                    if k >= 2 and ph[0] == tok and tuple(t[0] for t in toks[i:i + k]) == ph:
+                        multi = (k, field, value)
+                        break
+            if multi:
+                k, field, value = multi
+                if not negated:
+                    f[field] = value
+                i += k
+                continue
 
             # number phrases: price or numeric size
             num = self._read_number(words, toks, i)
@@ -237,11 +286,13 @@ class Reader:
                     nxt = toks[j][0] if j < n else ""
                     if val >= 100:
                         window = [t[0] for t in toks[max(0, i - 3):i]]
-                        floor = any(w in NOT_A_CEILING and not (w == "more" and k and window[k - 1] in ("not", "no"))
+                        floor = any(w in NOT_A_CEILING
+                                    and not (w == "more" and k and window[k - 1] in ("not", "no"))
+                                    and not (w == "more" and k + 1 < len(window) and window[k + 1] == "thing")
                                     for k, w in enumerate(window))
                         if not floor:
                             f["max_price"] = val
-                    elif str(val) in {"6", "7", "8", "9", "10", "11", "28", "30", "32", "34", "36"}:
+                    elif str(val) in self.num_sizes:
                         cued = prev in SIZE_CUES or prev2 in ("size", "uk", "waist") or nxt in SIZE_CUES or nxt == "inch"
                         # "size eight actually six": a bare number right after a change of mind
                         recorrect = "size" in f and (prev in CORRECTION_CUES or prev2 in CORRECTION_CUES)
@@ -316,40 +367,81 @@ class Agent:
     SEARCH_K = 500            # one search per category returns the whole shelf
     COUNT_FILTER_WORDS = True # a late filter that keeps the same product counts as moving on
     MAX_SEARCHES = 2          # cap on searches while listening (stretch goal: tunable waste limit)
+    CATALOGUE = None          # None = the starter-kit catalogue; WalkAhead Studio sets a store's own rows
+    EXTRA = None              # a store's own synonyms, see Reader
+    BRAND_SHELF = True  # pull the brand's shelf when the brand is heard before the category
 
     def __init__(self, tools):
         self.tools = tools
-        self.reader = Reader(load_catalogue())   # vocabulary only; products come via search
+        self.reader = Reader(self.CATALOGUE or load_catalogue(), self.EXTRA)   # vocabulary only; products come via search
 
     def start(self, request_id):
         self.words = []
-        self.shelf_cat = None
+        self.shelf_key = None
         self.shelf = []
         self.committed = None
         self.pinned = None       # (product_id, filters) first seen unique
         self.pinned_at = None
         self.searches = 0
 
-    def _shelf_for(self, cat, final=False):
-        """One search per category. While listening we stop at MAX_SEARCHES (a tunable cap on
-        wasted searches); the final check against the full request may always search once more."""
-        if cat != self.shelf_cat:
+    def _shelf_for(self, cat, final=False, brand=None):
+        """One search per shelf. The shelf is the category, or the brand when the brand is heard
+        first ("olive Urbanyx size 6 ..." can pin a product before the category is said). A brand
+        shelf already holds every category of that brand, so it is kept when the category arrives.
+        While listening we stop at MAX_SEARCHES (a tunable cap on wasted searches); the final
+        check against the full request may always search once more."""
+        if self.shelf_key and self.shelf_key[0] == "brand" and brand == self.shelf_key[1]:
+            return self.shelf
+        if cat:
+            key, filt = ("category", cat), {"category": cat}
+        elif brand and self.BRAND_SHELF:
+            key, filt = ("brand", brand), {"brand": brand}
+        else:
+            return []
+        if key != self.shelf_key:
             if self.searches >= self.MAX_SEARCHES and not final:
                 return []
-            self.shelf = self.tools.search("", {"category": cat}, k=self.SEARCH_K)
-            self.shelf_cat = cat
+            self.shelf = self.tools.search("", filt, k=self.SEARCH_K)
+            self.shelf_key = key
             self.searches += 1
         return self.shelf
+
+    def _number_open(self):
+        """True if the request ends in a budget that may still grow ("under one thousand" ->
+        "under one thousand five hundred"). A number after a size cue ("size nine") is closed."""
+        if re.search(r"[,.;!?]$", self.words[-1]):
+            return False
+        toks = [t for t, _, _ in norm_tokens(self.words[-4:])]
+        isnum = lambda t: bool(re.fullmatch(r"\d+(?:\.\d+)?", t)) or t in ONES or t in UNITS or t in HALF_UP or t == "and"
+        if not toks or not isnum(toks[-1]):
+            return False
+        last = toks[-1]
+        if re.fullmatch(r"\d+(?:\.\d+)?", last) and float(last) >= 100:
+            return False                      # "2000": a written amount is complete
+        if last in ("hundred", "sau", "so"):
+            return False                      # "fifteen hundred": done (an "and fifty" is rare)
+        j = len(toks) - 1
+        while j >= 0 and isnum(toks[j]):
+            j -= 1
+        return not (j >= 0 and toks[j] in SIZE_CUES)
 
     def observe(self, word):
         self.words.append(word)
         f = self.reader.read(self.words, final=False)
         out = {"filters": dict(f), "confidence": 0.0}
-        cat = f.get("category")
-        if not cat:
+        cat, brand = f.get("category"), f.get("brand")
+        if not cat and not (brand and self.BRAND_SHELF):
             self.pinned = None
             return out
-        left = [p for p in self._shelf_for(cat) if matches(p, f)]
+        shelf = self._shelf_for(cat, brand=brand)
+        left = [p for p in shelf if matches(p, f)]
+        if not left and "max_price" in f and self.pinned and self._number_open():
+            # a budget still being spoken can read too low for a moment ("under one thousand"
+            # before "five hundred"): keep the pin, never commit while the number is open
+            g = {k: v for k, v in f.items() if k != "max_price"}
+            if any(p["product_id"] == self.pinned[0] and matches(p, g) for p in shelf):
+                out["confidence"] = 0.5
+                return out
         if len(left) != 1:
             self.pinned = None
             out["confidence"] = 1.0 / len(left) if left else 0.0
@@ -359,6 +451,8 @@ class Agent:
         if not self.pinned or self.pinned[0] != pid:
             self.pinned, self.pinned_at = (pid, f), t
         conf = self._confidence(t)
+        if self._number_open():
+            conf = min(conf, 0.75)               # never commit in the middle of a number
         out["confidence"] = conf
         if self.committed is None and conf >= 1.0:
             self.committed = pid
@@ -396,7 +490,7 @@ class Agent:
         text = " ".join(self.words)
         cat = f.get("category")
         if cat:
-            pool = self._shelf_for(cat, final=True)
+            pool = self._shelf_for(cat, final=True, brand=f.get("brand"))
             for drop in (None, "max_price", "size", "brand", "colour"):
                 f.pop(drop, None)
                 left = [p for p in pool if matches(p, f)]
@@ -413,4 +507,6 @@ class Agent:
         def score(p):
             words = set(re.findall(r"[a-z0-9]+", f"{p['title']} {p['description']}".lower()))
             return (-len(q & words), p["price"])
+        if q & {"cheapest", "cheap", "lowest", "sasta", "sabse", "budget-friendly"}:
+            return min(cands, key=lambda p: p["price"])["product_id"]   # "cheapest black watch"
         return sorted(cands, key=score)[0]["product_id"]

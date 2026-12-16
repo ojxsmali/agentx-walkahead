@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store console · WalkAhead</title>
+<link rel="stylesheet" href="/assets/wa.css?v=14">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{--display:"Funnel Display",system-ui,sans-serif;--mono:"Fragment Mono",ui-monospace,monospace;
+  --orange:#FFB524;--green:#2EDB80;--yellow:#F4F4F1;--red:#FF4D3D;--blue:#4C86FF;--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+[data-theme=dark]{--bg:#0F1013;--bg2:#14151A;--card:#191A20;--card2:#202229;--ink:#F4F4F1;--mute:rgba(244,244,241,.5);--line:rgba(244,244,241,.08);--line2:rgba(244,244,241,.16);--chip:rgba(244,244,241,.07)}
+[data-theme=light]{--bg:#F3F4F6;--bg2:#E9EBEF;--card:#FFFFFF;--card2:#F7F8FA;--ink:#111217;--mute:rgba(17,18,23,.52);--line:rgba(17,18,23,.09);--line2:rgba(17,18,23,.17);--chip:rgba(17,18,23,.05);--green:#0E9F55;--orange:#C2780A;--yellow:#111217}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Funnel Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.shell{height:100vh;display:grid;grid-template-rows:60px 1fr 150px;gap:12px;padding:12px}
+/* bar */
+.bar{display:flex;align-items:center;gap:16px;padding:0 8px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.6px;display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--orange)}
+.bar .t{font-weight:600;color:var(--mute);font-size:15px}
+.bar .sp{flex:1}
+.conn{font-family:var(--mono);font-size:12px;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--mute)}
+.conn i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.conn.ok{color:var(--green)}.conn.ok i{background:var(--green);animation:beat 1.6s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 6px transparent}0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 60%,transparent)}}
+.ib{height:36px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:0 12px;font-size:13px;font-weight:600}
+.ib:hover{border-color:var(--ink)}
+/* main grid */
+.main{display:grid;grid-template-columns:360px 1fr 380px;gap:12px;min-height:0}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+/* call pane */
+.join{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;flex:1;justify-content:center}
+.qr{background:#fff;border-radius:16px;padding:12px;width:210px;height:210px;display:grid;place-items:center}
+.qr img,.qr svg{width:186px;height:186px;image-rendering:pixelated}
+.join h3{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.join p{color:var(--mute);font-size:14px}
+.join .url{font-family:var(--mono);font-size:11.5px;color:var(--mute);word-break:break-all}
+.code{font-family:var(--mono);font-weight:700;font-size:15px;background:var(--chip);border-radius:8px;padding:4px 10px;letter-spacing:.12em}
+.solo{display:flex;gap:8px;width:100%;margin-top:4px}
+.solo input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-family:var(--display);font-size:15px;padding:0 12px;outline:none}
+.solo input:focus{border-color:var(--orange)}
+.solo button{height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 12px;font-weight:700}
+.solo button.on{background:var(--red);border-color:var(--red);color:#fff}
+.callcard{display:none;flex-direction:column;gap:12px;flex:1;min-height:0}
+.incall .join{display:none}.incall .callcard{display:flex}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:48px;height:48px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font-weight:800;position:relative}
+.ringing .who .av{animation:shake .5s infinite}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.who b{display:block;font-size:18px}
+.who .st{font-family:var(--mono);font-size:12px;color:var(--green)}
+.ringing .who .st{color:var(--yellow)}
+.who .tm{margin-left:auto;font-family:var(--mono);color:var(--mute)}
+.lvl{display:flex;gap:3px;align-items:center;height:28px}
+.lvl i{flex:1;border-radius:2px;background:var(--orange);height:4px;transition:height .12s}
+.transcript{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.turn{display:flex;flex-direction:column;gap:6px}
+.said{display:flex;flex-wrap:wrap;gap:5px}
+.w{font-size:19px;font-weight:600;padding:3px 9px;border-radius:9px;background:var(--chip);animation:pop .32s var(--spring) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.85)}}
+.w.listening{color:var(--mute)}
+.w.pinned{background:color-mix(in srgb,var(--yellow) 28%,var(--chip))}
+.w.hold{background:color-mix(in srgb,var(--red) 32%,var(--chip))}
+.w.commit{background:var(--green);color:#04170C}
+.w.showing{background:color-mix(in srgb,var(--green) 18%,var(--chip))}
+.agent{align-self:flex-start;background:color-mix(in srgb,var(--orange) 14%,var(--card2));border:1px solid color-mix(in srgb,var(--orange) 35%,transparent);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:15px;max-width:95%}
+.agent small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:4px}
+/* stage */
+.stage{align-items:stretch}
+.stage .hd{display:flex;align-items:baseline;gap:12px}
+.stage h2{font-size:15px;font-weight:700;color:var(--mute)}
+.funnel{display:flex;align-items:flex-end;gap:16px;margin-top:6px}
+.big{font-size:150px;font-weight:900;line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:color .3s}
+.big.one{color:var(--green)}
+.funnel .lbl{padding-bottom:16px}
+.funnel .lbl b{display:block;font-size:24px;letter-spacing:-.02em}
+.funnel .lbl span{color:var(--mute);font-size:14px}
+.steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;min-height:30px}
+.steps span{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;color:var(--mute);animation:pop .3s var(--spring) both}
+.steps span b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2);min-height:66px;transition:border-color .25s}
+.tile.on{border-color:var(--ink)}
+.tile.flash{animation:flash .8s var(--ease)}
+@keyframes flash{0%{background:color-mix(in srgb,var(--orange) 40%,var(--bg2))}}
+.tile .v{font-size:18px;font-weight:800;margin-top:3px;line-height:1.1}
+.tile .v.none{color:var(--line2)}
+.reveal{margin-top:auto;border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;gap:18px;align-items:center;background:var(--bg2);min-height:150px;position:relative;transition:border-color .3s,box-shadow .3s}
+.reveal.shown{border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent),0 30px 80px -30px color-mix(in srgb,var(--green) 50%,transparent)}
+.reveal.pop{animation:rev .6s var(--spring)}
+@keyframes rev{0%{transform:scale(.96)}50%{transform:scale(1.02)}}
+.thumb{width:110px;height:110px;border-radius:20px;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;font-family:var(--mono);text-transform:uppercase;text-align:center;line-height:1.05;padding:8px}
+.reveal .t{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.reveal .m{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:6px}
+.reveal .badge{display:inline-flex;gap:6px;margin-top:10px;font-family:var(--mono);font-size:12px;font-weight:700;background:var(--green);color:#04170C;border-radius:8px;padding:4px 9px}
+.reveal .badge.y{background:var(--yellow)}
+.reveal .p{margin-left:auto;font-size:40px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.reveal.ghost{justify-content:center;color:var(--mute);font-size:17px}
+.alts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.alts div{font-size:13px;border:1px solid var(--line2);border-radius:10px;padding:6px 10px;background:var(--card)}
+.alts b{font-family:var(--mono);font-size:10.5px;color:var(--yellow);display:block}
+/* reasoning */
+.feed{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-right:4px}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:13.5px;line-height:1.35;animation:pop .3s var(--ease) both}
+.ln .wd{font-family:var(--mono);font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--chip);height:max-content;white-space:nowrap}
+.ln.hold .wd{background:color-mix(in srgb,var(--red) 30%,var(--chip))}
+.ln.pinned .wd{background:color-mix(in srgb,var(--yellow) 30%,var(--chip))}
+.ln.commit .wd{background:var(--green);color:#04170C}
+.ln .tx{color:var(--mute)}
+.ln.commit .tx{color:var(--ink);font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s var(--ease)}
+.meter.full i{background:var(--green)}
+.script{margin-top:12px;border:1px dashed var(--line2);border-radius:14px;padding:12px;font-size:15px;min-height:70px}
+.script .k{margin-bottom:5px}
+/* bottom stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr) 1.6fr;gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.st b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.st b small{font-size:18px;color:var(--mute);letter-spacing:0}
+.st.g b{color:var(--green)}
+.st .vs{font-size:12.5px;color:var(--mute);font-weight:600}
+.dead{position:relative}
+.dead .cmp{display:grid;gap:7px;margin-top:6px}
+.dead .r{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.dead .r .bar2{height:16px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.dead .r .bar2 i{display:block;height:100%;border-radius:4px;transition:width .6s var(--ease)}
+.dead .r span:last-child{font-family:var(--mono);text-align:right}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:all .35s var(--spring);z-index:80;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:700px){.bar{flex-wrap:wrap;height:auto;padding:6px 4px;gap:8px}.bar .t{display:none}.shell{grid-template-rows:auto 1fr auto}.stats{grid-template-columns:1fr 1fr!important}.st b{font-size:32px}.big{font-size:84px!important}.tiles{grid-template-columns:repeat(2,1fr)!important}.reveal{flex-wrap:wrap}.reveal .p{font-size:28px}}
+@media (max-width:1200px){body{overflow:auto}.shell{height:auto}.main{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.big{font-size:110px}}
+html.embed .bar .ib{display:none}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="bar">
+    <a class="logo" href="/"><i></i>WalkAhead</a><span class="t">Store console · the screen at the counter</span>
+    <div class="sp"></div>
+    <span class="conn" id="conn"><i></i><span>connecting</span></span>
+    <button class="ib" id="demoBtn">Play a demo call</button>
+    <button class="ib" id="themeBtn">Theme</button>
+  </div>
+
+  <div class="main">
+    <!-- call -->
+    <div class="pane" id="callPane">
+      <div class="k">Incoming line</div>
+      <div class="join">
+        <div class="qr" id="qr"></div>
+        <h3>Scan to call the store</h3>
+        <p>Your phone becomes a customer call. Speak naturally and watch this screen.</p>
+        <div>Room <span class="code" id="code">----</span></div>
+        <div class="url" id="url"></div>
+        <div class="solo"><input id="soloIn" placeholder="…or type a request here"><button id="soloMic" title="Use this laptop's mic">🎙</button></div>
+      </div>
+      <div class="callcard">
+        <div class="who"><div class="av">☎</div><div><b id="callerName">Customer</b><div class="st" id="callSt">ringing</div></div><div class="tm" id="timer">00:00</div></div>
+        <div class="lvl" id="lvl"></div>
+        <div class="transcript" id="transcript"></div>
+      </div>
+    </div>
+
+    <!-- stage -->
+    <div class="pane stage">
+      <div class="hd"><h2>Shelf</h2><span class="k" id="shelfName">whole store</span></div>
+      <div class="funnel"><div class="big" id="big">1,074</div><div class="lbl"><b id="bigLbl">products in the store</b><span id="bigSub">waiting for the customer</span></div></div>
+      <div class="steps" id="steps"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="reveal ghost" id="reveal">The product appears here, while the customer is still talking.</div>
+      <div class="alts" id="alts"></div>
+    </div>
+
+    <!-- reasoning -->
+    <div class="pane">
+      <div class="k">Agent reasoning, word by word</div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:700"><span>Confidence to show</span><span class="mono" id="confv" style="font-family:var(--mono)">0.00</span></div>
+      <div class="meter" id="meter"><i></i></div>
+      <div class="feed" id="feed"></div>
+      <div class="script"><div class="k">Agent reply</div><div id="script">–</div></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><span class="k">Found</span><b id="sEarly">–</b><span class="vs">words before the caller finished</span></div>
+    <div class="st g"><span class="k">Wrong shown</span><b id="sWrong">0</b><span class="vs">this session</span></div>
+    <div class="st"><span class="k">Searches</span><b id="sSearch">0</b><span class="vs">this request (baseline 1.53)</span></div>
+    <div class="st"><span class="k">Agent time</span><b id="sMs">0.0<small>ms</small></b><span class="vs">per word, CPU only</span></div>
+    <div class="st"><span class="k">Calls</span><b id="sCalls">0</b><span class="vs"><span id="sReq">0</span> requests answered</span></div>
+    <div class="st dead"><span class="k">Dead air after the caller stops</span>
+      <div class="cmp">
+        <div class="r"><span>Typical voice bot</span><div class="bar2"><i style="width:100%;background:var(--red)"></i></div><span>~2,000 ms</span></div>
+        <div class="r"><span style="font-weight:800;color:var(--green)">WalkAhead</span><div class="bar2"><i id="deadBar" style="width:4%;background:var(--green)"></i></div><span id="deadMs">–</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const FIELDS = [["category","Category"],["colour","Colour"],["size","Size"],["brand","Brand"],["max_price","Budget"]];
+const COLORS = {black:"#1b1b1b",white:"#e9e6df",navy:"#1f2f5c",olive:"#6b7332",blue:"#2f6fe0",grey:"#7b7f86",red:"#d6303f",green:"#2a8f4e",yellow:"#e8b21c",pink:"#e77fa6",brown:"#7a4f2d",maroon:"#701a2a",beige:"#d8c7a3",tan:"#b98a57",gold:"#c9a227",silver:"#a9adb3"};
+const rupee = v => "₹" + Number(v).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2000)}
+const params = new URLSearchParams(location.search);
+const ROOM = params.get("room") || Math.random().toString(36).slice(2,6).toUpperCase();
+if(!params.get("room")){ params.set("room", ROOM); history.replaceState(null,"","?"+params.toString()); }
+const callURL = `${location.origin}/call?room=${ROOM}`;
+$("#code").textContent = ROOM; $("#url").textContent = callURL.replace(/^https?:\/\//,"");
+try{ const q = qrcode(0,"M"); q.addData(callURL); q.make(); $("#qr").innerHTML = q.createSvgTag({cellSize:5, margin:0, scalable:true}); }catch(e){ $("#qr").innerHTML = `<span style="color:#000;font-family:var(--mono);font-size:12px;padding:10px">QR needs internet.<br>Open ${esc(callURL)}</span>`; }
+$("#tiles").innerHTML = FIELDS.map(([k,l])=>`<div class="tile" data-k="${k}"><div class="k">${l}</div><div class="v none">–</div></div>`).join("");
+$("#lvl").innerHTML = Array.from({length:28},()=>"<i></i>").join("");
+
+/* ---------- state ---------- */
+let calls = 0, answered = 0, wrong = 0, curTurn = null, lastFeedLen = 0, timer = null, t0 = 0, lastPid = "";
+function startCall(who){
+  $("#callPane").classList.add("incall"); $("#shell").classList.add("ringing"); document.body.classList.add("incall");
+  $("#callPane").classList.add("ringing"); $("#callSt").textContent = "ringing"; $("#callerName").textContent = who || "Customer";
+  $("#transcript").innerHTML = ""; resetStage(); calls++; $("#sCalls").textContent = calls;
+  setTimeout(connected, 700);
+}
+function connected(){
+  $("#callPane").classList.remove("ringing"); $("#callSt").textContent = "on call · listening"; t0 = Date.now(); clearInterval(timer);
+  timer = setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); $("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); },500);
+}
+function endCall(){ clearInterval(timer); $("#callSt").textContent = "call ended"; setTimeout(()=>{ $("#callPane").classList.remove("incall"); }, 2500); }
+function resetStage(){
+  $("#big").textContent = "1,074"; $("#big").classList.remove("one"); $("#bigLbl").textContent = "products in the store"; $("#bigSub").textContent = "listening";
+  $("#shelfName").textContent = "whole store"; $("#steps").innerHTML = ""; $("#feed").innerHTML = ""; lastFeedLen = 0; lastPid = "";
+  $$("#tiles .tile").forEach(t=>{ t.classList.remove("on"); const v=t.querySelector(".v"); v.textContent="–"; v.classList.add("none"); });
+  const R=$("#reveal"); R.className="reveal ghost"; R.textContent="The product appears here, while the customer is still talking."; $("#alts").innerHTML="";
+  $("#meter i").style.width="0"; $("#confv").textContent="0.00"; $("#script").textContent="–";
+}
+function newTurn(){ curTurn = document.createElement("div"); curTurn.className="turn"; curTurn.innerHTML=`<div class="said"></div>`; $("#transcript").appendChild(curTurn); lastFeedLen=0; $("#feed").innerHTML=""; $("#steps").innerHTML=""; lastCount=null; }
+let lastCount = null;
+
+function renderWords(d){
+  if(!curTurn) newTurn();
+  const S = curTurn.querySelector(".said"); const have = S.children.length;
+  S.innerHTML = d.steps.map((s,i)=>`<span class="w ${s.state}"${i<have?' style="animation:none"':""}>${esc(s.word)}</span>`).join("");
+  $("#transcript").scrollTop = 1e6;
+}
+function renderStage(d, final){
+  const st = d.steps[d.steps.length-1]; if(!st) return;
+  // funnel
+  const n = st.shelf ? st.left : 1074;
+  const B = $("#big"); B.textContent = n.toLocaleString("en-IN"); B.classList.toggle("one", n===1 && !!st.shelf);
+  $("#bigLbl").textContent = !st.shelf ? "products in the store" : n===1 ? "product left" : "products still fit";
+  $("#shelfName").textContent = st.shelf ? (st.shelf[0]==="brand" ? `${st.shelf[1]} shelf (brand said first)` : `${st.shelf[1]} shelf`) : "whole store";
+  $("#bigSub").textContent = st.shelf ? `1 search pulled the shelf · narrowing locally` : "no search yet";
+  if(st.shelf && n !== lastCount){ lastCount = n; const sp=document.createElement("span"); sp.innerHTML = `“${esc(st.word)}” → <b>${n}</b>`; $("#steps").appendChild(sp); }
+  // tiles
+  FIELDS.forEach(([k])=>{ const t=$(`#tiles .tile[data-k=${k}]`), v=st.filters[k], el=t.querySelector(".v"); const nv = v==null?"–":(k==="max_price"?"≤ "+rupee(v):v);
+    if(el.textContent!==String(nv)){ el.textContent=nv; el.classList.toggle("none",v==null); t.classList.toggle("on",v!=null); if(v!=null){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");} } });
+  // confidence + feed
+  const c = st.confidence; $("#meter i").style.width = Math.min(100,c*100)+"%"; $("#meter").classList.toggle("full", c>=1 || st.state==="showing");
+  $("#confv").textContent = c.toFixed(2);
+  const F = $("#feed");
+  for(let i=lastFeedLen;i<d.steps.length;i++){ const s=d.steps[i]; const l=document.createElement("div"); l.className="ln "+s.state; l.innerHTML=`<span class="wd">${esc(s.word)}</span><span class="tx">${esc(s.why)}</span>`; F.appendChild(l); }
+  lastFeedLen = d.steps.length; F.scrollTop = 1e6;
+  // stats
+  $("#sSearch").textContent = st.searches; $("#sMs").innerHTML = (d.steps.reduce((a,s)=>a+s.ms,0)/d.steps.length).toFixed(2)+"<small>ms</small>";
+  // reveal
+  const commit = d.steps.find(s=>s.state==="commit");
+  let p = null, badge = "", y = false;
+  if(final){
+    if(d.exact && d.final && d.final.title){ p = d.final; badge = d.commit_at ? `✓ shown ${d.early} word${d.early===1?"":"s"} before the end` : "✓ matched at the end"; }
+    else if(d.ask){ p = null; }
+    else if(d.alternatives && d.alternatives.length){ p = d.alternatives[0]; badge = `closest · differs in ${p.differs}`; y = true; }
+  } else if(commit && commit.candidate){ p = commit.candidate; badge = "✓ found while the customer is still talking"; }
+  else if(st.candidate){ p = st.candidate; badge = st.state==="hold" ? "holding: a correction may follow" : "one left · confirming"; y = true; }
+  const R = $("#reveal");
+  if(p){
+    const shown = !y; const key = p.product_id + (shown?"s":"") + badge;
+    if(key !== lastPid){ const again = lastPid.startsWith(p.product_id+"s"); R.className = "reveal"+(shown?" shown":"")+(shown&&!again?" pop":""); lastPid = key;
+      const col = COLORS[p.colour]||"#555", light=["white","beige","yellow","silver","gold","tan"].includes(p.colour);
+      R.innerHTML = `<div class="thumb" style="background:${col};color:${light?"#141310":"#fff"}">${esc(p.category||"").replace(" ","<br>")}</div><div><div class="t">${esc(p.title)}</div><div class="m">${p.product_id} · ${esc(p.brand)} · ${esc(p.colour)}${p.size?" · size "+esc(p.size):""}</div><span class="badge ${y?"y":""}">${badge}</span></div><div class="p">${rupee(p.price)}</div>`; }
+  } else if(final && d.ask){ R.className="reveal ghost"; R.innerHTML = `${d.fits} products fit. The agent asks one question: <b style="color:var(--ink);margin-left:6px">${esc(d.ask.field==="max_price"?"budget":d.ask.field)}?</b>`; lastPid=""; }
+  else if(!st.candidate && lastPid){ R.className="reveal ghost"; R.textContent = st.left>1 ? `${st.left} candidates. Not sure yet, so nothing is shown.` : "Listening…"; lastPid=""; }
+  $("#alts").innerHTML = final && !d.exact && d.alternatives && d.alternatives.length>1 ? d.alternatives.slice(1).map(a=>`<div><b>differs in ${a.differs}</b>${esc(a.title)} · ${a.size?("size "+esc(a.size)+" · "):""}${rupee(a.price)}</div>`).join("") :
+                         final && d.ask ? (d.choices||[]).map(a=>`<div><b>option</b>${esc(a.title)} · ${a.size?("size "+esc(a.size)+" · "):""}${rupee(a.price)}</div>`).join("") : "";
+  if(final){
+    $("#script").textContent = d.reply;
+    if(d.commit_at){ $("#sEarly").innerHTML = d.early + `<small> of ${d.words.length}</small>`; } else $("#sEarly").innerHTML = `0<small> of ${d.words.length}</small>`;
+    if(d.wrong_commit){ wrong++; $("#sWrong").textContent = wrong; }
+    answered++; $("#sReq").textContent = answered;
+    const a = document.createElement("div"); a.className="agent"; a.innerHTML = esc(d.reply) + `<small>${d.commit_at?`product ready at word ${d.commit_at} of ${d.words.length}`:"answered after the full request"}</small>`; curTurn && curTurn.appendChild(a);
+    $("#transcript").scrollTop = 1e6; curTurn = null;
+  }
+}
+function onEvent(ev){
+  if(ev.type==="ring"||ev.type==="join"){ if(ev.type==="ring") startCall(ev.who); else toast("A phone joined the room"); return; }
+  if(ev.type==="hangup"){ endCall(); return; }
+  if(ev.type==="reply"){ const ms = +ev.who; if(!isNaN(ms)){ $("#deadMs").textContent = ms+" ms"; $("#deadBar").style.width = Math.max(3, Math.min(100, ms/20))+"%"; } return; }
+  if(ev.type==="words"){
+    if(!$("#callPane").classList.contains("incall")) startCall("Customer");
+    if(!curTurn){ newTurn(); }
+    renderWords(ev.data); renderStage(ev.data, ev.final);
+    pulse();
+  }
+}
+function pulse(){ $$("#lvl i").forEach(i=> i.style.height = (4+Math.random()*24)+"px"); clearTimeout(pulse._t); pulse._t = setTimeout(()=>$$("#lvl i").forEach(i=>i.style.height="4px"), 260); }
+
+/* ---------- live room ---------- */
+let es = null;
+function connect(){
+  try{ es = new EventSource(`/api/room/events?room=${ROOM}`); }catch(e){ return offline(); }
+  es.onopen = ()=>{ const c=$("#conn"); c.classList.add("ok"); c.querySelector("span").textContent = `live room ${ROOM}`; };
+  es.onmessage = m => { try{ const ev = JSON.parse(m.data); if(ev.type!=="hello") onEvent(ev); }catch(e){} };
+  es.onerror = ()=>{ if(es.readyState===2) offline(); else { const c=$("#conn"); c.classList.remove("ok"); c.querySelector("span").textContent="reconnecting"; } };
+}
+function offline(){ const c=$("#conn"); c.classList.remove("ok"); c.querySelector("span").textContent = "solo mode (no live room server)"; }
+connect();
+
+/* ---------- solo: type or this laptop's mic, and the demo call ---------- */
+async function trace(text, voice){ const r = await fetch(`/api/trace?text=${encodeURIComponent(text)}${voice?"&voice=1":""}`); return r.json(); }
+async function soloTurn(text, speed=0){
+  if(!$("#callPane").classList.contains("incall")){ startCall("Walk-in demo"); await wait(800); }
+  newTurn(); const words = text.trim().split(/\s+/);
+  for(let i=1;i<=words.length;i++){ const d = await trace(words.slice(0,i).join(" ")); renderWords(d); renderStage(d,false); pulse(); if(speed) await wait(speed); }
+  const d = await trace(text); const tEnd = performance.now(); renderWords(d); renderStage(d,true);
+  const ms = Math.round(performance.now()-tEnd); $("#deadMs").textContent = `${Math.max(ms,1)} ms`; $("#deadBar").style.width="4%";
+  speak(d.reply);
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+function speak(t){ if(new URLSearchParams(location.search).has("mute")) return; try{ const u=new SpeechSynthesisUtterance(t); const v=speechSynthesis.getVoices().find(v=>/en[-_]IN/i.test(v.lang)); if(v) u.voice=v; u.rate=1.05; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+$("#soloIn").addEventListener("keydown", e=>{ if(e.key==="Enter"&&e.target.value.trim()){ const v=e.target.value; e.target.value=""; soloTurn(v, 260); } });
+$("#demoBtn").onclick = async ()=>{ await soloTurn("I need Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother", 330); };
+const QS = new URLSearchParams(location.search);
+if(QS.has("autoplay")){ document.documentElement.classList.add("embed"); const say = QS.get("say") || "I need Kudova slides in black, budget eight hundred, size 8, I mean size 7 for my brother";
+  const go = async ()=>{ calls=0; await soloTurn(say, +(QS.get("speed")||430)); }; setTimeout(go, +(QS.get("delay")||800)); if(QS.has("loop")) setInterval(go, 16000); }
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec=null;
+$("#soloMic").onclick = ()=>{
+  if(!SR) return toast("Speech-to-text needs Chrome or Edge");
+  if(rec){ rec.stop(); return; }
+  rec = new SR(); rec.lang="en-IN"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=5; let started=false, last="";
+  $("#soloMic").classList.add("on");
+  rec.onresult = async e => { let txt=""; let fin=false; for(const r of e.results){ txt+=r[0].transcript; if(r.isFinal) fin=true; }
+    txt = txt.trim(); if(!started){ startCall("Walk-in (laptop mic)"); started=true; await wait(700); newTurn(); }
+    const words = txt.split(/\s+/); const complete = fin ? txt : words.slice(0,-1).join(" ");
+    if(complete && complete!==last){ last=complete; const d=await trace(complete,true); renderWords(d); renderStage(d,false); pulse(); }
+    if(fin){ const alts=[...e.results[e.results.length-1]].map(a=>a.transcript); try{ const b=await (await fetch("/api/voice?alts="+encodeURIComponent(alts.join("||")))).json(); if(b.raw) txt=b.raw; }catch(err){} const t=performance.now(); const d=await trace(txt,true); renderWords(d); renderStage(d,true); $("#deadMs").textContent=Math.max(1,Math.round(performance.now()-t))+" ms"; speak(d.reply); } };
+  rec.onend = ()=>{ rec=null; $("#soloMic").classList.remove("on"); };
+  rec.start();
+};
+$("#themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; };
+</script>
+</body>
+</html>

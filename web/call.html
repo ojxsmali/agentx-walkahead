@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1013">
+<title>Call the store · WalkAhead</title>
+<link rel="stylesheet" href="/assets/wa.css?v=14">
+<style>
+:root{--bg:#0F1013;--card:#191A20;--card2:#202229;--ink:#F4F4F1;--mute:rgba(244,244,241,.5);--line:rgba(244,244,241,.08);--line2:rgba(244,244,241,.16);
+  --orange:#FFB524;--green:#2EDB80;--yellow:#F4F4F1;--red:#FF4D3D;--display:"Funnel Display",system-ui,sans-serif;--mono:"Fragment Mono",ui-monospace,monospace;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Funnel Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px}
+.top .dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.top b{font-weight:800;letter-spacing:-.02em}
+.top .room{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mute);border:1px solid var(--line2);padding:4px 9px;border-radius:999px}
+.top .room.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 50%,transparent)}
+/* idle */
+.idle{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:30px 0}
+.idle h1{font-size:44px;line-height:.98;letter-spacing:-.045em;font-weight:800}
+.idle h1 span{color:var(--orange)}
+.idle p{color:var(--mute);font-size:17px;line-height:1.45}
+.store{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:10px}
+.store .av{width:54px;height:54px;border-radius:16px;background:var(--orange);display:grid;place-items:center;font-weight:900;font-size:22px;color:#04170C}
+.store b{display:block;font-size:19px}
+.store span{color:var(--mute);font-size:14px}
+.callbtn{margin-top:18px;height:68px;border-radius:22px;background:var(--green);color:#04170C;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 16px 40px -14px var(--green);transition:transform .2s var(--spring)}
+.callbtn:active{transform:scale(.97)}
+.callbtn svg{width:24px;height:24px}
+.langs{display:flex;gap:8px;justify-content:center}
+.langs button{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tips{display:grid;gap:8px;margin-top:6px}
+.tips div{font-size:14.5px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tips b{color:var(--ink);font-weight:600}
+/* call */
+.call{flex:1;display:none;flex-direction:column;gap:14px;padding-top:16px}
+.on .idle{display:none}.on .call{display:flex}
+.head{display:flex;align-items:center;gap:14px}
+.head .av{width:50px;height:50px;border-radius:15px;background:var(--orange);display:grid;place-items:center;font-weight:900;font-size:20px;color:#04170C;position:relative}
+.head .av::after{content:"";position:absolute;inset:-5px;border-radius:19px;border:2px solid var(--orange);opacity:0;animation:pulse 1.4s infinite}
+.speaking .head .av::after{opacity:1}
+@keyframes pulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.head b{display:block;font-size:19px}
+.head .st{font-family:var(--mono);font-size:12px;color:var(--green)}
+.head .tm{margin-left:auto;font-family:var(--mono);font-size:15px;color:var(--mute)}
+.wave{display:flex;gap:4px;align-items:center;height:44px;justify-content:center;opacity:.25;transition:opacity .3s}
+.listening .wave{opacity:1}
+.wave i{width:5px;border-radius:3px;background:var(--orange);height:10px;animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
+@keyframes wv{50%{height:38px}}
+.bubbles{display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto;padding:4px 2px;min-height:120px}
+.b{max-width:88%;padding:11px 14px;border-radius:18px;font-size:17px;line-height:1.35;animation:in .35s var(--spring) both}
+@keyframes in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.b.me{align-self:flex-end;background:var(--card2);border:1px solid var(--line2);border-bottom-right-radius:6px}
+.b.me.live{border-style:dashed;color:var(--mute)}
+.b.me .w.hold{color:var(--red)}.b.me .w.pinned{color:var(--yellow)}.b.me .w.commit{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.b.ag{align-self:flex-start;background:color-mix(in srgb,var(--orange) 16%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 40%,transparent);border-bottom-left-radius:6px}
+.b.ag small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:6px}
+.found{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:none;gap:12px;align-items:center;animation:in .4s var(--spring) both}
+.found.show{display:flex}
+.found.early{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent)}
+.thumb{width:58px;height:58px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;font-size:11px;font-family:var(--mono);text-transform:uppercase;text-align:center;line-height:1.05;padding:4px}
+.found .t{font-weight:800;font-size:16px;line-height:1.15}
+.found .m{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:3px}
+.found .p{margin-left:auto;font-weight:800;font-size:19px}
+.found .tag{font-family:var(--mono);font-size:10.5px;color:var(--green);margin-top:5px}
+.acts{display:none;gap:8px}
+.acts.show{display:flex}
+.acts a,.acts button{flex:1;height:50px;border-radius:15px;font-weight:800;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.wa{background:#25D366;color:#062d16}
+.more{background:var(--card2);border:1px solid var(--line2)!important}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;background:var(--card)}
+.typebar{display:flex;gap:8px}
+.typebar input{flex:1;height:52px;border-radius:15px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-family:var(--display);font-size:17px;padding:0 14px;outline:none}
+.typebar input:focus{border-color:var(--orange)}
+.typebar button{width:52px;height:52px;border-radius:15px;background:var(--card2);border:1px solid var(--line2)}
+.ctrl{display:flex;gap:12px;justify-content:center;align-items:center;padding-top:4px}
+.mic{width:64px;height:64px;border-radius:50%;background:var(--card2);border:1px solid var(--line2)!important;display:grid;place-items:center}
+.listening .mic{background:var(--ink);color:var(--bg)}
+.mic svg,.end svg{width:26px;height:26px}
+.end{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
+.stat{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:center;min-height:16px}
+.stat b{color:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:all .35s var(--spring);z-index:9;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top"><span class="dot"></span><b>WalkAhead</b><span class="room" id="roomTag">solo</span></div>
+
+  <div class="idle">
+    <div class="k">Live demo · AgentX finals</div>
+    <h1>Call the store. It finds it <span>before you finish.</span></h1>
+    <p>Ask for anything in the catalogue the way you would ask a shopkeeper: colour, size, brand, budget, even in Hinglish. Change your mind halfway if you like.</p>
+    <div class="store"><div class="av">W</div><div><b>WalkAhead Store</b><span>1,074 products · answers in English &amp; Hinglish</span></div></div>
+    <div class="langs" id="langs"><button data-l="en-IN" aria-pressed="true">English + Hinglish</button><button data-l="hi-IN" aria-pressed="false">हिंदी</button></div>
+    <button class="callbtn" id="callBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call the store</button>
+    <div class="tips">
+      <div>Try: <b>“I need Kudova slides in black, size 8, I mean size 7, under eight hundred”</b></div>
+      <div>Try: <b>“mujhe gulabi Mehrin dress chahiye, size XS”</b></div>
+    </div>
+  </div>
+
+  <div class="call">
+    <div class="head"><div class="av">W</div><div><b>WalkAhead Store</b><div class="st" id="callSt">connecting…</div></div><div class="tm" id="timer">00:00</div></div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bubbles" id="bubbles"></div>
+    <div class="found" id="found"></div>
+    <div class="opts" id="opts"></div>
+    <div class="acts" id="acts"><a class="wa" id="waBtn" target="_blank" rel="noopener">Send to WhatsApp</a><button class="more" id="moreBtn">Something else</button></div>
+    <div class="stat" id="stat"></div>
+    <div class="typebar"><input id="typeIn" placeholder="Noisy here? Type instead…" autocomplete="off" enterkeyhint="send"><button id="typeGo" aria-label="Send">➤</button></div>
+    <div class="ctrl">
+      <button class="mic" id="micBtn" aria-label="Mute or unmute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="end" id="endBtn" aria-label="End call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.2.3-4.6.7v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7A16.9 16.9 0 0 1 12 7c4.5 0 8.6 1.7 11.7 4.6.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.6-1.3-2.6-1.8-.3-.2-.6-.5-.6-.9V9.7C15.2 9.3 13.6 9 12 9z"/></svg></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/assets/wa.js?v=14"></script>
+<script>
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const ROOM = params.get("room") || "";
+let LANG = "en-IN", live = false;           // live = the store console is connected through the room server
+const COLORS = {black:"#1b1b1b",white:"#e9e6df",navy:"#1f2f5c",olive:"#6b7332",blue:"#2f6fe0",grey:"#7b7f86",red:"#d6303f",green:"#2a8f4e",yellow:"#e8b21c",pink:"#e77fa6",brown:"#7a4f2d",maroon:"#701a2a",beige:"#d8c7a3",tan:"#b98a57",gold:"#c9a227",silver:"#a9adb3"};
+const rupee = v => "₹" + Number(v).toLocaleString("en-IN");
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- server ---------- */
+async function send(text, final){
+  const q = `text=${encodeURIComponent(text)}&final=${final?1:0}&lang=${LANG}&voice=1`;
+  if(ROOM){
+    try{ const r = await fetch(`/api/room/say?room=${encodeURIComponent(ROOM)}&${q}`); if(r.ok){ setLive(true); return r.json(); } }catch(e){}
+    setLive(false);
+  }
+  const r = await fetch(`/api/trace?${q}`); return r.json();
+}
+function signal(kind, extra=""){ if(ROOM) fetch(`/api/room/signal?room=${encodeURIComponent(ROOM)}&kind=${kind}${extra}`).catch(()=>{}); }
+function setLive(v){ live = v; const t=$("#roomTag"); t.textContent = ROOM ? (v?`on screen · ${ROOM}`:`room ${ROOM} · offline`) : "solo"; t.classList.toggle("ok", v); }
+setLive(false);
+if(ROOM) fetch(`/api/room/signal?room=${encodeURIComponent(ROOM)}&kind=join`).then(r=>setLive(r.ok)).catch(()=>{});
+
+/* ---------- call state ---------- */
+let context = "";       // earlier turns of this request (for follow-up answers like "black")
+let utter = "";         // what is being said right now
+let lastSent = "", sending = false, queued = null, lastData = null, earlyCard = null;
+let t0 = 0, tick = null, rec = null, muted = false, inCall = false, speaking = false, endAt = 0;
+
+function startCall(){
+  document.body.classList.add("on"); inCall = true; $("#callSt").textContent = "ringing…";
+  signal("ring", "&who=Caller");
+  setTimeout(()=>{
+    $("#callSt").textContent = "connected"; t0 = Date.now();
+    tick = setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); $("#timer").textContent = String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }, 500);
+    say("Hello, WalkAhead store. What are you looking for today?", ()=>listen());
+  }, 900);
+}
+function endCall(){
+  inCall = false; clearInterval(tick); stopListen(); speechSynthesis.cancel(); signal("hangup");
+  document.body.classList.remove("on","listening","speaking");
+  $("#bubbles").innerHTML=""; hideResult(); context=""; utter="";
+}
+function bubble(cls, html){ const b=document.createElement("div"); b.className="b "+cls; b.innerHTML=html; $("#bubbles").appendChild(b); $("#bubbles").scrollTop=1e6; return b; }
+let liveB = null;
+function showLive(data, text){
+  if(!liveB){ liveB = bubble("me live",""); }
+  const steps = data ? data.steps : [];
+  const words = text.trim().split(/\s+/);
+  liveB.innerHTML = words.map((w,i)=>`<span class="w ${steps[i]?steps[i].state:""}">${esc(w)}</span>`).join(" ");
+  $("#bubbles").scrollTop=1e6;
+}
+
+/* ---------- voice out ---------- */
+let VOICE = null;
+function pickVoice(){ const vs = speechSynthesis.getVoices(); VOICE = vs.find(v=>v.lang===LANG) || vs.find(v=>/en[-_]IN/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }
+speechSynthesis.onvoiceschanged = pickVoice; pickVoice();
+function say(text, done, meta=""){ if(QS && QS.has && QS.has("autoplay")){ bubble("ag", esc(text) + (meta?`<small>${meta}</small>`:"")); return; }
+  const b = bubble("ag", esc(text) + (meta?`<small>${meta}</small>`:""));
+  stopListen(); speaking = true; document.body.classList.add("speaking");
+  const u = new SpeechSynthesisUtterance(text); if(VOICE) u.voice = VOICE; u.lang = VOICE ? VOICE.lang : "en-IN"; u.rate = 1.04;
+  let started = false;
+  u.onstart = ()=>{ started = true; if(endAt){ const ms = Math.max(0, Math.round(performance.now()-endAt)); b.querySelector("small") && (b.querySelector("small").innerHTML += ` · <b style="color:var(--green)">${ms} ms</b> after you stopped`); $("#stat").innerHTML = `Reply started <b>${ms} ms</b> after you stopped talking`; signal("reply", `&who=${ms}`); endAt = 0; } };
+  const fin = ()=>{ speaking=false; document.body.classList.remove("speaking"); if(inCall && done) done(); };
+  u.onend = fin; u.onerror = fin;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  setTimeout(()=>{ if(!started && speaking){ fin(); } }, 9000);  // some phones never fire onstart
+}
+
+/* ---------- voice in ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function listen(){
+  if(!inCall || muted || speaking) return;
+  if(!SR){ $("#stat").textContent = "Speech-to-text is not supported here: type below."; return; }
+  try{ rec && rec.abort(); }catch(e){}
+  rec = new SR(); rec.lang = LANG; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 5;
+  let finalText = ""; const best = [];
+  rec.onresult = async e => {
+    let interim = "";
+    for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal){ const b = await WA.bestGuess([...r].map(a=>a.transcript.trim())); best[i] = b.raw; } else interim += r[0].transcript+" "; }
+    finalText = best.filter(Boolean).join(" ") + " ";
+    utter = (finalText + interim).replace(/\s+/g," ").trim();
+    const complete = interim ? utter.split(" ").slice(0,-1).join(" ") : utter;   // the last interim word may still change
+    if(complete) pushWords(complete, false);
+    clearTimeout(rec._eot);
+    if(!interim && finalText.trim()){ rec._eot = setTimeout(()=>endOfTurn(), 450); }  // end of turn: a short pause after a final result
+  };
+  rec.onend = ()=>{ document.body.classList.remove("listening"); if(inCall && !muted && !speaking){ if(utter) endOfTurn(); else setTimeout(listen, 200); } };
+  rec.onerror = e => { if(e.error==="not-allowed"){ toast("Allow the microphone, or type below"); muted=true; } };
+  try{ rec.start(); document.body.classList.add("listening"); }catch(e){}
+}
+function stopListen(){ if(rec){ rec.onend=null; try{ rec.abort(); }catch(e){} rec=null; } document.body.classList.remove("listening"); }
+
+/* ---------- the turn ---------- */
+async function pushWords(text, final){
+  const full = (context + " " + text).trim();
+  if(!final && full === lastSent) return;
+  if(sending && !final){ queued = text; return; }
+  sending = true; lastSent = full;
+  try{
+    const d = await send(full, final); lastData = d;
+    if(!final){ showLive(d, text); maybeEarly(d); }
+    sending = false;
+    if(queued && !final){ const q=queued; queued=null; pushWords(q,false); }
+    return d;
+  }catch(e){ sending = false; toast("Store unreachable"); }
+}
+function maybeEarly(d){
+  // the agent committed while the caller is still talking: show it right away
+  const c = d.steps.find(s=>s.state==="commit");
+  if(c && c.candidate && (!earlyCard || earlyCard !== c.candidate.product_id)){ earlyCard = c.candidate.product_id; showProduct(c.candidate, true); try{ if(navigator.userActivation && navigator.userActivation.hasBeenActive && navigator.vibrate) navigator.vibrate(30); }catch(e){} }
+}
+async function endOfTurn(){
+  if(!utter) return;
+  endAt = performance.now();
+  const text = utter; utter = ""; stopListen();
+  const d = await pushWords(text, true); if(!d) return;
+  showLive(d, text); if(liveB){ liveB.classList.remove("live"); liveB = null; }   // the coloured bubble stays as the record
+  respond(d);
+}
+function respond(d){
+  $("#opts").innerHTML = "";
+  if(d.ask){
+    context = d.words.join(" ");               // keep the request; the answer will be added to it
+    hideResult(true);
+    $("#opts").innerHTML = (d.ask.options||[]).slice(0,6).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("");
+    say(d.reply, ()=>listen(), `${d.fits} products fit · asking the most useful question`);
+    return;
+  }
+  const p = d.exact ? d.final : (d.alternatives && d.alternatives[0]);
+  if(p && p.title){
+    showProduct(p, !!d.commit_at, d);
+    const meta = d.commit_at ? `found at word ${d.commit_at} of ${d.words.length} · ${d.searches} search` : `checked against the full request`;
+    say(d.reply, ()=>listen(), meta);
+    context = "";
+  } else {
+    say(d.reply, ()=>listen());
+    context = d.heard && d.heard.category ? d.words.join(" ") : "";
+  }
+}
+function showProduct(p, early, d){
+  const c = COLORS[p.colour]||"#555"; const light=["white","beige","yellow","silver","gold","tan"].includes(p.colour);
+  const F = $("#found"); F.className = "found show"+(early?" early":"");
+  const tag = d ? (d.exact ? (d.commit_at ? `✓ shown ${d.early} word${d.early===1?"":"s"} before you finished` : "✓ matches every detail") : `closest match · differs in ${p.differs}`) : "✓ found while you were still talking";
+  F.innerHTML = `<div class="thumb" style="background:${c};color:${light?"#141310":"#fff"}">${esc(p.category||"").replace(" ","<br>")}</div><div><div class="t">${esc(p.title)}</div><div class="m">${p.product_id}${p.size?" · size "+esc(p.size):""}</div><div class="tag">${tag}</div></div><div class="p">${rupee(p.price)}</div>`;
+  if(d){ $("#acts").classList.add("show");
+    $("#waBtn").href = "https://wa.me/?text=" + encodeURIComponent(`WalkAhead Store: ${p.title}${p.size?", size "+p.size:""}, ${rupee(p.price)} (${p.product_id})`); }
+}
+function hideResult(keepCard){ if(!keepCard){ $("#found").className="found"; earlyCard=null; } $("#acts").classList.remove("show"); }
+
+/* ---------- wire ---------- */
+const QS = new URLSearchParams(location.search);
+if(QS.has("autoplay")){ window.speechSynthesis && (speechSynthesis.speak = ()=>{}); // silent inside the deck
+  const lines = (QS.get("say")||"mujhe kaali ghadi chahiye do hazaar tak|Wavlo").split("|");
+  setTimeout(async ()=>{ document.body.classList.add("on"); inCall=true; $("#callSt").textContent="connected"; t0=Date.now(); tick=setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); $("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); },500);
+    bubble("ag","Hello, WalkAhead store. What are you looking for today?");
+    for(const l of lines){ await new Promise(r=>setTimeout(r,1400)); document.body.classList.add("listening"); await typedTurnSlow(l); document.body.classList.remove("listening"); await new Promise(r=>setTimeout(r,2600)); } }, 700); }
+async function typedTurnSlow(text){ liveB=null; const words=text.trim().split(/\s+/); let acc=[]; for(const w of words){ acc.push(w); await pushWords(acc.join(" "), false); await new Promise(r=>setTimeout(r, 420)); }
+  utter=""; endAt=performance.now(); const d=await pushWords(text,true); if(!d) return; showLive(d,text); if(liveB){ liveB.classList.remove("live"); liveB=null; } respond(d); }
+$("#callBtn").onclick = ()=>{ // the first tap also unlocks audio on phones
+  const u = new SpeechSynthesisUtterance(" "); speechSynthesis.speak(u); startCall(); };
+$("#endBtn").onclick = endCall;
+$("#micBtn").onclick = ()=>{ muted = !muted; if(muted){ stopListen(); toast("Muted"); } else { toast("Listening"); listen(); } };
+$("#moreBtn").onclick = ()=>{ hideResult(); context=""; say("Sure. What else can I find for you?", ()=>listen()); };
+$("#opts").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; utter = b.dataset.o; endAt = performance.now(); stopListen(); typedTurn(b.dataset.o); });
+async function typedTurn(text){
+  speechSynthesis.cancel(); stopListen(); liveB = null;
+  const words = text.trim().split(/\s+/); let acc = [];
+  for(const w of words){ acc.push(w); await pushWords(acc.join(" "), false); await new Promise(r=>setTimeout(r, 90)); }
+  utter = ""; endAt = performance.now();
+  const d = await pushWords(text, true); if(!d) return;
+  showLive(d, text); if(liveB){ liveB.classList.remove("live"); liveB=null; }
+  respond(d);
+}
+$("#typeGo").onclick = ()=>{ const v=$("#typeIn").value.trim(); if(!v) return; $("#typeIn").value=""; typedTurn(v); };
+$("#typeIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#typeGo").click(); } });
+$("#langs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; LANG=b.dataset.l; document.querySelectorAll("#langs button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pickVoice(); });
+</script>
+</body>
+</html>

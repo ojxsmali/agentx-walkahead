@@ -2,5 +2,9 @@ ROUND1_SUBMISSION
 submission
 outputs
 docs
-stress.jsonl
 *.md
+__pycache__
+agent_r1.py
+tune.py
+.env.local
+.env*
