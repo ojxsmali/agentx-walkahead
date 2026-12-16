@@ -220,7 +220,7 @@ html,body{height:100%;overflow:hidden}
 <body>
 <div id="stage">
 
-<section class="slide" id="s1" data-notes="OJAS (0:00–0:40). Good afternoon, we are Team Arc. Imagine a shopkeeper. You say: black running shoes, size nine… and before you finish, they are already walking to the shelf. Online search, voice assistants and shopping bots all fail to do that. This shelf behind me is the whole store, 1,074 products, each in its own colour. Watch it clear as a shopper talks. WalkAhead finds the product before the sentence ends, and it never shows the wrong one.">
+<section class="slide" id="s1" data-notes="OJAS (0:00–0:40). Good afternoon. I am Ojas, from Team Arc, with Satej Patil, our team leader, and Shivendra. Imagine a shopkeeper. You say: black running shoes, size nine… and before you finish, they are already walking to the shelf. Online search, voice assistants and shopping bots all fail to do that. This shelf behind me is the whole store, 1,074 products, each in its own colour. Watch it clear as a shopper talks. WalkAhead finds the product before the sentence ends, and it never shows the wrong one.">
   <span class="label">AgentX · Techfest IIT Bombay × Rezolve AI · Challenge 1: Anticipatory Commerce</span>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:900px">
     <h1 class="h1" data-r>It knows<br>before you<br>finish.</h1>
@@ -242,7 +242,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s3" data-notes="SATEJ (1:30–2:40). This is the real agent on one sentence. Each word is underlined in the colour of the detail it gave: blue for the category, pink colour, teal size, violet brand, amber budget. At 'Kudova' it runs one search for that brand's shelf: 71 products. Every word after narrows it locally: 20, 8, 4, and at 'size 8' one is left. A greedy agent shows it now and is wrong. Ours hears 'I mean' and clips a HOLD on the tag. 'Size 7' arrives, then 'for', the shopper has moved on, and the tag drops: the size 7 slide, two words before the end, one search in total.">
+<section class="slide" id="s3" data-notes="OJAS (1:30–2:40). This is the real agent on one sentence. Each word is underlined in the colour of the detail it gave: blue for the category, pink colour, teal size, violet brand, amber budget. At 'Kudova' it runs one search for that brand's shelf: 71 products. Every word after narrows it locally: 20, 8, 4, and at 'size 8' one is left. A greedy agent shows it now and is wrong. Ours hears 'I mean' and clips a HOLD on the tag. 'Size 7' arrives, then 'for', the shopper has moved on, and the tag drops: the size 7 slide, two words before the end, one search in total.">
   <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">The real agent, one word at a time</span><span class="status statusbig listening" id="s3st"><i></i>Listening</span></div>
   <div class="words" id="s3w" style="margin-top:56px;min-height:170px"></div>
   <div class="stagegrid">
@@ -253,7 +253,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s4" data-notes="SATEJ (2:40–3:30). Three rules run after every word. Listen: words become five details, the newest mention wins, so a correction just overwrites. Walk to the shelf: one search when the brand or category is heard, then local narrowing, one search per request. Show only when safe: a detail added later can never make a matched product wrong, because the right product fits every detail. Only a change of mind can, and it comes right after the last detail. So we wait one word and hold on any correction word, or while a budget is still being said.">
+<section class="slide" id="s4" data-notes="OJAS (2:40–3:30). Three rules run after every word. Listen: words become five details, the newest mention wins, so a correction just overwrites. Walk to the shelf: one search when the brand or category is heard, then local narrowing, one search per request. Show only when safe: a detail added later can never make a matched product wrong, because the right product fits every detail. Only a change of mind can, and it comes right after the last detail. So we wait one word and hold on any correction word, or while a budget is still being said.">
   <span class="label">How it decides</span>
   <h2 class="h2" data-r style="margin-top:22px">Three rules, after every word.</h2>
   <div class="rules">
@@ -266,14 +266,14 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s5" data-notes="SHIVENDRA (3:30–4:10). We did not guess the one-word wait. We measured it with the official scorer. Show at once: earliest, but 21 wrong products, that is the rain of red tags. Wait one word: zero wrong, and the best score, 45.4. Wait longer: still zero wrong, but we lose earliness. On 1,600 more requests that Studio wrote for two different stores, waiting zero words was always wrong, two to ten times, and waiting one word was never wrong.">
+<section class="slide" id="s5" data-notes="OJAS (3:30–4:10). We did not guess the one-word wait. We measured it with the official scorer. Show at once: earliest, but 21 wrong products, that is the rain of red tags. Wait one word: zero wrong, and the best score, 45.4. Wait longer: still zero wrong, but we lose earliness. On 1,600 more requests that Studio wrote for two different stores, waiting zero words was always wrong, two to ten times, and waiting one word was never wrong.">
   <span class="label">Measured, not guessed · official evaluate.py on the 300 public requests</span>
   <h2 class="h2" data-r style="margin-top:22px">How long to wait?<br>Exactly one word.</h2>
   <div class="sweep" id="s5s"></div>
   <div class="rain" id="s5rain"></div>
 </section>
 
-<section class="slide" id="s6" data-notes="SHIVENDRA (4:10–4:50). This is the organisers' own scorer, evaluate.py, running our agent on the 300 public requests. 45.4 against the baseline's 20. 100 percent right against 52.7. Zero wrong products. 1.03 searches per request against 1.53. It holds on every request type the organisers tagged, and on our own stress set with new wording: 45.6, still zero wrong. (The terminal on the right is a replay of the real output; the Benchmark button on the site runs it live on the server.)">
+<section class="slide" id="s6" data-notes="OJAS (4:10–4:50). This is the organisers' own scorer, evaluate.py, running our agent on the 300 public requests. 45.4 against the baseline's 20. 100 percent right against 52.7. Zero wrong products. 1.03 searches per request against 1.53. It holds on every request type the organisers tagged, and on our own stress set with new wording: 45.6, still zero wrong. (The terminal on the right is a replay of the real output; the Benchmark button on the site runs it live on the server.)">
   <span class="label">Results · the organisers' evaluate.py, 300 public requests</span>
   <div class="split" style="grid-template-columns:760px 1fr">
     <div class="left"><h2 class="h2" data-r>More than double<br>the baseline.</h2>
@@ -287,7 +287,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s7" data-notes="SATEJ (4:50–6:00). On the right is the jury bench, running by itself: the same agent the scorer runs. It is cycling through a change of mind, Hinglish, a brand we don't stock, and a vague request where it asks one question. Now please try to break it yourselves. (Switch to the jury bench tab, or click the button.) Every finished test goes into the jury log.">
+<section class="slide" id="s7" data-notes="OJAS (4:50–6:00). On the right is the jury bench, running by itself: the same agent the scorer runs. It is cycling through a change of mind, Hinglish, a brand we don't stock, and a vague request where it asks one question. Now please try to break it yourselves. (Switch to the jury bench tab, or click the button.) Every finished test goes into the jury log.">
   <span class="label">Live demo 1 · the jury bench</span>
   <div class="split">
     <div class="left"><h2 class="h2" data-r>Jury,<br>try to break it.</h2>
@@ -311,7 +311,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s9call" data-notes="SATEJ (7:00–8:00). Now a real call. Priya calls the store and speaks in Hinglish: Kudova ki kaali chappal, size 8, matlab size 7, aath sau tak. She changes her mind in the middle with matlab. Her phone is in the middle; the store's screen is on the right. Watch the store screen: every word arrives, the shelf shrinks, it holds on 'matlab', and the size 7 chappal is ready three words before she finishes. The reply starts with no dead air, and it offers to send the link on WhatsApp. On the laptop the phone and the store screen are connected live; a juror can scan the QR on the console and call from their own phone.">
+<section class="slide" id="s9call" data-notes="OJAS (7:00–8:00). Now a real call. Priya calls the store and speaks in Hinglish: Kudova ki kaali chappal, size 8, matlab size 7, aath sau tak. She changes her mind in the middle with matlab. Her phone is in the middle; the store's screen is on the right. Watch the store screen: every word arrives, the shelf shrinks, it holds on 'matlab', and the size 7 chappal is ready three words before she finishes. The reply starts with no dead air, and it offers to send the link on WhatsApp. On the laptop the phone and the store screen are connected live; a juror can scan the QR on the console and call from their own phone.">
   <span class="label">Live demo 2 · a customer calls the store</span>
   <div class="callrow">
     <div class="caller" id="caller"><div class="face"><span class="ring"></span><span class="ring"></span><span class="ring"></span>
@@ -322,7 +322,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s9" data-notes="SATEJ (8:00–8:30). Where it runs. WalkAhead is not another chatbot, it is the layer under what a store already has. The search box shows the product while you type. On the phone or at the counter, the store console shows every word, the shelf shrinking and the product before the customer finishes, with a reply ready and a WhatsApp link. (Switch to the console and press Play a demo call, or let a juror call from their phone.) And any assistant can use it with one API call per word.">
+<section class="slide" id="s9" data-notes="OJAS (8:00–8:30). Where it runs. WalkAhead is not another chatbot, it is the layer under what a store already has. The search box shows the product while you type. On the phone or at the counter, the store console shows every word, the shelf shrinking and the product before the customer finishes, with a reply ready and a WhatsApp link. (Switch to the console and press Play a demo call, or let a juror call from their phone.) And any assistant can use it with one API call per word.">
   <span class="label">Where it runs · not a chatbot, the layer under all of them</span>
   <h2 class="h2" data-r style="margin-top:22px">One layer. Every place people ask.</h2>
   <div class="dev">
@@ -332,7 +332,7 @@ html,body{height:100%;overflow:hidden}
   </div>
 </section>
 
-<section class="slide" id="s10" data-notes="SATEJ (8:00–8:40). Under the hood: Python standard library only, no model and no GPU while the shopper speaks. A word travels through four steps. The Reader turns it into details. The Shelf narrows. The Safety gate is the confidence check: watch it turn red on 'mean', a change of mind, and green on 'for'. The final check re-reads the whole request: if nothing fits it offers the closest product and says what differs, if too many fit it asks one question. Every decision points to the word that caused it, so it can be audited.">
+<section class="slide" id="s10" data-notes="OJAS (8:00–8:40). Under the hood: Python standard library only, no model and no GPU while the shopper speaks. A word travels through four steps. The Reader turns it into details. The Shelf narrows. The Safety gate is the confidence check: watch it turn red on 'mean', a change of mind, and green on 'for'. The final check re-reads the whole request: if nothing fits it offers the closest product and says what differs, if too many fit it asks one question. Every decision points to the word that caused it, so it can be audited.">
   <span class="label">Technical depth · Python standard library, no model in the hot path</span>
   <h2 class="h2" data-r style="margin-top:22px">Every decision points to<br>the word that caused it.</h2>
   <div class="pipe" id="s10p">
@@ -345,7 +345,7 @@ html,body{height:100%;overflow:hidden}
   <div class="facts"><span class="pill">agent.py ≈ 500 lines</span><span class="pill">studio.py: build · generate · certify</span><span class="pill">0.31 ms per word</span><span class="pill">the same code runs the scorer, the site and the call</span></div>
 </section>
 
-<section class="slide" id="s11" data-notes="SHIVENDRA (8:40–9:30). Feasibility, cost and scale. 0.31 milliseconds per word, measured. A million requests a day is about 70 CPU-minutes: one small virtual machine, around 2,500 rupees a month. The plan: weeks one and two, plug in next to the store's search, Studio builds the vocabulary. Weeks three and four, a language model reads search logs offline and suggests words, a person approves, Studio re-certifies. Month two, shadow mode next to live search, wrong-shown must stay at zero. Month three, live, with an A/B test.">
+<section class="slide" id="s11" data-notes="OJAS (8:40–9:30). Feasibility, cost and scale. 0.31 milliseconds per word, measured. A million requests a day is about 70 CPU-minutes: one small virtual machine, around 2,500 rupees a month. The plan: weeks one and two, plug in next to the store's search, Studio builds the vocabulary. Weeks three and four, a language model reads search logs offline and suggests words, a person approves, Studio re-certifies. Month two, shadow mode next to live search, wrong-shown must stay at zero. Month three, live, with an A/B test.">
   <span class="label">Feasibility · cost · scale</span>
   <h2 class="h2" data-r style="margin-top:22px">A million requests a day<br>on one small machine.</h2>
   <div class="kp3">
